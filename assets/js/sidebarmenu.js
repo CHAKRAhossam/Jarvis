@@ -50,3 +50,17 @@ $(function () {
       e.preventDefault();
     });
   });
+
+  $(document).ready(function() {
+    $('#drop2').on('click', function(event) {
+      event.preventDefault();
+      $('.dropdown-menu').toggle();
+    });
+  
+    // Close the dropdown if the user clicks outside of it
+    $(document).on('click', function(event) {
+      if (!$(event.target).closest('#drop2, .dropdown-menu').length) {
+        $('.dropdown-menu').hide();
+      }
+    });
+  });
