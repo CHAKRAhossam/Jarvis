@@ -8,7 +8,7 @@
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
-/composer.lock
+composer.lock
 /symfony.lock
 
 ###> symfony/asset-mapper ###
