@@ -1,0 +1,56 @@
+{% extends 'template.html.twig' %}
+
+{% block title %}User index{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Users</h1>
+
+    <!-- Search Form -->
+    <form method="get" action="{{ path('user_index') }}" class="form-inline mb-3">
+        <input type="text" name="search" class="form-control mr-2" placeholder="Search by name" value="{{ app.request.get('search') }}">
+        <button type="submit" class="btn btn-outline-secondary m-1 my-2">Search</button>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="row">Id</th>
+                <th scope="row">Email</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Roles</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in pagination.items %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.firstName }}</td>
+                <td>{{ user.lastName }}</td>
+                <td>
+                    {% for role in user.roles %}
+                        {{ role }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td class="d-flex justify-content-start">
+                    <a href="{{ path('user_show', {'id': user.id}) }}" class="btn btn-secondary m-1">Show</a>
+                    <a href="{{ path('user_edit', {'id': user.id}) }}" class="btn btn-primary m-1">Edit</a>
+                    <form method="post" action="{{ path('user_delete', {'id': user.id}) }}" style="display: inline-block">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                        <button type="submit" class="btn btn-danger m-1">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Pagination Controls -->
+    <div class="navigation">
+        {{ knp_pagination_render(pagination) }}
+    </div>
+
+    <a href="{{ path('user_new') }}" class="btn btn-success m-1">Create new</a>
+{% endblock %}
