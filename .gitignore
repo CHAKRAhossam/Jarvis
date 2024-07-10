@@ -9,7 +9,7 @@
 /vendor/
 ###< symfony/framework-bundle ###
 composer.lock
-/symfony.lock
+symfony.lock
 
 ###> symfony/asset-mapper ###
 /public/assets/
