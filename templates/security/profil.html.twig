@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <style>
+        .profile-card {
+            display: flex;
+            flex-direction: row;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .profile-card .avatar {
+            margin-right: 20px;
+        }
+        .profile-card .avatar img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+        }
+        .profile-card .info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .profile-card .info h4 {
+            margin-bottom: 10px;
+        }
+        .profile-card .info p {
+            margin: 0;
+        }
+        .badge{
+            color: black;
+        }    
+        
+    </style>
+{% endblock %}
+{% block title %}Profil{% endblock %}
+
+
+{% block body %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="profile-card">
+                <div class="avatar">
+                    <img src="{{ asset('images/profile/user-1.jpg') }}" alt="User Avatar">
+                </div>
+                <div class="info">
+                    <h4>{{ user.firstName }} {{ user.lastName }}</h4>
+                    <span class="badge badge-success">
+                        {% if 'ROLE_ADMIN' in user.roles %}
+                            Admin
+                        {% elseif 'ROLE_USER' in user.roles %}
+                            User
+                        {% endif %}
+                    </span>
+                    <a href="{{ path('user_editprofil', {'id': user.id}) }}" class="btn btn-success btn-sm mt-2">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Information</h5>
+                    <p class="card-text"><strong>Id:</strong> {{ user.id }}</p>
+                    <p class="card-text"><strong>First Name:</strong>{{ user.firstName }}</p>
+                    <p class="card-text"><strong>Last Name:</strong> {{ user.lastName }}</p>
+                    <p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
