@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+        <style>
+            #changePasswordForm {
+                display: none;
+            }
+        </style>
+{% endblock %}
+
+{% block body %}
+       <div class="container mt-5">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3"> <i class="ti ti-user fs-6"></i>Profile Information</h5>
+                {% if user %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h3 class="card-subtitle mb-2 text-muted">First Name</h3>
+                            <p class="card-text">{{ user.firstName }}</p>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h3 class="card-subtitle mb-2 text-muted">Last Name</h3>
+                            <p class="card-text">{{ user.lastName }}</p>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h3 class="card-subtitle mb-2 text-muted">Email Address</h3>
+                            <p class="card-text">{{ user.email }}</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary mt-3" id="toggleChangePassword">Change Password</button>
+                    
+                    <form id="changePasswordForm" method="post" action="#">
+                        <div class="form-row mt-3">
+                            <div class="form-group col-md-3">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" class="form-control" id="newPassword" name="new_password" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success mt-3">Change</button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-warning" role="alert">
+                        No user is currently logged in.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% block javascripts %}
+        <script>
+                document.getElementById('toggleChangePassword').addEventListener('click', function() {
+                    var form = document.getElementById('changePasswordForm');
+                    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+                });
+         </script>
+    {% endblock %}
+
+
+
+{% endblock %}
+
