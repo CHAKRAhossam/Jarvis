@@ -3,9 +3,15 @@
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+
+
+
+
+
 
 class SecurityController extends AbstractController
 {
@@ -33,5 +39,19 @@ class SecurityController extends AbstractController
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
+
+    #[Route('/getuser', name: 'user_auth', methods: ['GET'])]
+    public function loggedUser(Security $security): Response
+    {
+        return $this->render('security/profile.html.twig', [
+            'user' => $security->getUser(),
+        ]);
+    }
+
+  
+    
+
 }
+
+
 
