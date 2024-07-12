@@ -2,6 +2,7 @@
 
 {% block title %}Edit Profil{% endblock %}
 
+
 {% block body %}
     <h1>Edit Profil</h1>
 
@@ -31,5 +32,10 @@
             <button type="submit" class="btn btn-success mt-3">Change</button>
         </form>
     </div>
+{% block javascripts %}   
+
+     <script src="{{asset('js/password.js')}}"></script>
+
+{% endblock %}
 
 {% endblock %}
