@@ -47,7 +47,7 @@ class SecurityController extends AbstractController
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 
-    #[Route('/getuser', name: 'user_auth', methods: ['GET'])]
+    #[Route('/getuser', name: 'profil', methods: ['GET'])]
     public function loggedUser(Security $security): Response
     {
         return $this->render('security/profil.html.twig', [
