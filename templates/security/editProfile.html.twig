@@ -9,31 +9,27 @@
         {{ form_widget(form) }}
         <button class="btn btn-success m-1">{{ button_label|default('Update') }}</button>
     {{ form_end(form) }}
- 
-    <button type="button" class="btn btn-primary mt-3 " id="toggleChangePassword">Change Password</button>
-                    
-    <form id="changePasswordForm" method="post" action="#">
-        <div class="form-row mt-3">
-            <div class="form-group col-md-3">
-                 <label for="newPassword">New Password</label>
+
+    <div class="container">
+        {# Display flash messages #}
+        {% for label, messages in app.flashes %}
+            <div class="alert alert-{{ label }} mt-3" role="alert">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="button" class="btn btn-primary mt-3" id="toggleChangePassword">Change Password</button>
+
+        <form id="changePasswordForm" method="post" action="{{ path('change_password') }}" style="display: none;">
+            <div class="form-row mt-3">
+                <div class="form-group col-md-3">
+                    <label for="newPassword">New Password</label>
                     <input type="password" class="form-control" id="newPassword" name="new_password" required>
-             </div>
-        </div>
-        <button type="submit" class="btn btn-success mt-3">Change</button>
-    </form>
-               
-         
-
-    {% block javascripts %}
-        <script>
-                document.getElementById('toggleChangePassword').addEventListener('click', function() {
-                    var form = document.getElementById('changePasswordForm');
-                    form.style.display = form.style.display === 'none' ? 'block' : 'none';
-                });
-         </script>
-    {% endblock %}
-
-
-
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success mt-3">Change</button>
+        </form>
+    </div>
 
 {% endblock %}
