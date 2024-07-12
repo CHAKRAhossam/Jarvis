@@ -3,7 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="shortcut icon" type="image/png" href="{{asset('images/profile/w.png')}}" />
         <link rel="stylesheet" href="{{asset('css/styles.min.css')}}" />
+        <link rel="stylesheet" href="{{asset('css/profil.css')}}" />
+
         <link rel="stylesheet" href="{{asset('css/icons/tabler-icons/tabler-icons.css')}}" />
 
         {% block stylesheets %}
@@ -65,6 +68,8 @@
                     <span class="hide-menu">Alerts</span>
                     </a>
                 </li>
+
+                {% if  is_granted('ROLE_ADMIN')  %}
                 <li class="sidebar-item">
                 <a class="sidebar-link" href="{{ path('user_index') }}" aria-expanded="false">
                     <span>
@@ -73,12 +78,14 @@
                     <span class="hide-menu">Users</span>
                     </a>
                 </li>
+                {% endif  %}
+
                 <li class="sidebar-item">
-                    <a class="sidebar-link" href="./ui-forms.html" aria-expanded="false">
+                    <a class="sidebar-link" href="{{ path('site_index') }}" aria-expanded="false">
                     <span>
-                        <i class="ti ti-file-description"></i>
+                      <i class="ti ti-world-www"></i>
                     </span>
-                    <span class="hide-menu">Forms</span>
+                    <span class="hide-menu">Sites</span>
                     </a>
                 </li>
                 <li class="sidebar-item">
@@ -157,13 +164,20 @@
                 <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
                 <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
                     <li class="nav-item dropdown">
+
                     <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
                         aria-expanded="false">
                         <img src="{{asset('images/profile/user-1.jpg')}}" alt="" width="35" height="35" class="rounded-circle">
+                          {% if app.user %}
+                        {{ app.user.firstName }}
+                        {{ app.user.lastName }}
+
+                    {% endif %}
+
                     </a>
                     <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
                         <div class="message-body">
-                        <a href="javascript:void(0)" class="d-flex align-items-center gap-2 dropdown-item">
+                        <a href="{{ path('profil') }}" class="d-flex align-items-center gap-2 dropdown-item">
                             <i class="ti ti-user fs-6"></i>
                             <p class="mb-0 fs-3">My Profile</p>
                         </a>
@@ -198,6 +212,7 @@
         <script src="{{asset('libs/jquery/dist/jquery.min.js')}}"></script>
         <script src="{{asset('js/sidebarmenu.js')}}"></script>
         <script src="{{asset('js/app.min.js')}}"></script>
+        <script src="{{asset('js/password.js')}}"></script>
         <script src="{{asset('libs/simplebar/dist/simplebar.js')}}"></script>        
     </body>
 
