@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Profil{% endblock %}
+
+{% block body %}
+    <h1>Edit Profil</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-success m-1">{{ button_label|default('Update') }}</button>
+    {{ form_end(form) }}
+ 
+    <button type="button" class="btn btn-primary mt-3 " id="toggleChangePassword">Change Password</button>
+                    
+    <form id="changePasswordForm" method="post" action="#">
+        <div class="form-row mt-3">
+            <div class="form-group col-md-3">
+                 <label for="newPassword">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" name="new_password" required>
+             </div>
+        </div>
+        <button type="submit" class="btn btn-success mt-3">Change</button>
+    </form>
+               
+         
+
+    {% block javascripts %}
+        <script>
+                document.getElementById('toggleChangePassword').addEventListener('click', function() {
+                    var form = document.getElementById('changePasswordForm');
+                    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+                });
+         </script>
+    {% endblock %}
+
+
+
+
+{% endblock %}

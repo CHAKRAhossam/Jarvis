@@ -1,12 +1,19 @@
 <?php
 
 namespace App\Controller;
+use App\Entity\User;
 
+
+use App\Form\EditProfilType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\HttpFoundation\Request;
+use Doctrine\ORM\EntityManagerInterface;
+
+
 
 
 
@@ -43,8 +50,26 @@ class SecurityController extends AbstractController
     #[Route('/getuser', name: 'user_auth', methods: ['GET'])]
     public function loggedUser(Security $security): Response
     {
-        return $this->render('security/profile.html.twig', [
+        return $this->render('security/profil.html.twig', [
             'user' => $security->getUser(),
+        ]);
+    }
+
+    #[Route('/{id}/editProfil', name: 'user_editprofil', methods: ['GET', 'POST'])]
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(EditProfilType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('user_auth', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('security/editProfile.html.twig', [
+            'user' => $user,
+            'form' => $form,
         ]);
     }
 
