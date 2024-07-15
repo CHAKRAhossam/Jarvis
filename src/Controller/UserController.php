@@ -26,7 +26,7 @@ class UserController extends AbstractController
         $this->passwordHasher = $passwordHasher;
     }
 
-     #[Route('/users', name: 'user_index', methods: ['GET'])]
+     #[Route('/', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
@@ -45,7 +45,7 @@ class UserController extends AbstractController
     }
 
 
-    #[Route('/newuser', name: 'user_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = new User();

@@ -15,13 +15,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 
-
-
-
-
-
-
-
 class SecurityController extends AbstractController
 {
 
@@ -65,16 +58,27 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/editprofil', name: 'user_editprofil', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    #[Route('/{id}/profil/edit', name: 'user_editprofil', methods: ['GET', 'POST'])]
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
     {
         $form = $this->createForm(EditProfilType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+            $plainPassword = $form->get('password')->getData();
+            if (!empty($plainPassword)) {
+                $encodedPassword = $passwordHasher->hashPassword($user, $plainPassword);
+                $user->setPassword($encodedPassword);
 
-            return $this->redirectToRoute('user_auth', [], Response::HTTP_SEE_OTHER);
+                // Add a flash message for successful password change
+                $this->addFlash('success', 'Password changed successfully.');
+            }
+
+            $entityManager->flush();
+            // Add a flash message for successful password change
+            $this->addFlash('success', 'Profil updated successfully.');
+
+            return $this->redirectToRoute('user_editprofil',['id' => $user->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('security/editProfile.html.twig', [
@@ -83,28 +87,7 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    //function to change THE  user password
-    #[Route('/change-password', name: 'change_password', methods: ['POST'])]
-    public function changePassword(Request $request, EntityManagerInterface $entityManager): Response
-    {
-        /** @var User $user */
-        $user = $this->getUser();
-
-        $newPassword = $request->request->get('new_password');
-
-        if ($newPassword) {
-            $hashedPassword = $this->passwordHasher->hashPassword($user, $newPassword);
-            $user->setPassword($hashedPassword);
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Password changed successfully.');
-        } else {
-            $this->addFlash('error', 'Please enter a new password.');
-        }
-
-        return $this->redirectToRoute('user_editprofil', ['id' => $user->getId()]);
-    }
+   
 }
 
 

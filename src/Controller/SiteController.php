@@ -12,10 +12,10 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface;
 
-#[Route('/site-management')]
+#[Route('/sites')]
 class SiteController extends AbstractController
 {
-    #[Route('/sites', name: 'site_index', methods: ['GET'])]
+    #[Route('/', name: 'site_index', methods: ['GET'])]
     public function index(Request $request, SiteRepository $siteRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
@@ -32,7 +32,7 @@ class SiteController extends AbstractController
         ]);
     }
 
-    #[Route('/newsite', name: 'site_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'site_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $site = new Site();
