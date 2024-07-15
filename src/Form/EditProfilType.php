@@ -7,8 +7,9 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+
 
 
 
@@ -34,8 +35,16 @@ class EditProfilType extends AbstractType
         ->add('last_name', TextType::class, [
             'label' => 'Last Name',
             'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Enter last Name'],
+            
 
-        ]);
+        ])
+        ->add('password', PasswordType::class, [
+            'label' => 'Password',
+            'required' => false,
+            'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Enter password'],
+            
+        ])
+        ;
 }
 
 
