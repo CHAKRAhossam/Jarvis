@@ -15,49 +15,35 @@ use Knp\Component\Pager\PaginatorInterface;
 
 
 
-#[Route('/user')]
+#[Route('/user-management')]
 class UserController extends AbstractController
 {
-
- 
-
-    private UserPasswordHasherInterface $passwordHasher;
+     private UserPasswordHasherInterface $passwordHasher;
 
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
         $this->passwordHasher = $passwordHasher;
     }
 
- 
-  
-
-    #[Route('/', name: 'user_index', methods: ['GET'])]
+     #[Route('/users', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $queryBuilder = $userRepository->createQueryBuilder('u');
-    
-        if ($search) {
-            $queryBuilder
-                ->where('u.firstName LIKE :search OR u.lastName LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
-        }
-    
-        $query = $queryBuilder->getQuery();
-    
-        $pagination = $paginator->paginate(
-            $query,
-            $request->query->getInt('page', 1), // Current page number, defaults to 1
-            5 // Number of items per page
-        );
-    
-        return $this->render('user/index.html.twig', [
-            'pagination' => $pagination,
-        ]);
+     $search = $request->query->get('search');
+    $query = $userRepository->findWithSearchQuery($search);
+
+    $pagination = $paginator->paginate(
+        $query,
+        $request->query->getInt('page', 1), // Current page number, defaults to 1
+        5 // Number of items per page
+    );
+
+    return $this->render('user/index.html.twig', [
+        'pagination' => $pagination,
+    ]);
     }
 
 
-    #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
+    #[Route('/newuser', name: 'user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = new User();
