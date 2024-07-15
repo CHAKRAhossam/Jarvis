@@ -18,11 +18,5 @@ class HomeController extends AbstractController
         ]);
     }
 
-    public function renderWithUser(string $view, array $parameters = [], ?Request $request = null): Response
-    {
-        $user = $this->getUser();
-        $parameters['logged_in_user'] = $user;
 
-        return $this->render($view, $parameters);
-    }
 }
