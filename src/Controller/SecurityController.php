@@ -32,7 +32,7 @@ class SecurityController extends AbstractController
         $this->passwordHasher = $passwordHasher;
     }
 
-    #[Route(path: '/', name: 'app_login')]
+    #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         // Check if the user is already logged in
@@ -57,7 +57,7 @@ class SecurityController extends AbstractController
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 
-    #[Route('/getuser', name: 'profil', methods: ['GET'])]
+    #[Route('/profil', name: 'profil', methods: ['GET'])]
     public function loggedUser(Security $security): Response
     {
         return $this->render('security/profil.html.twig', [
@@ -65,7 +65,7 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/editProfil', name: 'user_editprofil', methods: ['GET', 'POST'])]
+    #[Route('/{id}/editprofil', name: 'user_editprofil', methods: ['GET', 'POST'])]
     public function edit(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(EditProfilType::class, $user);

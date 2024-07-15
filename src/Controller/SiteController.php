@@ -10,19 +10,29 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Knp\Component\Pager\PaginatorInterface;
 
-#[Route('/site')]
+#[Route('/site-management')]
 class SiteController extends AbstractController
 {
-    #[Route('/', name: 'site_index', methods: ['GET'])]
-    public function index(SiteRepository $siteRepository): Response
+    #[Route('/sites', name: 'site_index', methods: ['GET'])]
+    public function index(Request $request, SiteRepository $siteRepository, PaginatorInterface $paginator): Response
     {
+        $search = $request->query->get('search');
+        $query = $siteRepository->findWithSearchQuery($search);
+    
+        $pagination = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1), // Current page number, defaults to 1
+            5 // Number of items per page
+        );
+    
         return $this->render('site/index.html.twig', [
-            'sites' => $siteRepository->findAll(),
+            'pagination' => $pagination,
         ]);
     }
 
-    #[Route('/new', name: 'site_new', methods: ['GET', 'POST'])]
+    #[Route('/newsite', name: 'site_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $site = new Site();

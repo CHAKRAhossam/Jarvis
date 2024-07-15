@@ -19,20 +19,14 @@ use Knp\Component\Pager\PaginatorInterface;
 #[Route('/user')]
 class UserController extends AbstractController
 {
-
- 
-
-    private UserPasswordHasherInterface $passwordHasher;
+     private UserPasswordHasherInterface $passwordHasher;
 
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
         $this->passwordHasher = $passwordHasher;
     }
 
- 
-  
-
-    #[Route('/', name: 'user_index', methods: ['GET'])]
+     #[Route('/users', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
@@ -51,7 +45,7 @@ class UserController extends AbstractController
     }
 
 
-    #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
+    #[Route('/newuser', name: 'user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = new User();

@@ -3,6 +3,11 @@
 {% block body %}
    <h1 class="mb-4">Sites</h1>
 
+    <form method="get" action="{{ path('site_index') }}" class="form-inline mb-3">
+        <input type="text" name="search" class="form-control mr-2" value="{{ app.request.query.get('search') }}" placeholder="Search sites">
+        <button type="submit" class="btn btn-outline-secondary m-1 my-2">Search</button>
+    </form>
+
     <table class="table">
         <thead>
             <tr>
@@ -15,7 +20,7 @@
             </tr>
         </thead>
         <tbody>
-        {% for site in sites %}
+        {% for site in pagination.items %}
             <tr>
                 <td>{{ site.id }}</td>
                 <td>{{ site.serverPath }}</td>
@@ -34,6 +39,9 @@
         {% endfor %}
         </tbody>
     </table>
+     <div class="navigation">
+        {{ knp_pagination_render(pagination) }}
+    </div>
     <a href="{{ path('site_new') }}" class="btn btn-success m-1">Create new</a>
 {% endblock %}
 
