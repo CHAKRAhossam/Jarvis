@@ -36,8 +36,8 @@ class UserController extends AbstractController
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
-        $queryBuilder = $userRepository->getSearchQueryBuilder($search);
-        $query = $queryBuilder->getQuery();
+        $users = $userRepository->getFiltredUsers($search);
+        $query = $users->getQuery();
 
         $pagination = $paginator->paginate(
             $query,

@@ -21,8 +21,8 @@ class CommandController extends AbstractController
     public function index(Request $request, CommandRepository $commandRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
-        $queryBuilder = $commandRepository->getSearchQueryBuilder($search);
-        $query = $queryBuilder->getQuery();
+        $commands = $commandRepository->getFiltedCommands($search);
+        $query = $commands->getQuery();
 
         $pagination = $paginator->paginate(
             $query,
