@@ -21,22 +21,15 @@ class CommandController extends AbstractController
     public function index(Request $request, CommandRepository $commandRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
-        $queryBuilder = $commandRepository->createQueryBuilder('c');
-    
-        if ($search) {
-            $queryBuilder
-                ->where('c.command LIKE :search OR c.logPath LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
-        }
-    
+        $queryBuilder = $commandRepository->getSearchQueryBuilder($search);
         $query = $queryBuilder->getQuery();
-    
+
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-    
+
         return $this->render('command/index.html.twig', [
             'pagination' => $pagination,
         ]);

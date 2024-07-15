@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Command;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<Command>
@@ -15,6 +16,21 @@ class CommandRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Command::class);
     }
+
+    public function getSearchQueryBuilder(?string $search): QueryBuilder
+    {
+        $queryBuilder = $this->createQueryBuilder('c');
+
+        if ($search) {
+            $queryBuilder
+                ->where('c.command LIKE :search OR c.logPath LIKE :search')
+                ->setParameter('search', '%' . $search . '%');
+        }
+
+        return $queryBuilder;
+    }
+
+    
 
     //    /**
     //     * @return Command[] Returns an array of Command objects
