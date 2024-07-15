@@ -17,17 +17,17 @@ class CommandRepository extends ServiceEntityRepository
         parent::__construct($registry, Command::class);
     }
 
-    public function getSearchQueryBuilder(?string $search): QueryBuilder
+    public function getFiltedCommands(?string $search): QueryBuilder
     {
-        $queryBuilder = $this->createQueryBuilder('c');
+        $commands = $this->createQueryBuilder('c');
 
         if ($search) {
-            $queryBuilder
+            $commands
                 ->where('c.command LIKE :search OR c.logPath LIKE :search')
                 ->setParameter('search', '%' . $search . '%');
         }
 
-        return $queryBuilder;
+        return $commands;
     }
 
     
