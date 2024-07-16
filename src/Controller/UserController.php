@@ -15,6 +15,7 @@ use Knp\Component\Pager\PaginatorInterface;
 
 
 
+
 #[Route('/user')]
 class UserController extends AbstractController
 {
@@ -35,22 +36,15 @@ class UserController extends AbstractController
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
-        $queryBuilder = $userRepository->createQueryBuilder('u');
-    
-        if ($search) {
-            $queryBuilder
-                ->where('u.firstName LIKE :search OR u.lastName LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
-        }
-    
-        $query = $queryBuilder->getQuery();
-    
+        $users = $userRepository->getFiltredUsers($search);
+        $query = $users->getQuery();
+
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-    
+
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
         ]);

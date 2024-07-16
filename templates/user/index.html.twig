@@ -3,54 +3,89 @@
 {% block title %}User index{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Users</h1>
 
-    <!-- Search Form -->
-    <form method="get" action="{{ path('user_index') }}" class="form-inline mb-3">
-        <input type="text" name="search" class="form-control mr-2" placeholder="Search by name" value="{{ app.request.get('search') }}">
-        <button type="submit" class="btn btn-outline-secondary m-1 my-2">Search</button>
-    </form>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th scope="row">Id</th>
-                <th scope="row">Email</th>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Roles</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for user in pagination.items %}
-            <tr>
-                <td>{{ user.id }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.firstName }}</td>
-                <td>{{ user.lastName }}</td>
-                <td>
-                    {% for role in user.roles %}
-                        {{ role }}{% if not loop.last %}, {% endif %}
-                    {% endfor %}
-                </td>
-                <td class="d-flex justify-content-start">
-                    <a href="{{ path('user_show', {'id': user.id}) }}" class="btn btn-secondary m-1">Show</a>
-                    <a href="{{ path('user_edit', {'id': user.id}) }}" class="btn btn-primary m-1">Edit</a>
-                    <form method="post" action="{{ path('user_delete', {'id': user.id}) }}" style="display: inline-block">
-                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
-                        <button type="submit" class="btn btn-danger m-1">Delete</button>
-                    </form>
-                </td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+<div class="card w-100">
+              <div class="card-body p-4"> 
+                
+                <h4 class="card-title fw-semibold mb-4">Users List</h4>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{{ path('user_new') }}" class="btn btn-success my-3">Add User</a>
+                </div>
+                <div class="table-responsive">
+                <!-- Search Form -->
+                <div class="mb-3">
+                    <form method="get" action="{{ path('user_index') }}" class="form-inline mb-3">
+                        <label for="UserSearch " class="form-label">Search User</label>
+                        <input type="text" name="search" class="form-control mr-2" id="UserSearch" placeholder="Search by name" value="{{ app.request.get('search') }}">
+                        <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
+                    </form>      
+                </div>  
+                  <table class="table text-nowrap mb-0 align-middle">
+                    <thead class="text-dark fs-4">
+                      <tr>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Id</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Email</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">First Name</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Last Name</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Roles</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Actions</h6>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    {% for user in pagination.items %}
+                      <tr>
+                        <td class="border-bottom-0"><h6 class="fw-semibold mb-0">{{ user.id }}</h6></td>
+                        <td class="border-bottom-0">
+                            <h6 class="fw-semibold mb-1">{{ user.email }}</h6>
+                        </td>
+                        <td class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">{{ user.firstName }}</h6>
+                        </td>
+                        <td class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0 fs-4">{{ user.lastName }}</h6>
+                        </td>
+                        <td class="border-bottom-0">
+                          <div class="d-flex align-items-center gap-2">
+                          
+                                    {% if 'ROLE_ADMIN' in user.roles %}
+                                        <span class="badge bg-success rounded-3 fw-semibold">Admin</span>
+                                    {% elseif 'ROLE_USER' in user.roles %}
+                                        <span class="badge bg-secondary rounded-3 fw-semibold">User</span>
+                                    {% endif %}
+                          
+                          </div>
+                        </td>
+                        <td class="border-bottom-0">
+                            <a href="{{ path('user_show', {'id': user.id}) }}" class="btn btn-outline-primary m-1">Show</a>
+                            <a href="{{ path('user_edit', {'id': user.id}) }}" class="btn btn-outline-warning m-1">edit</a>
+                            <form method="post" action="{{ path('user_delete', {'id': user.id}) }}" style="display: inline-block">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                                <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
+                            </form>                     
+                        </td>
+                      </tr>  
+                    {% endfor %}                     
+                    </tbody>
+                  </table>
+                  <!-- Pagination Controls -->
+                  <div class="navigation">
+                    {{ knp_pagination_render(pagination) }}
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <!-- Pagination Controls -->
-    <div class="navigation">
-        {{ knp_pagination_render(pagination) }}
-    </div>
-
-    <a href="{{ path('user_new') }}" class="btn btn-success m-1">Create new</a>
 {% endblock %}

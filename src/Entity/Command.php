@@ -18,10 +18,10 @@ class Command
     private ?string $command = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?\DateTimeInterface $planning_date = null;
+    private ?\DateTimeInterface $planningDate = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $log_path = null;
+    private ?string $logPath = null;
 
     #[ORM\Column(length: 70)]
     private ?string $status = null;
@@ -59,24 +59,24 @@ class Command
 
     public function getPlanningDate(): ?\DateTimeInterface
     {
-        return $this->planning_date;
+        return $this->planningDate;
     }
 
-    public function setPlanningDate(\DateTimeInterface $planning_date): static
+    public function setPlanningDate(\DateTimeInterface $planningDate): static
     {
-        $this->planning_date = $planning_date;
+        $this->planningDate = $planningDate;
 
         return $this;
     }
 
     public function getLogPath(): ?string
     {
-        return $this->log_path;
+        return $this->logPath;
     }
 
-    public function setLogPath(string $log_path): static
+    public function setLogPath(string $logPath): static
     {
-        $this->log_path = $log_path;
+        $this->logPath = $logPath;
 
         return $this;
     }
