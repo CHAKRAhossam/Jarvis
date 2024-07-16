@@ -41,7 +41,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
      * @param string|null $search
      * @return Query
      */
-    public function findWithSearchQuery(?string $search): Query
+    public function getFiltredUser(?string $search): Query
     {
         $queryBuilder = $this->createQueryBuilder('u');
 
