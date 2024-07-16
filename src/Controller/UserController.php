@@ -17,7 +17,6 @@ use Knp\Component\Pager\PaginatorInterface;
 class UserController extends AbstractController
 {
      private UserPasswordHasherInterface $passwordHasher;
-
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
         $this->passwordHasher = $passwordHasher;
