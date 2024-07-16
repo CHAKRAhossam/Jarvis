@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-4">Site</h1>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <td>{{ site.id }}</td>
+                </tr>
+                <tr>
+                    <th>Server Path</th>
+                    <td>{{ site.serverPath }}</td>
+                </tr>
+                <tr>
+                    <th>Host</th>
+                    <td>{{ site.host }}</td>
+                </tr>
+                <tr>
+                    <th>Platform</th>
+                    <td>{{ site.plateform }}</td>
+                </tr>
+                <tr>
+                    <th>Server</th>
+                    <td>{{ site.server.host }}</td>
+                </tr>
+            </thead>
+        </table>
+
+        <a href="{{ path('site_index') }}" class="btn btn-secondary ">Back to list</a>
+        <a href="{{ path('site_edit', {'id': site.id}) }}" class="btn btn-primary mx-2">Edit</a>
+
+
+
+        <form method="post" action="{{ path('site_delete', {'id': site.id}) }}" style="display:inline-block;">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ site.id) }}">
+            <button class="btn btn-danger">Delete</button>
+        </form>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{{ path('site_commands', {'id': site.id}) }}" class="btn btn-info float-right m-1">See Commands</a>
+        </div>  
+</div>
+{% endblock %}

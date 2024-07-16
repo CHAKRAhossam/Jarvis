@@ -13,26 +13,16 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 
-
-
-
 #[Route('/user')]
 class UserController extends AbstractController
 {
-
- 
-
-    private UserPasswordHasherInterface $passwordHasher;
-
+     private UserPasswordHasherInterface $passwordHasher;
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
         $this->passwordHasher = $passwordHasher;
     }
 
- 
-  
-
-    #[Route('/', name: 'user_index', methods: ['GET'])]
+     #[Route('/', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');

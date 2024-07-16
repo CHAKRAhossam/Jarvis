@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>{{ is_edit ? 'Edit Site' : 'Create new Site' }}</h1>
+
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    {{ form_label(form.server_path, 'Server Path', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.server_path, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.server_path) }}
+                </div>
+                <div class="form-group col-md-6">
+                    {{ form_label(form.host, 'Host', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.host, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.host) }}
+                </div>
+            </div>
+            <div class="form-row my-3">
+                <div class="form-group col-md-6">
+                    {{ form_label(form.plateform, 'Platform', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.plateform, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.plateform) }}
+                </div>
+                <datalist id="platform-list">
+                    <option value="Laravel"></option>
+                    <option value="Symfony"></option>
+                    <option value="WordPress"></option>
+                </datalist>
+                 <div class="form-group col-md-6">
+                    {{ form_label(form.server, 'Server', {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.server, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.server) }}
+                </div>
+            
+            </div>
+            <button class="btn btn-primary">{{ is_edit ? 'Update' : 'Create' }}</button>
+        {{ form_end(form) }}
+
+        <a href="{{ path('site_index') }}" class="btn btn-secondary mt-3">Back to list</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+   <h1 class="mb-4">Sites</h1>
+
+    <form method="get" action="{{ path('site_index') }}" class="form-inline mb-3">
+        <input type="text" name="search" class="form-control mr-2" value="{{ app.request.query.get('search') }}" placeholder="Search sites">
+        <button type="submit" class="btn btn-outline-secondary m-1 my-2">Search</button>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Server Path</th>
+                <th>Host</th>
+                <th>Platform</th>
+                <th>Server</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for site in pagination.items %}
+            <tr>
+                <td>{{ site.id }}</td>
+                <td>{{ site.serverPath }}</td>
+                <td>{{ site.host }}</td>
+                <td>{{ site.plateform }}</td>
+                <td>{{ site.server.host }}</td>
+                <td class="d-flex justify-content-start">
+                    <a href="{{ path('site_show', {'id': site.id}) }}" class="btn btn-secondary m-1">show</a>
+                    <a href="{{ path('site_edit', {'id': site.id}) }}" class="btn btn-primary m-1  mx-2">edit</a>
+                    <form method="post" action="{{ path('site_delete', {'id': site.id}) }}" style="display:inline-block;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ site.id) }}">
+                        <button class="btn btn-danger m-1">delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+     <div class="navigation">
+        {{ knp_pagination_render(pagination) }}
+    </div>
+    <a href="{{ path('site_new') }}" class="btn btn-success m-1">Create new</a>
+{% endblock %}
+

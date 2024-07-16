@@ -5,6 +5,8 @@ namespace App\Repository;
 use App\Entity\Site;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\Query;
+
 
 /**
  * @extends ServiceEntityRepository<Site>
@@ -15,29 +17,22 @@ class SiteRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Site::class);
     }
+    /**
+     * Get sites with optional search query.
+     *
+     * @param string|null $search
+     * @return Query
+     */
+    public function getFiltredSites(?string $search): Query
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
 
-    //    /**
-    //     * @return Site[] Returns an array of Site objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+        if ($search) {
+            $queryBuilder
+                ->where('s.plateform LIKE :search OR s.host LIKE :search') // Adjust fields as necessary
+                ->setParameter('search', '%' . $search . '%');
+        }
 
-    //    public function findOneBySomeField($value): ?Site
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $queryBuilder->getQuery();
+    }
 }

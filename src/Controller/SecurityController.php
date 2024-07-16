@@ -1,14 +1,30 @@
 <?php
 
 namespace App\Controller;
+use App\Entity\User;
 
+
+use App\Form\EditProfilType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\HttpFoundation\Request;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
 
 class SecurityController extends AbstractController
 {
+
+    private $passwordHasher;
+
+    public function __construct(UserPasswordHasherInterface $passwordHasher)
+    {
+        $this->passwordHasher = $passwordHasher;
+    }
+
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
@@ -33,5 +49,46 @@ class SecurityController extends AbstractController
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
+
+    #[Route('/profil', name: 'profil', methods: ['GET'])]
+    public function loggedUser(Security $security): Response
+    {
+        return $this->render('security/profil.html.twig', [
+            'user' => $security->getUser(),
+        ]);
+    }
+
+    #[Route('/{id}/profil/edit', name: 'user_editprofil', methods: ['GET', 'POST'])]
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
+    {
+        $form = $this->createForm(EditProfilType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $plainPassword = $form->get('password')->getData();
+            if (!empty($plainPassword)) {
+                $encodedPassword = $passwordHasher->hashPassword($user, $plainPassword);
+                $user->setPassword($encodedPassword);
+
+                // Add a flash message for successful password change
+                $this->addFlash('success', 'Password changed successfully.');
+            }
+
+            $entityManager->flush();
+            // Add a flash message for successful password change
+            $this->addFlash('success', 'Profil updated successfully.');
+
+            return $this->redirectToRoute('user_editprofil',['id' => $user->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('security/editProfile.html.twig', [
+            'user' => $user,
+            'form' => $form,
+        ]);
+    }
+
+   
 }
+
+
 

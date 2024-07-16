@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commands for {{ site.host }}{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-4">Commands for site : <u>{{ site.host }}</u></h1>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Command</th>
+                    <th>User</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for command in commands %}
+                    <tr>
+                        <td>{{ command.id }}</td>
+                        <td>{{ command.command }}</td>
+                        <td>{{ command.user.lastName }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4">No commands found for this site.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{{ path('site_index') }}" class="btn btn-secondary">Back to site list</a>
+    </div>
+{% endblock %}
