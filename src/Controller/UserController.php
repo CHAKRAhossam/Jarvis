@@ -13,9 +13,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 
-
-
-
 #[Route('/user')]
 class UserController extends AbstractController
 {
