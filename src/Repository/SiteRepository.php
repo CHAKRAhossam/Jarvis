@@ -23,7 +23,7 @@ class SiteRepository extends ServiceEntityRepository
      * @param string|null $search
      * @return Query
      */
-    public function findWithSearchQuery(?string $search): Query
+    public function getFiltredSites(?string $search): Query
     {
         $queryBuilder = $this->createQueryBuilder('s');
 

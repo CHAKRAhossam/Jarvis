@@ -19,7 +19,7 @@ class SiteController extends AbstractController
     public function index(Request $request, SiteRepository $siteRepository, PaginatorInterface $paginator): Response
     {
         $search = $request->query->get('search');
-        $query = $siteRepository->findWithSearchQuery($search);
+        $query = $siteRepository->getFiltredSites($search);
     
         $pagination = $paginator->paginate(
             $query,
