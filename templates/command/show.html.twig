@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Command{% endblock %}
+
+{% block body %}
+      <div class="container-fluid">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title fw-semibold mb-4">Command</h5>
+            <h2>Command ID : {{ command.id }}</h2>
+            <h4 class="pt-4 pb-1">Command : {{ command.command }}</h4>
+            <h4 class="py-1">Log : {{ command.logPath }}</h4>
+            <h4 class="py-1">User : {{ command.user.firstName }} {{ command.user.lastName }} </h4>
+            <h4 class="py-1">Site : {{ command.site.host }}</h4>
+            <h4 class="py-1">Status : {{ command.status }}</h4>
+            <h4 class="py-1">Created at : {{ command.createdAt|date('d-m-Y') }}</h4>
+            {% if command.planningDate is not null %}
+              <h4 class="py-1">Planing date : {{ command.planningDate|date('d-m-Y') }}</h4>
+            {% else %}
+              <h4 class="py-1">Planing date : No planning date</h4>
+            {% endif %}
+            {% if command.launchedAt is not null %}
+              <h4 class="py-1">launched At : {{ command.launchedAt|date('d-m-Y') }}</h4>
+            {% else %}
+              <h4 class="py-1">launched At : Not yet</h4>
+            {% endif %}
+            <a href="{{ path('command_edit', {'id': command.id}) }}" class="btn btn-outline-warning btn-lg btn-block m-3">edit</a>
+            <a href="{{ path('command_index') }}" class="btn btn-outline-danger btn-lg btn-block m-3">back</a>
+          </div>
+        </div>
+      </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add Command{% endblock %}
+
+{% block body %}
+<div class="example-wrapper">
+    <h5 class="card-title fw-semibold mb-4">Add command</h5>
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.site, 'Site', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.site, {'attr': {'class': 'form-select'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.command, 'Command', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.command, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.logPath, 'Log Path', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.logPath, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.status, 'Status', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.planningDate, 'Planning date', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.planningDate, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

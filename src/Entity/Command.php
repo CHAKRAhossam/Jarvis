@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Entity;
 
 use App\Repository\CommandRepository;
@@ -17,7 +16,7 @@ class Command
     #[ORM\Column(length: 100)]
     private ?string $command = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
     private ?\DateTimeInterface $planningDate = null;
 
     #[ORM\Column(length: 255)]
@@ -29,7 +28,7 @@ class Command
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $launchedAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'commands')]
@@ -62,7 +61,7 @@ class Command
         return $this->planningDate;
     }
 
-    public function setPlanningDate(\DateTimeInterface $planningDate): static
+    public function setPlanningDate(?\DateTimeInterface $planningDate): static
     {
         $this->planningDate = $planningDate;
 
@@ -110,7 +109,7 @@ class Command
         return $this->launchedAt;
     }
 
-    public function setLaunchedAt(\DateTimeImmutable $launchedAt): static
+    public function setLaunchedAt(?\DateTimeImmutable $launchedAt): static
     {
         $this->launchedAt = $launchedAt;
 
