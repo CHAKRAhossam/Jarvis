@@ -10,7 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: ServerRepository::class)]
 class Server
 {
-    
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -18,10 +17,7 @@ class Server
 
     #[ORM\Column(length: 70)]
     private ?string $host = null;
-
-    
-
-    
+  
     /**
      * @var Collection<int, Site>
      */
