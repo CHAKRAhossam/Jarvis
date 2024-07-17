@@ -8,13 +8,64 @@
     .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
 </style>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/xampp/htdocs/projects/webpick/jarvis/src/Controller/ServerController.php</code></li>
-        <li>Your template at <code>C:/xampp/htdocs/projects/webpick/jarvis/templates/server/index.html.twig</code></li>
-    </ul>
-</div>
+<div class="card w-100">
+              <div class="card-body p-4"> 
+                
+                <h4 class="card-title fw-semibold mb-4">Servers List</h4>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{{ path('server_new') }}" class="btn btn-success my-3">Add Server</a>
+                </div>
+                <div class="table-responsive">
+                <!-- Search Form -->
+                <div class="mb-3">
+                    <form method="get" action="{{ path('server_index') }}" class="form-inline mb-3">
+                        <label for="ServerSearch " class="form-label">Search Server</label>
+                        <input type="text" name="search" class="form-control mr-2" id="ServerSearch" placeholder="Search by name" value="{{ app.request.get('search') }}">
+                        <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
+                    </form>      
+                </div>  
+                  <table class="table text-nowrap mb-0 align-middle">
+                    <thead class="text-dark fs-4">
+                      <tr>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Id</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">host</h6>
+                        </th>
+                        
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Actions</h6>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    {% for server in pagination.items %}
+                      <tr>
+                        <td class="border-bottom-0"><h6 class="fw-semibold mb-0">{{ server.id }}</h6></td>
+                        <td class="border-bottom-0">
+                            <h6 class="fw-semibold mb-1">{{ server.host }}</h6>
+                        
+                        
+                        <td class="border-bottom-0">
+                            <a href="{{ path('server_show', {'id': server.id}) }}" class="btn btn-outline-primary m-1">Show</a>
+                            <a href="{{ path('server_edit', {'id': server.id}) }}" class="btn btn-outline-warning m-1">edit</a>
+                            {% if is_granted('ROLE_ADMIN') %}
+                            <form method="post" action="{{ path('server_delete', {'id': server.id}) }}" style="display: inline-block">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ server.id) }}">
+                                <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
+                            </form> 
+                            {% endif %}                    
+                        </td>
+                      </tr>  
+                    {% endfor %}                     
+                    </tbody>
+                  </table>
+                  <!-- Pagination Controls -->
+                  <div class="navigation">
+                    {{ knp_pagination_render(pagination) }}
+                  </div>
+                </div>
+              </div>
+            </div>
 {% endblock %}
