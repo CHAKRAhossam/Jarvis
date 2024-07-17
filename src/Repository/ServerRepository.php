@@ -5,6 +5,8 @@ namespace App\Repository;
 use App\Entity\Server;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\QueryBuilder;
+
 
 /**
  * @extends ServiceEntityRepository<Server>
@@ -40,4 +42,16 @@ class ServerRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+    public function getFiltredServer(?string $search): QueryBuilder
+    {
+        $server = $this->createQueryBuilder('s');
+
+        if ($search) {
+            $server
+                ->where('s.host LIKE :search')
+                ->setParameter('search', '%' . $search . '%');
+        }
+
+        return $server;
+    }
 }

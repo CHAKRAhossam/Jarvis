@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Server{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1 class="mb-4">Server</h1>
+
+        <table class="table table-striped">
+            <tbody>
+                <tr>
+                    <th>Id</th>
+                    <td>{{ server.id }}</td>
+                </tr>
+                <tr>
+                    <th>host name</th>
+                    <td>{{ server.host }}</td>
+                </tr>
+                <tr>
+                <th>Sites Hosted</th>
+                <td>
+                {% if sites|length > 0 %}
+                    <ul>
+                        {% for site in sites %}
+                            <li>
+                                name :<a href="{{ path('site_show', {'id': site.id}) }}">{{ site.host }}</a>
+                                <ul>
+                                    <li>Server Path: <a target="_blank" href={{ site.serverPath }}>{{ site.serverPath }}</a></li>
+                                    <li>Platform: {{ site.plateform }}</li>
+                                </ul>
+                            </li>
+                            <br>
+                            <br>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No sites are currently hosted on this server.</p>
+                {% endif %}
+                </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ path('server_index') }}" class="btn btn-secondary">Back to list</a>
+
+        <a href="{{ path('server_edit', {'id': server.id}) }}" class="btn btn-primary m-1">Edit</a>
+
+        <form method="post" action="{{ path('server_delete', {'id': server.id}) }}" style="display: inline-block;">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ server.id) }}">
+            <button class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+{% endblock %}
