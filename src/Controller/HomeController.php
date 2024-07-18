@@ -5,15 +5,22 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\HttpFoundation\Request;
+use App\Repository\CommandRepository;
 
 class HomeController extends AbstractController
 {
-    #[Route('/home', name: 'app_home')]
-    public function index(): Response
+
+   #[Route('/home', name: 'app_home')]
+    public function dashboard(CommandRepository $commandRepository): Response
     {
+        $doneCount = $commandRepository->count(['status' => 'done']);
+        $inProgressCount = $commandRepository->count(['status' => 'inprogress']);
+        $rejectedCount = $commandRepository->count(['status' => 'rejected']);
+
         return $this->render('home/index.html.twig', [
-            'controller_name' => 'HomeController',
+            'doneCount' => $doneCount,
+            'inProgressCount' => $inProgressCount,
+            'rejectedCount' => $rejectedCount,
         ]);
     }
 

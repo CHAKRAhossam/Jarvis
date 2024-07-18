@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+            <div class="card w-100">
+              <div class="card-body p-4">
+                <h4 class="card-title fw-semibold mb-4">Commands history for {{ user.firstName }}</h4>
+                <div class="table-responsive">
+             
+                <div class="table-responsive">
+                  <table class="table text-nowrap mb-0 align-middle">
+                    <thead class="text-dark fs-4">
+                      <tr>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">Id</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">command</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">planing date</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">log path</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">status</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">site</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">created at</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">lunched at</h6>
+                        </th>
+                        <th class="border-bottom-0">
+                          <h6 class="fw-semibold mb-0">action</h6>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for command in commands %}
+                        <tr>
+                          <td class="border-bottom-0"><h6 class="fw-semibold mb-0">{{ command.id }}</h6></td>
+                          <td class="border-bottom-0">
+                              <h6 class="fw-semibold mb-1">{{ command.command }}</h6>
+                          </td>
+                          <td class="border-bottom-0">
+                            <h6 class="fw-semibold mb-0">{{ command.planningDate|date('d-m-Y') }}</h6>
+                          </td>
+                          <td class="border-bottom-0">
+                            <h6 class="fw-semibold mb-0 fs-4">{{ command.logPath }}</h6>
+                          </td>
+                          <td class="border-bottom-0">
+                            <div class="d-flex align-items-center gap-2">
+                              <span class="badge bg-danger rounded-3 fw-semibold">{{ command.status }}</span>
+                            </div>
+                          </td>
+                          <td class="border-bottom-0">
+                            <p class="mb-0 fw-normal">{{ command.site.host}}</p>
+                          </td>
+                          <td class="border-bottom-0">
+                            <p class="mb-0 fw-normal">{{ command.createdAt|date('d-m-Y') }}</p>
+                          </td>
+                          <td class="border-bottom-0">
+                            <p class="mb-0 fw-normal">{{ command.launchedAt|date('d-m-Y') }}</p>
+                          </td>
+                          <td class="border-bottom-0">
+                              <form method="post" action="{{ path('command_delete', {'id': command.id}) }}" style="display: inline-block">
+                                  <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ command.id) }}">
+                                  <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
+                              </form>                     
+                          </td>
+                        </tr>  
+                      {% endfor %}                   
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+{% endblock %}

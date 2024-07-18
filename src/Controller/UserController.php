@@ -12,6 +12,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+
 
 #[Route('/user')]
 class UserController extends AbstractController
@@ -49,22 +51,28 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                // Set the default password
+                $hashedPassword = $this->passwordHasher->hashPassword($user, 'tomodify');
+                $user->setPassword($hashedPassword);
+    
+                $entityManager->persist($user);
+                $entityManager->flush();
+                $this->addFlash('success', 'User has been created successfully.');
 
-             // Set the default password
-             $hashedPassword = $this->passwordHasher->hashPassword($user, 'tomodify');
-             $user->setPassword($hashedPassword);
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
+    
+                return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
+            } catch (UniqueConstraintViolationException $e) {
+                $this->addFlash('danger', 'Email already exists. Please choose a different email.');
+            }
         }
-
+    
         return $this->render('user/new.html.twig', [
             'user' => $user,
-            'form' => $form,
+            'form' => $form->createView(),
         ]);
     }
+    
 
     #[Route('/{id}', name: 'user_show', methods: ['GET'])]
     public function show(User $user): Response
@@ -82,6 +90,8 @@ class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->addFlash('success', 'User has been updated successfully.');
+
 
             return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -98,9 +108,28 @@ class UserController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token'))) {
             $entityManager->remove($user);
             $entityManager->flush();
+            $this->addFlash('warning', 'User has been deleted successfully.');
+
         }
 
         return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/user/commands', name: 'user_commands', methods: ['GET'])]
+    public function showUserCommands(): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user) {
+            throw $this->createAccessDeniedException('You must be logged in to view this page.');
+        }
+
+        $commands = $user->getCommands();
+
+        return $this->render('user/commandsHistory.html.twig', [
+            'user' => $user,
+            'commands' => $commands,
+        ]);
     }
 
 }
