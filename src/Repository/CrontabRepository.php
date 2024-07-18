@@ -20,33 +20,20 @@ class CrontabRepository extends ServiceEntityRepository
 
     public function getFiltedCrontabs(?string $search): QueryBuilder
     {
-        $crontabs = $this->createQueryBuilder('c');
+        $crontabs = $this->createQueryBuilder('c')
+            ->leftJoin('c.site', 's') // Join the Site table
+            ->addSelect('s'); // Select the Site data
 
         if ($search) {
-            $crontabs->Where($crontabs->expr()->like('c.name', ':search'))
+            $crontabs
+                ->where(' s.host LIKE :search')
                 ->setParameter('search', '%' . $search . '%');
         }
 
         return $crontabs;
-    }
-
-    #[Route('/{id}', name: 'crontab_show', methods: ['GET'])]
-    public function show(Command $command): Response
-    {
 
     }
 
-    #[Route('/{id}/edit', name: 'crontab_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Command $command, EntityManagerInterface $entityManager): Response
-    {
-
-    }
-
-    #[Route('/{id}', name: 'crontab_delete', methods: ['POST'])]
-    public function delete(Request $request, Command $command, EntityManagerInterface $entityManager): Response
-    {
-
-    }
 
     //    /**
     //     * @return Crontab[] Returns an array of Crontab objects

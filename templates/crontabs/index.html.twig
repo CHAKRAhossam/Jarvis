@@ -6,16 +6,16 @@
 
 <div class="card w-100">
   <div class="card-body p-4">
-    <h4 class="card-title fw-semibold mb-4">CRONTAB </h4>
+    <h4 class="card-title fw-semibold mb-4">Crontab </h4>
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-        <a href="" class="btn btn-success my-3">Add Crontab</a>
+        <a href="{{ path('crontab_new') }}" class="btn btn-success my-3">Add Crontab</a>
     </div>
     <div class="table-responsive">
     <!-- Search Form -->
     <div class="mb-3">
         <form method="get" action="{{ path('crontab_index') }}" class="form-inline mb-3">
             <label for="UserSearch " class="form-label">Search Cron</label>
-            <input type="text" name="search" class="form-control mr-2" id="UserSearch" placeholder="Search by Id" value="{{ app.request.get('search') }}">
+            <input type="text" name="search" class="form-control mr-2" id="UserSearch" placeholder="Search by Site" value="{{ app.request.get('search') }}">
             <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
         </form>
     </div>
@@ -26,9 +26,6 @@
           <tr>
             <th class="border-bottom-0">
               <h6 class="fw-semibold mb-0">Id</h6>
-            </th>
-            <th class="border-bottom-0">
-              <h6 class="fw-semibold mb-0">www_data</h6>
             </th>
             <th class="border-bottom-0">
               <h6 class="fw-semibold mb-0">CMD</h6>
@@ -46,6 +43,9 @@
               <h6 class="fw-semibold mb-0">Site</h6>
             </th>
             <th class="border-bottom-0">
+              <h6 class="fw-semibold mb-0">www_data</h6>
+            </th>
+            <th class="border-bottom-0">
               <h6 class="fw-semibold mb-0">action</h6>
             </th>
           </tr>
@@ -53,13 +53,13 @@
         <tbody>
         {% for crontab in pagination.items %}
           <tr>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-0">{{ crontab.id }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-1">{{ crontab.wwwData }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-0">{{ crontab.cmdLine }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-0 fs-4">{{ crontab.logPath }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-0 fs-4">{{ crontab.server.host }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-0 fs-4">{{ crontab.timing |date('d-m-Y')  }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-semibold mb-0 fs-4">{{ crontab.site.id }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-0">{{ crontab.id }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-0">{{ crontab.cmdLine }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.logPath }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.server.id }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.timing |date('d-m-Y')  }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.site.host }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-1">{{ crontab.wwwData }}</h6></td>
             <td class="border-bottom-0">
               <a href="{{ path('crontab_show', {'id': crontab.id}) }}" class="btn btn-outline-primary m-1">Show</a>
               <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-outline-warning m-1">edit</a>

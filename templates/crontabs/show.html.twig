@@ -13,10 +13,6 @@
                 <td>{{ crontab.id }}</td>
             </tr>
             <tr>
-                <th>www_data</th>
-                <td>{{ crontab.wwwData }}</td>
-            </tr>
-            <tr>
                 <th>CMD</th>
                 <td>{{ crontab.cmdLine }}</td>
             </tr>
@@ -34,7 +30,11 @@
             </tr>
             <tr>
                 <th>Site</th>
-                <td>{{ crontab.site.id }}</td>
+                <td>{{ crontab.site.host }}</td>
+            </tr>
+            <tr>
+                <th>www_data</th>
+                <td>{{ crontab.wwwData }}</td>
             </tr>
             </tbody>
         </table>

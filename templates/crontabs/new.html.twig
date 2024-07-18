@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h3>{{ is_edit ? 'Edit Crontab' : 'Create new Crontab' }}</h3>
+
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+        <div class="form-row my-3">
+            <div class="form-group col-md-6">
+                {{ form_label(form.wwwData, 'Www_Data', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.wwwData, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.wwwData) }}
+            </div>
+        </div>
+        <div class="form-row my-3">
+            <div class="form-group col-md-6">
+                {{ form_label(form.logPath, 'Path', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.logPath, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.logPath) }}
+            </div>
+        </div>
+        <div class="form-row my-3">
+            <div class="form-group col-md-6">
+                {{ form_label(form.cmdLine, 'Cmd Line', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.cmdLine, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.cmdLine) }}
+            </div>
+        </div>
+        <div class="form-row my-3">
+             <div class="form-group col-md-6">
+                {{ form_label(form.server, 'Server', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.server, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.server) }}
+            </div>
+        </div>
+        <div class="form-row my-3">
+            <div class="form-group col-md-6">
+                {{ form_label(form.site, 'Site', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.site, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.site) }}
+            </div>
+        </div>
+        <div class="form-row my-3">
+            <div class="form-group col-md-6">
+                {{ form_label(form.timing, 'Timing', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.timing, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.timing) }}
+            </div>
+        </div>
+
+        <div>
+            <button class="btn btn-primary">{{ is_edit ? 'Update' : 'Create' }}</button>
+            {{ form_end(form) }}
+        </div>
+        <a href="{{ path('crontab_index') }}" class="btn btn-secondary mt-3">Back to list</a>
+    </div>
+{% endblock %}
