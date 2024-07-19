@@ -1,0 +1,5 @@
+# config/packages/mailer.yaml
+framework:
+    mailer:
+        dsn: 'smtp://majdsaidi15@gmail.com:vebxooodylerutih@smtp.gmail.com:587' #just for testing need reconfig
+            
