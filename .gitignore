@@ -17,4 +17,3 @@ symfony.lock
 ###< symfony/asset-mapper ###
 
 /.idea
-/.env
