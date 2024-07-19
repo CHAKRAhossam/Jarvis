@@ -13,6 +13,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Symfony\Component\HttpFoundation\JsonResponse;
+
 
 
 #[Route('/user')]
@@ -24,15 +26,15 @@ class UserController extends AbstractController
         $this->passwordHasher = $passwordHasher;
     }
 
-     #[Route('/', name: 'user_index', methods: ['GET'])]
+    #[Route('/', name: 'user_index', methods: ['GET','POST'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $users = $userRepository->getFiltredUsers($search);
-        $query = $users->getQuery();
+        $conditions = $request->request->all('condition');
+        $values = $request->request->all('value');
+        $queryBuilder = $userRepository->searchUsers($conditions, $values);
 
         $pagination = $paginator->paginate(
-            $query,
+            $queryBuilder,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
@@ -41,6 +43,25 @@ class UserController extends AbstractController
             'pagination' => $pagination,
         ]);
     }
+
+
+    #[Route('/search', name: 'user_search', methods: ['POST'])]
+    public function search(Request $request, UserRepository $userRepository)
+    {
+        $conditions = $request->request->all('condition');
+        $values = $request->request->all('value');
+
+        // Process the search conditions and values here
+        $users = $userRepository->searchUsers($conditions, $values);
+
+        return $this->render('user/search_results.html.twig', [
+            'users' => $users,
+        ]);
+    }
+
+
+
+
 
 
     #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]

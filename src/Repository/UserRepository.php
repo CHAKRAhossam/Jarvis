@@ -34,17 +34,68 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
-    public function getFiltredUsers(?string $search): QueryBuilder
+    public function getFiltredUsers(array $criteria): QueryBuilder
     {
-        $users = $this->createQueryBuilder('u');
+        $qb = $this->createQueryBuilder('u');
 
-        if ($search) {
-            $users
-                ->where('u.firstName LIKE :search OR u.lastName LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
+        foreach ($criteria as $index => $criterion) {
+            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
+                continue;
+            }
+
+            $parameterName = 'param' . $index;
+
+            switch ($criterion['condition']) {
+                case 'is':
+                    $qb->andWhere('u.' . $criterion['column'] . ' = :' . $parameterName);
+                    break;
+                case 'is_not':
+                    $qb->andWhere('u.' . $criterion['column'] . ' != :' . $parameterName);
+                    break;
+                case 'contains':
+                    $qb->andWhere('u.' . $criterion['column'] . ' LIKE :' . $parameterName);
+                    $criterion['value'] = '%' . $criterion['value'] . '%';
+                    break;
+            }
+
+            $qb->setParameter($parameterName, $criterion['value']);
         }
 
-        return $users;
+        return $qb;
     }
-    
+
+
+    public function searchUsers(array $conditions, array $values)
+    {
+        $qb = $this->createQueryBuilder('u');
+
+        foreach ($conditions as $column => $condition) {
+            if ($condition === 'is') {
+                $qb->andWhere("u.$column = :$column");
+            } elseif ($condition === 'is_not') {
+                $qb->andWhere("u.$column != :$column");
+            } elseif ($condition === 'contains') {
+                $qb->andWhere("u.$column LIKE :$column");
+                $values[$column] = '%' . $values[$column] . '%';
+            }
+
+            $qb->setParameter($column, $values[$column]);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
+    //when form is submited  the form is
+    /*
+     'condition' => [
+        'first_name' => 'contains',
+        'last_name' => 'is',
+        'email' => 'is_not',
+    ],
+    'value' => [
+        'first_name' => 'John',
+        'last_name' => 'Doe',
+        'email' => 'example@example.com',
+    ],
+        */
 }
