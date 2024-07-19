@@ -1,13 +1,41 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Dashboard{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('css/chart.css') }}" />
+{% endblock %}
 
 {% block body %}
-
-
-<div class="example-wrapper">
-    <h1>Welcome in the dashboard ✅</h1>
-
-   
+<div class="col-lg-12">
+    <!-- Yearly Breakup -->
+    <div class="card overflow-hidden">
+        <div class="card-body p-4">
+            <u><h5 class="card-title mb-9 fw-semibold">Commands Chart</h5></u>
+            <div class="chart-container">
+                <div>
+                    <div id="statusChart"
+                         data-done-count="{{ doneCount }}"
+                         data-in-progress-count="{{ inProgressCount }}"
+                         data-rejected-count="{{ rejectedCount }}">
+                    </div>
+                </div>
+                <div>
+                    <h5>Status</h5>
+                    <p>Total Commands: {{ doneCount + inProgressCount + rejectedCount }}</p>
+                    <ul class="chart-legend">
+                        <li><span style="background-color: #5d87ff"></span>Done: {{ doneCount }}</li>
+                        <li><span style="background-color: #5bc0de"></span>In Progress: {{ inProgressCount }}</li>
+                        <li><span style="background-color: #d9534f"></span>Rejected: {{ rejectedCount }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+{% block javascripts %}
+<script src="{{ asset('js/apexcharts.min.js') }}"></script>
+<script src="{{ asset('js/chart.js') }}"></script>
+{% endblock %}
 {% endblock %}

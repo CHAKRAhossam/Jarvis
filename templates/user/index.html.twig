@@ -5,6 +5,7 @@
 {% block body %}
 
 
+
 <div class="card w-100">
               <div class="card-body p-4"> 
                 
@@ -20,7 +21,14 @@
                         <input type="text" name="search" class="form-control mr-2" id="UserSearch" placeholder="Search by name" value="{{ app.request.get('search') }}">
                         <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
                     </form>      
-                </div>  
+                </div> 
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ label }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %} 
                   <table class="table text-nowrap mb-0 align-middle">
                     <thead class="text-dark fs-4">
                       <tr>

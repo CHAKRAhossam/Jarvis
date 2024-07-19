@@ -8,6 +8,12 @@ use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
 
 /**
+ * @method Command|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Command|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Command[]    findAll()
+ * @method Command[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ */
+/**
  * @extends ServiceEntityRepository<Command>
  */
 class CommandRepository extends ServiceEntityRepository
@@ -31,29 +37,4 @@ class CommandRepository extends ServiceEntityRepository
     }
 
     
-
-    //    /**
-    //     * @return Command[] Returns an array of Command objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Command
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

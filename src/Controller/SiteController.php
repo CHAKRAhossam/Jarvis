@@ -42,6 +42,8 @@ class SiteController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($site);
             $entityManager->flush();
+            $this->addFlash('success', 'Site has been created successfully.');
+
 
             return $this->redirectToRoute('site_index');
         }
@@ -69,6 +71,8 @@ class SiteController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->addFlash('success', 'Site has been updated successfully.');
+
 
             return $this->redirectToRoute('site_index');
         }
@@ -86,6 +90,8 @@ class SiteController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$site->getId(), $request->request->get('_token'))) {
             $entityManager->remove($site);
             $entityManager->flush();
+            $this->addFlash('warning', 'Site has been deleted successfully.');
+
         }
 
         return $this->redirectToRoute('site_index');
