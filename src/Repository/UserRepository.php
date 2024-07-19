@@ -63,39 +63,26 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
 
         return $qb;
     }
-
-
-/*    public function searchUsers(array $conditions, array $values)
-    {
-        $qb = $this->createQueryBuilder('u');
-
-        foreach ($conditions as $column => $condition) {
-            if ($condition === 'is') {
-                $qb->andWhere("u.$column = :$column");
-            } elseif ($condition === 'is_not') {
-                $qb->andWhere("u.$column != :$column");
-            } elseif ($condition === 'contains') {
-                $qb->andWhere("u.$column LIKE :$column");
-                $values[$column] = '%' . $values[$column] . '%';
-            }
-
-            $qb->setParameter($column, $values[$column]);
-        }
-
-        return $qb->getQuery()->getResult();
-    }
-
-    //when form is submited  the form is
-    /*
-     'condition' => [
-        'first_name' => 'contains',
-        'last_name' => 'is',
-        'email' => 'is_not',
+/*
+$criteria = [
+    [
+        'column' => 'firstName',
+        'condition' => 'contains',
+        'value' => 'John',
     ],
-    'value' => [
-        'first_name' => 'John',
-        'last_name' => 'Doe',
-        'email' => 'example@example.com',
+    [
+        'column' => 'lastName',
+        'condition' => 'is',
+        'value' => 'Doe',
     ],
-        */
+    [
+        'column' => 'email',
+        'condition' => 'is_not',
+        'value' => 'example@example.com',
+    ],
+];
+
+ */
+
+
 }

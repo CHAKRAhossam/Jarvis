@@ -5,7 +5,7 @@
 {% block body %}
     <h3>Search a user</h3>
 
-    <form id="search-form" action="{{ path('user_index') }}" method="post">
+    <form id="search-form" action="{{ path('user_index') }}" method="get">
         <table class="table">
             <thead>
                 <tr>
@@ -38,10 +38,10 @@
                 </tr>
             </tbody>
         </table>
-        <button id="add-row-btn" type="button" class="btn btn-primary">Add Search Row</button>
-        <button type="submit" class="btn btn-success">Search</button>
+        <button id="add-row-btn" type="button" class="btn btn-warning m-1">Add Search Row</button>
+        <button type="submit" class="btn btn-dark m-1">Search</button>
     </form>
-
+    <hr/>
     <div class="card w-100">
         <div class="card-body p-4"> 
             <h2 class="card-title fw-semibold mb-4">Users List</h2>
@@ -125,39 +125,7 @@
     </div>
 
 {% block javascripts %}
-    <script>
-        var addRowBtn = document.getElementById('add-row-btn');
-        var tableBody = document.getElementById('table-body');
+    <script src="{{ asset('js/search.js') }}"></script>
 
-        addRowBtn.addEventListener('click', function() {
-            var newRow = document.createElement('tr');
-            newRow.innerHTML = `
-                <td>
-                    <a class="icon-trash text-danger" style="font-size: 40px;" onclick="deleteRow(this)">&#128465;</a>
-                </td>
-                <td>
-                    <select class="form-control" name="column[]">
-                        <option value="firstName">First Name</option>
-                        <option value="lastName">Last Name</option>
-                        <option value="email">Email</option>
-                    </select>
-                </td>
-                <td>
-                    <select class="form-control" name="condition[]">
-                        <option value="is">is</option>
-                        <option value="is_not">is not</option>
-                        <option value="contains">contains</option>
-                    </select>
-                </td>
-                <td><input type="text" name="value[]" class="form-control"></td>
-            `;
-            tableBody.appendChild(newRow);
-        });
-
-        function deleteRow(button) {
-            var row = button.parentNode.parentNode;
-            row.parentNode.removeChild(row);
-        }
-    </script>
 {% endblock %}
 {% endblock %}

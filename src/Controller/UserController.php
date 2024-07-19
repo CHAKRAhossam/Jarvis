@@ -26,64 +26,43 @@ class UserController extends AbstractController
         $this->passwordHasher = $passwordHasher;
     }
 
-    #[Route('/', name: 'user_index', methods: ['GET','POST'])]
+    #[Route('/', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
+        // Retrieve all query parameters
+        $queryParams = $request->query->all();
+    
+        // Extract columns, conditions, and values from query parameters
+        $columns = $queryParams['column'] ?? [];
+        $conditions = $queryParams['condition'] ?? [];
+        $values = $queryParams['value'] ?? [];
+    
         $criteria = [];
-        
-        if ($request->isMethod('POST')) {
-            // Retrieve all POST data
-            $postData = $request->request->all();
-
-            // Extract columns, conditions, and values from POST data
-            $columns = $postData['column'] ?? [];
-            $conditions = $postData['condition'] ?? [];
-            $values = $postData['value'] ?? [];
-
-            foreach ($columns as $index => $column) {
-                // Ensure that each criterion has corresponding values in conditions and values arrays
-                if (isset($conditions[$index]) && isset($values[$index])) {
-                    $criteria[] = [
-                        'column' => $column,
-                        'condition' => $conditions[$index],
-                        'value' => $values[$index],
-                    ];
-                }
+        foreach ($columns as $index => $column) {
+            // Ensure that each criterion has corresponding values in conditions and values arrays
+            if (isset($conditions[$index]) && isset($values[$index])) {
+                $criteria[] = [
+                    'column' => $column,
+                    'condition' => $conditions[$index],
+                    'value' => $values[$index],
+                ];
             }
         }
-
+    
         $users = $userRepository->getFiltredUsers($criteria);
         $query = $users->getQuery();
-
+    
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-
+    
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
         ]);
     }
-
-    #[Route('/search', name: 'user_search', methods: ['POST'])]
-    public function search(Request $request, UserRepository $userRepository)
-    {
-        $conditions = $request->request->all('condition');
-        $values = $request->request->all('value');
-
-        // Process the search conditions and values here
-        $users = $userRepository->searchUsers($conditions, $values);
-
-        return $this->render('user/search_results.html.twig', [
-            'users' => $users,
-        ]);
-    }
-
-
-
-
-
+    
 
     #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
