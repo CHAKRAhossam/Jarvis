@@ -16,4 +16,5 @@ symfony.lock
 /assets/vendor/
 ###< symfony/asset-mapper ###
 
-/.idea/
+/.idea
+/.env
