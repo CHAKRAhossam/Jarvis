@@ -5,56 +5,42 @@
 {% block body %}
     <h3>Search a user</h3>
 
-<form id="search-form" action="{{ path('user_index') }}" method="post">
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Column</th>
-                <th>Condition</th>
-                <th>Value</th>
-            </tr>
-        </thead>
-        <tbody id="table-body">
-            <tr>
-                <td>First Name</td>
-                <td>
-                    <select class="form-control"  name="condition[firstName]">
-                        <option value="is">is</option>
-                        <option value="is_not">is not</option>
-                        <option value="contains">contains</option>
-                    </select>
-                </td>
-                <td><input id="name" type="text" name="value[firstName]" class="form-control"></td>
-            </tr>
-            <tr>
-                <td>Last Name</td>
-                <td>
-                    <select class="form-control" name="condition[lastName]">
-                        <option value="is">is</option>
-                        <option value="is_not">is not</option>
-                        <option value="contains">contains</option>
-                    </select>
-                </td>
-                <td><input type="text" name="value[lastName]" class="form-control"></td>
-            </tr>
-            <tr>
-                <td>Email</td>
-                <td>
-                    <select class="form-control" name="condition[email]">
-                        <option value="is">is</option>
-                        <option value="is_not">is not</option>
-                        <option value="contains">contains</option>
-                    </select>
-                </td>
-                <td><input type="text" name="value[email]" class="form-control"></td>
-            </tr>
-        </tbody>
-    </table>
-    <button type="submit" class="btn btn-success">Search</button>
-</form>
-
-<hr/>
+    <form id="search-form" action="{{ path('user_index') }}" method="post">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Delete</th>
+                    <th>Column</th>
+                    <th>Condition</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <tr>
+                    <td>
+                        <a class="icon-trash text-danger" style="font-size: 40px;" onclick="deleteRow(this)">&#128465;</a>
+                    </td>
+                    <td>
+                        <select class="form-control" name="column[]">
+                            <option value="firstName">First Name</option>
+                            <option value="lastName">Last Name</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select class="form-control" name="condition[]">
+                            <option value="is">is</option>
+                            <option value="is_not">is not</option>
+                            <option value="contains">contains</option>
+                        </select>
+                    </td>
+                    <td><input type="text" name="value[]" class="form-control"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button id="add-row-btn" type="button" class="btn btn-primary">Add Search Row</button>
+        <button type="submit" class="btn btn-success">Search</button>
+    </form>
 
     <div class="card w-100">
         <div class="card-body p-4"> 
@@ -138,40 +124,40 @@
         </div>
     </div>
 
-    {% block javascripts %}
-        {# <script>
-            document.getElementById('search-form').addEventListener('submit', function(event) {
-            event.preventDefault();
+{% block javascripts %}
+    <script>
+        var addRowBtn = document.getElementById('add-row-btn');
+        var tableBody = document.getElementById('table-body');
 
-            const form = event.target;
-            const formData = new FormData(form);
-
-            const conditions = {};
-            const values = {};
-
-            formData.forEach((value, key) => {
-                if (key.startsWith('condition[')) {
-                    conditions[key.match(/\[(.*?)\]/)[1]] = value;
-                } else if (key.startsWith('value[')) {
-                    values[key.match(/\[(.*?)\]/)[1]] = value;
-                }
-            });
-
-           fetch(form.action, {
-            method: 'POST',
-            body: new URLSearchParams({
-                conditions: JSON.stringify(conditions),
-                values: JSON.stringify(values)
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data);
-                // Here you can update the UI with the search results
-            })
-            .catch(error => console.error('Error:', error));
+        addRowBtn.addEventListener('click', function() {
+            var newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>
+                    <a class="icon-trash text-danger" style="font-size: 40px;" onclick="deleteRow(this)">&#128465;</a>
+                </td>
+                <td>
+                    <select class="form-control" name="column[]">
+                        <option value="firstName">First Name</option>
+                        <option value="lastName">Last Name</option>
+                        <option value="email">Email</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="form-control" name="condition[]">
+                        <option value="is">is</option>
+                        <option value="is_not">is not</option>
+                        <option value="contains">contains</option>
+                    </select>
+                </td>
+                <td><input type="text" name="value[]" class="form-control"></td>
+            `;
+            tableBody.appendChild(newRow);
         });
 
-        </script> #}
-    {% endblock %}
+        function deleteRow(button) {
+            var row = button.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+    </script>
+{% endblock %}
 {% endblock %}

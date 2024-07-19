@@ -65,7 +65,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     }
 
 
-    public function searchUsers(array $conditions, array $values)
+/*    public function searchUsers(array $conditions, array $values)
     {
         $qb = $this->createQueryBuilder('u');
 

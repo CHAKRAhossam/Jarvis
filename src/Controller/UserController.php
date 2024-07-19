@@ -29,12 +29,34 @@ class UserController extends AbstractController
     #[Route('/', name: 'user_index', methods: ['GET','POST'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
-        $conditions = $request->request->all('condition');
-        $values = $request->request->all('value');
-        $queryBuilder = $userRepository->searchUsers($conditions, $values);
+        $criteria = [];
+        
+        if ($request->isMethod('POST')) {
+            // Retrieve all POST data
+            $postData = $request->request->all();
+
+            // Extract columns, conditions, and values from POST data
+            $columns = $postData['column'] ?? [];
+            $conditions = $postData['condition'] ?? [];
+            $values = $postData['value'] ?? [];
+
+            foreach ($columns as $index => $column) {
+                // Ensure that each criterion has corresponding values in conditions and values arrays
+                if (isset($conditions[$index]) && isset($values[$index])) {
+                    $criteria[] = [
+                        'column' => $column,
+                        'condition' => $conditions[$index],
+                        'value' => $values[$index],
+                    ];
+                }
+            }
+        }
+
+        $users = $userRepository->getFiltredUsers($criteria);
+        $query = $users->getQuery();
 
         $pagination = $paginator->paginate(
-            $queryBuilder,
+            $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
@@ -43,7 +65,6 @@ class UserController extends AbstractController
             'pagination' => $pagination,
         ]);
     }
-
 
     #[Route('/search', name: 'user_search', methods: ['POST'])]
     public function search(Request $request, UserRepository $userRepository)
