@@ -16,7 +16,7 @@ class ServerType extends AbstractType
         $builder
         ->add('host', TextType::class, [
             'label' => 'Host',
-            'attr' => ['maxlength' => 70],
+            'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Enter host name'],
         ]);
     }
 

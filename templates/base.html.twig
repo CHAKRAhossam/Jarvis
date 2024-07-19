@@ -2,12 +2,10 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
+        <title>{% block title %}Jarvis{% endblock %}</title>
         <link rel="shortcut icon" type="image/png" href="{{asset('images/profile/w.png')}}" />
         <link rel="shortcut icon" type="image/png" href="{{asset('images/profile/w.png')}}" />
         <link rel="stylesheet" href="{{asset('css/styles.min.css')}}" />
-
-
         <link rel="stylesheet" href="{{asset('css/icons/tabler-icons/tabler-icons.css')}}" />
 
         {% block stylesheets %}
@@ -53,8 +51,9 @@
                     
                     <li class="nav-small-cap">
                         <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
-                        <span class="hide-menu">UI COMPONENTS</span>
+                        <span class="hide-menu">MENU</span>
                     </li>
+                    {% if  is_granted('ROLE_ADMIN')  %}
                     <li class="sidebar-item">
                         <a class="sidebar-link" href="{{ path('user_index') }}" aria-expanded="false">
                             <span>
@@ -72,7 +71,7 @@
                         </a>
                     </li>
                     <li class="sidebar-item">
-                        <a class="sidebar-link" href="{{ path('site_index') }}" aria-expanded="false">
+                        <a class="sidebar-link"  href="{{ path('site_index') }}" aria-expanded="false">
                         <span>
                             <i class="ti ti-world-www"></i>
                         </span>
@@ -89,11 +88,20 @@
                         </a>
                     </li>
                     <li class="sidebar-item">
-                        <a class="sidebar-link" href="./ui-typography.html" aria-expanded="false">
+                        <a class="sidebar-link" href="{{ path('server_index') }}" aria-expanded="false">
                         <span>
                             <i class="ti ti-server"></i>
                         </span>
                         <span class="hide-menu">server</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                       <li class="sidebar-item">
+                        <a class="sidebar-link"  href="{{ path('user_commands') }}" aria-expanded="false">
+                        <span>
+                            <i class="ti ti-code-off"></i>
+                        </span>
+                        <span class="hide-menu">Commands history</span>
                         </a>
                     </li>
                 </ul>
@@ -136,7 +144,7 @@
 
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
                             <div class="message-body">
-                            <a href="{{ path('profil') }}"class="d-flex align-items-center gap-2 dropdown-item">
+                            <a  href="{{ path('profil') }}" class="d-flex align-items-center gap-2 dropdown-item">
                                 <i class="ti ti-user fs-6"></i>
                                 <p class="mb-0 fs-3">My Profile</p>
                             </a>

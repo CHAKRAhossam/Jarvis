@@ -8,7 +8,7 @@
               <div class="card-body p-4">
                 <h4 class="card-title fw-semibold mb-4">Command List</h4>
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                    <a href="" class="btn btn-success my-3">Add Command</a>
+                    <a href="{{ path('command_new') }}" class="btn btn-success my-3">Add Command</a>
                 </div>
                 <div class="table-responsive">
                 <!-- Search Form -->
@@ -63,7 +63,11 @@
                               <h6 class="fw-semibold mb-1">{{ command.command }}</h6>
                           </td>
                           <td class="border-bottom-0">
-                            <h6 class="fw-semibold mb-0">{{ command.planningDate|date('d-m-Y') }}</h6>
+                              {% if command.planningDate is not null %}
+                                  <h6 class="fw-semibold mb-0">{{ command.planningDate|date('d-m-Y') }}</h6>
+                              {% else %}
+                                  <h6 class="fw-semibold mb-0">No planning date</h6>
+                              {% endif %}
                           </td>
                           <td class="border-bottom-0">
                             <h6 class="fw-semibold mb-0 fs-4">{{ command.logPath }}</h6>
@@ -83,7 +87,11 @@
                             <p class="mb-0 fw-normal">{{ command.createdAt|date('d-m-Y') }}</p>
                           </td>
                           <td class="border-bottom-0">
-                            <p class="mb-0 fw-normal">{{ command.launchedAt|date('d-m-Y') }}</p>
+                              {% if command.launchedAt is not null %}
+                                  <p class="mb-0 fw-normal">{{ command.launchedAt|date('d-m-Y') }}</p>
+                              {% else %}
+                                  <p class="mb-0 fw-normal">Not launched</p>
+                              {% endif %}
                           </td>
                           <td class="border-bottom-0">
                               <a href="{{ path('command_show', {'id': command.id}) }}" class="btn btn-outline-primary m-1">Show</a>

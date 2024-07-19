@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ServerController!{% endblock %}
+{% block title %}Servers{% endblock %}
 
 {% block body %}
 <style>
@@ -50,12 +50,10 @@
                         <td class="border-bottom-0">
                             <a href="{{ path('server_show', {'id': server.id}) }}" class="btn btn-outline-primary m-1">Show</a>
                             <a href="{{ path('server_edit', {'id': server.id}) }}" class="btn btn-outline-warning m-1">edit</a>
-                            {% if is_granted('ROLE_ADMIN') %}
                             <form method="post" action="{{ path('server_delete', {'id': server.id}) }}" style="display: inline-block">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ server.id) }}">
                                 <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
-                            </form> 
-                            {% endif %}                    
+                            </form>                     
                         </td>
                       </tr>  
                     {% endfor %}                     

@@ -4,6 +4,11 @@
 
 {% block body %}
     <h1>Create new User</h1>
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
 
     {{ form_start(form) }}
         {{ form_widget(form) }}

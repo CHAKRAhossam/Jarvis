@@ -17,7 +17,7 @@ class Server
 
     #[ORM\Column(length: 70)]
     private ?string $host = null;
-
+  
     /**
      * @var Collection<int, Site>
      */
