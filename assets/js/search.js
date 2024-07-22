@@ -1,44 +1,37 @@
-  var addRowBtn = document.getElementById('add-row-btn');
+(function() {
+    // Get the URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    // Example usage in your existing code
+    var addRowBtn = document.getElementById('add-row-btn');
     var tableBody = document.getElementById('table-body');
+    var columns = JSON.parse(tableBody.getAttribute('data-columns'));
 
-    // Get columns data from the data attribute
-
-    function toCamelCase(str) {
-        return str
-            .toLowerCase()
-            .replace(/(?:^\w|[A-Z]|\b\w|\s+)/g, function(match, index) {
-                if (+match === 0) return ""; // or if (/\s+/.test(match)) for white spaces
-                return index === 0 ? match.toLowerCase() : match.toUpperCase();
-            });
-    }
-    
-
-    addRowBtn.addEventListener('click', function() {
-        var columns = JSON.parse(tableBody.getAttribute('data-columns'));
-
-
+    // Function to add a new row
+    function addRow(column = '', condition = 'is', value = '') {
         var newRow = document.createElement('tr');
-
         newRow.innerHTML = `
             <td>
                 <a class="icon-trash text-danger" style="font-size: 40px;" onclick="deleteRow(this)">&#128465;</a>
             </td>
             <td>
                 <select class="form-control" name="column[]">
-                    ${columns.map(column => `<option value="${toCamelCase(column)}">${column}</option>`).join('')}
+                    ${Object.entries(columns).map(([key, val]) => `<option value="${key}" ${key === column ? 'selected' : ''}>${val}</option>`).join('')}
                 </select>
             </td>
             <td>
                 <select class="form-control" name="condition[]">
-                    <option value="is">is</option>
-                    <option value="is_not">is not</option>
-                    <option value="contains">contains</option>
+                    <option value="is" ${condition === 'is' ? 'selected' : ''}>is</option>
+                    <option value="is_not" ${condition === 'is_not' ? 'selected' : ''}>is not</option>
+                    <option value="contains" ${condition === 'contains' ? 'selected' : ''}>contains</option>
                 </select>
             </td>
-            <td><input type="text" name="value[]" class="form-control"></td>
+            <td><input type="text" name="value[]" class="form-control" value="${value}"></td>
         `;
-
         tableBody.appendChild(newRow);
+    }
+
+    addRowBtn.addEventListener('click', function() {
+        addRow();
     });
 
     tableBody.addEventListener('click', function(event) {
@@ -48,7 +41,19 @@
         }
     });
 
-function deleteRow(button) {
-    var row = button.parentNode.parentNode;
-    row.parentNode.removeChild(row);
-}
+    function deleteRow(button) {
+        var row = button.parentNode.parentNode;
+        row.parentNode.removeChild(row);
+    }
+
+    // Populate the table with URL parameters
+    const columnsParam = urlParams.getAll('column[]');
+    const conditionsParam = urlParams.getAll('condition[]');
+    const valuesParam = urlParams.getAll('value[]');
+
+    if (columnsParam.length > 0 && conditionsParam.length > 0 && valuesParam.length > 0) {
+        for (let i = 0; i < columnsParam.length; i++) {
+            addRow(columnsParam[i], conditionsParam[i], valuesParam[i]);
+        }
+    } 
+})();

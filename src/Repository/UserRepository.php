@@ -63,26 +63,4 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
 
         return $qb;
     }
-/*
-$criteria = [
-    [
-        'column' => 'firstName',
-        'condition' => 'contains',
-        'value' => 'John',
-    ],
-    [
-        'column' => 'lastName',
-        'condition' => 'is',
-        'value' => 'Doe',
-    ],
-    [
-        'column' => 'email',
-        'condition' => 'is_not',
-        'value' => 'example@example.com',
-    ],
-];
-
- */
-
-
 }

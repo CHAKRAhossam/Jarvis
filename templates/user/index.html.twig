@@ -15,14 +15,9 @@
                     <th>Value</th>
                 </tr>
             </thead>
-            <tbody id="table-body" data-columns="{{ columns|json_encode }}">
-            <tr>
-             <twig:search type="container" columns="{{ columns }}">
-            </twig:search>
-                </tr>
-            </tbody>
+            <tbody id="table-body" data-columns="{{ columns|json_encode|e('html_attr') }}"></tbody>
         </table>
-        <button id="add-row-btn" type="button" class="btn btn-warning m-1">Add Search Row</button>
+        <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
         <button type="submit" class="btn btn-dark m-1">Search</button>
     </form>
     <hr/>

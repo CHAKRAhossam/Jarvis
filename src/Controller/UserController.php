@@ -59,11 +59,17 @@ class UserController extends AbstractController
         );
 
          // Pass the columns parameter for the Twig component
-         $columnsForComponent = ['First Name', 'Last Name', 'Email'];
+         $columnsForComponent = [
+                'firstName' => 'First Name',
+                'lastName' => 'Last Name',
+                'email' => 'Email'
+            
+        ];
+        
     
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
-            'columns' => $columnsForComponent
+            'columns' =>$columnsForComponent
 
         ]);
     }
