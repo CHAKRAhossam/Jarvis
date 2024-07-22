@@ -24,7 +24,7 @@
                     <form method="post" action="{{ path('app_forgot_password_request') }}">
                       {% if app.session.flashBag.has('error') %}
                         <div class="alert alert-danger">
-                          {{ app.session.flashBag.get('error')[0] }}
+                          {{ app.session.flashBag.get('error')|first}}
                         </div>
                       {% endif %}
 

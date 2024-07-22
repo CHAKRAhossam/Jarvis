@@ -23,6 +23,17 @@
                       <img src="https://webpick.info/wp-content/uploads/2020/07/NL_logo_footer.png" width="180" alt="">
                     </a>
                     <p class="text-center">Login </p>
+                    {% if app.session.flashBag.has('error') %}
+                        <div class="alert alert-danger">
+                          {{ app.session.flashBag.get('error')|first}}
+                        </div>
+                      {% endif %}
+
+                      {% if app.session.flashBag.has('success') %}
+                        <div class="alert alert-success">
+                          {{ app.session.flashBag.get('success')[0] }}
+                        </div>
+                      {% endif %}
                     <form method="post">
                       {% if error %}
                         <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
