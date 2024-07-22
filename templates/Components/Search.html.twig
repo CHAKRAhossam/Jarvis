@@ -1,0 +1,21 @@
+{# templates/components/alert.html.twig #}
+<tr>
+    <td>
+        <a class="icon-trash text-danger" style="font-size: 40px;" onclick="deleteRow(this)">&#128465;</a>
+    </td>
+    <td>
+        <select class="form-control" name="column[]">
+            {% for column in columns %}
+                <option value="{{ column|camel_case }}">{{ column|capitalize }}</option>
+            {% endfor %}
+        </select>
+    </td>
+    <td>
+        <select class="form-control" name="condition[]">
+            <option value="is">is</option>
+            <option value="is_not">is not</option>
+            <option value="contains">contains</option>
+        </select>
+    </td>
+    <td><input type="text" name="value[]" class="form-control"></td>
+</tr>

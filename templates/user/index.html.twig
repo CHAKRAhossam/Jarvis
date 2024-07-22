@@ -15,26 +15,10 @@
                     <th>Value</th>
                 </tr>
             </thead>
-            <tbody id="table-body">
-                <tr>
-                    <td>
-                        <a class="icon-trash text-danger" style="font-size: 40px;" onclick="deleteRow(this)">&#128465;</a>
-                    </td>
-                    <td>
-                        <select class="form-control" name="column[]">
-                            <option value="firstName">First Name</option>
-                            <option value="lastName">Last Name</option>
-                            <option value="email">Email</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="form-control" name="condition[]">
-                            <option value="is">is</option>
-                            <option value="is_not">is not</option>
-                            <option value="contains">contains</option>
-                        </select>
-                    </td>
-                    <td><input type="text" name="value[]" class="form-control"></td>
+            <tbody id="table-body" data-columns="{{ columns|json_encode }}">
+            <tr>
+             <twig:search type="container" columns="{{ columns }}">
+            </twig:search>
                 </tr>
             </tbody>
         </table>

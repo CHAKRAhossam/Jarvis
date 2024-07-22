@@ -57,9 +57,14 @@ class UserController extends AbstractController
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
+
+         // Pass the columns parameter for the Twig component
+         $columnsForComponent = ['First Name', 'Last Name', 'Email'];
     
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
+            'columns' => $columnsForComponent
+
         ]);
     }
     
