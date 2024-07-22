@@ -15,7 +15,7 @@ class AdminController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
-        return $this->render('', [
+        return $this->render('base.html.twig', [
             'controller_name' => 'AdminController',
         ]);
     }
