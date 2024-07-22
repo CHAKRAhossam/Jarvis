@@ -80,7 +80,6 @@
         }
     },
     "require-dev": {
-        "symfony/maker-bundle": "^1.60",
-        "symfony/web-profiler-bundle": "^7.1"
+        "symfony/maker-bundle": "^1.60"
     }
 }
