@@ -92,15 +92,7 @@ class ResetPasswordController extends AbstractController
             $this->addFlash('success', 'Password has been reset.');
             return $this->redirectToRoute('app_login');
         }
-        else{
-            $formErrors = $form->getErrors(true);
-
-            foreach ($formErrors as $error) {
-                if ($error->getMessage() === 'The password fields must match.') {
-                    $this->addFlash('error', 'Passwords do not match.');
-                }
-            }
-        }
+        
 
         return $this->render('reset_password/reset.html.twig', [
             'form' => $form->createView(),
