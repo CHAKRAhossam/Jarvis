@@ -21,7 +21,7 @@
                       <img src="https://webpick.info/wp-content/uploads/2020/07/NL_logo_footer.png" width="180" alt="">
                     </a>
                     <p class="text-center">Forgot Your Password?</p>
-                    <form method="post" action="{{ path('app_forgot_password_request') }}">
+                    <form method="post" action="{{ path('forgot_password_request') }}">
                       {% if app.session.flashBag.has('error') %}
                         <div class="alert alert-danger">
                           {{ app.session.flashBag.get('error')|first}}

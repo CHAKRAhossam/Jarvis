@@ -26,8 +26,8 @@ class ResetPasswordController extends AbstractController
     {
         $this->twig = $twig;
     }
-    #[Route('/forgot-password', name: 'app_forgot_password_request')]
-    public function request(Request $request, UserRepository $userRepository, TokenGeneratorInterface $tokenGenerator, MailerInterface $mailer, EntityManagerInterface $em): Response
+    #[Route('/forgot-password', name: 'forgot_password_request')]
+    public function send_mail(Request $request, UserRepository $userRepository, TokenGeneratorInterface $tokenGenerator, MailerInterface $mailer, EntityManagerInterface $em): Response
     {
         if ($request->isMethod('POST')) {
             $email = $request->request->get('email');
@@ -37,7 +37,7 @@ class ResetPasswordController extends AbstractController
 
             if (!$user) {
                 $this->addFlash('error', 'Email address not found.');
-                return $this->redirectToRoute('app_forgot_password_request');
+                return $this->redirectToRoute('forgot_password_request');
             }
 
             $token = $tokenGenerator->generateToken();
@@ -46,7 +46,7 @@ class ResetPasswordController extends AbstractController
             $em->persist($user);
             $em->flush();
 
-            $url = $this->generateUrl('app_reset_password', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL);
+            $url = $this->generateUrl('reset_password', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL);
 
             $emailMessage = (new TemplatedEmail())
                 ->from($_ENV['MAILER_FROM_ADDRESS'])  
@@ -65,8 +65,8 @@ class ResetPasswordController extends AbstractController
         return $this->render('reset_password/index.html.twig');
     }
 
-    #[Route('/reset-password/{token}', name: 'app_reset_password')]
-    public function reset(Request $request, string $token, UserRepository $userRepository, UserPasswordHasherInterface $passwordHasher, EntityManagerInterface $em): Response
+    #[Route('/reset-password/{token}', name: 'reset_password')]
+    public function resetPassword(Request $request, string $token, UserRepository $userRepository, UserPasswordHasherInterface $passwordHasher, EntityManagerInterface $em): Response
     {
         /** @var User $user */
         $user = $userRepository->findOneBy(['resetToken' => $token]);
@@ -92,9 +92,7 @@ class ResetPasswordController extends AbstractController
             $this->addFlash('success', 'Password has been reset.');
             return $this->redirectToRoute('app_login');
         }
-
-        // Check for form errors
-        if ($form->isSubmitted() && !$form->isValid()) {
+        else{
             $formErrors = $form->getErrors(true);
 
             foreach ($formErrors as $error) {
