@@ -6,6 +6,7 @@ use App\Form\ResetPasswordType;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -47,11 +48,13 @@ class ResetPasswordController extends AbstractController
 
             $url = $this->generateUrl('app_reset_password', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL);
 
-            $emailMessage = (new Email())
+            $emailMessage = (new TemplatedEmail())
                 ->from($_ENV['MAILER_FROM_ADDRESS'])  
                 ->to($user->getEmail())
                 ->subject('Your password reset request')
-                ->html($this->twig->render('reset_password\mail.html.twig', ['url' => $url]));
+                ->htmlTemplate('reset_password/mail.html.twig')
+                ->textTemplate('reset_password/mail.txt.twig')
+                ->context(['url' => $url]);
 
             $mailer->send($emailMessage);
 
@@ -80,17 +83,6 @@ class ResetPasswordController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $data = $form->getData();
             $password = $data['password'];
-            $confirmPassword = $data['confirm_password'];
-
-            if ($password !== $confirmPassword) {
-                $this->addFlash('error', 'Passwords do not match.');
-                
-                return $this->render('reset_password/reset.html.twig', [
-                    'form' => $form->createView(),
-                    'token' => $token,
-                ]);
-                
-            }
 
             $user->setPassword($passwordHasher->hashPassword($user, $password));
             $user->setResetToken(null);
@@ -99,6 +91,17 @@ class ResetPasswordController extends AbstractController
 
             $this->addFlash('success', 'Password has been reset.');
             return $this->redirectToRoute('app_login');
+        }
+
+        // Check for form errors
+        if ($form->isSubmitted() && !$form->isValid()) {
+            $formErrors = $form->getErrors(true);
+
+            foreach ($formErrors as $error) {
+                if ($error->getMessage() === 'The password fields must match.') {
+                    $this->addFlash('error', 'Passwords do not match.');
+                }
+            }
         }
 
         return $this->render('reset_password/reset.html.twig', [

@@ -31,7 +31,7 @@
 
                       {% if app.session.flashBag.has('success') %}
                         <div class="alert alert-success">
-                          {{ app.session.flashBag.get('success')[0] }}
+                          {{ app.session.flashBag.get('success')|first }}
                         </div>
                       {% endif %}
                     <form method="post">

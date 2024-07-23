@@ -8,21 +8,34 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 
 class ResetPasswordType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('password', PasswordType::class, [
+        ->add('password', RepeatedType::class, [
+            'type' => PasswordType::class,
+            'first_options'  => [
                 'label' => 'New Password',
-                'attr' => ['class' => 'form-control my-2','required' => true, 'placeholder' => 'choose a new password'],
-            ])
-            ->add('confirm_password', PasswordType::class, [
+                'attr' => [
+                    'class' => 'form-control my-2',
+                    'required' => true,
+                    'placeholder' => 'Choose a new password'
+                ],
+            ],
+            'second_options' => [
                 'label' => 'Confirm Password',
-                'attr' => ['class' => 'form-control my-2','required' => true, 'placeholder' => 're-enter same to confirm'],
-                
-            ])
+                'attr' => [
+                    'class' => 'form-control my-2',
+                    'required' => true,
+                    'placeholder' => 'Re-enter the same password to confirm'
+                ],
+            ],
+            'invalid_message' => 'The password fields must match.',
+            'required' => true,
+        ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Reset Password',
                 'attr' => ['class' => 'btn btn-primary w-100 py-8 fs-4 mb-4 rounded-2',]
