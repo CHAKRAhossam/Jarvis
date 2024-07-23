@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Controller;
+
+use App\Form\ResetPasswordType;
+use App\Entity\User;
+use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Csrf\TokenGenerator\TokenGeneratorInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Twig\Environment;
+
+
+class ResetPasswordController extends AbstractController
+{
+    private $twig;
+    public function __construct(Environment $twig)
+    {
+        $this->twig = $twig;
+    }
+    #[Route('/forgot-password', name: 'forgot_password_request')]
+    public function send_mail(Request $request, UserRepository $userRepository, TokenGeneratorInterface $tokenGenerator, MailerInterface $mailer, EntityManagerInterface $em): Response
+    {
+        if ($request->isMethod('POST')) {
+            $email = $request->request->get('email');
+
+            /** @var User $user */
+            $user = $userRepository->findOneBy(['email' => $email]);
+
+            if (!$user) {
+                $this->addFlash('error', 'Email address not found.');
+                return $this->redirectToRoute('forgot_password_request');
+            }
+
+            $token = $tokenGenerator->generateToken();
+
+            $user->setResetToken($token);
+            $em->persist($user);
+            $em->flush();
+
+            $url = $this->generateUrl('reset_password', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL);
+
+            $emailMessage = (new TemplatedEmail())
+                ->from($_ENV['MAILER_FROM_ADDRESS'])  
+                ->to($user->getEmail())
+                ->subject('Your password reset request')
+                ->htmlTemplate('reset_password/mail.html.twig')
+                ->textTemplate('reset_password/mail.txt.twig')
+                ->context(['url' => $url]);
+
+            $mailer->send($emailMessage);
+
+            $this->addFlash('success', 'Password reset email sent.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        return $this->render('reset_password/index.html.twig');
+    }
+
+    #[Route('/reset-password/{token}', name: 'reset_password')]
+    public function resetPassword(Request $request, string $token, UserRepository $userRepository, UserPasswordHasherInterface $passwordHasher, EntityManagerInterface $em): Response
+    {
+        /** @var User $user */
+        $user = $userRepository->findOneBy(['resetToken' => $token]);
+
+        if (!$user) {
+            $this->addFlash('error', 'Invalid token.');
+            return $this->redirectToRoute('app_login');
+        }
+
+        $form = $this->createForm(ResetPasswordType::class);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+            $password = $data['password'];
+
+            $user->setPassword($passwordHasher->hashPassword($user, $password));
+            $user->setResetToken(null);
+            $em->persist($user);
+            $em->flush();
+
+            $this->addFlash('success', 'Password has been reset.');
+            return $this->redirectToRoute('app_login');
+        }
+        
+
+        return $this->render('reset_password/reset.html.twig', [
+            'form' => $form->createView(),
+            'token' => $token,
+        ]);
+    }
+}
