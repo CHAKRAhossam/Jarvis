@@ -39,17 +39,34 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
-    public function getFiltredUsers(?string $search): QueryBuilder
+    public function getFiltredUsers(array $criteria): QueryBuilder
     {
-        $users = $this->createQueryBuilder('u');
+        $qb = $this->createQueryBuilder('u');
 
-        if ($search) {
-            $users
-                ->where('u.firstName LIKE :search OR u.lastName LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
+        foreach ($criteria as $index => $criterion) {
+            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
+                continue;
+            }
+
+            $parameterName = 'param' . $index;
+
+            switch ($criterion['condition']) {
+                case 'is':
+                    $qb->andWhere('u.' . $criterion['column'] . ' = :' . $parameterName);
+                    break;
+                case 'is_not':
+                    $qb->andWhere('u.' . $criterion['column'] . ' != :' . $parameterName);
+                    break;
+                case 'contains':
+                    $qb->andWhere('u.' . $criterion['column'] . ' LIKE :' . $parameterName);
+                    $criterion['value'] = '%' . $criterion['value'] . '%';
+                    break;
+            }
+
+            $qb->setParameter($parameterName, $criterion['value']);
         }
 
-        return $users;
+        return $qb;
     }
     
     
