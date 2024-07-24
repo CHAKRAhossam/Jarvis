@@ -85,5 +85,19 @@ class CommandRepository extends ServiceEntityRepository
     }
 
 
+    public function getColumnsForComponent(): array
+    {
+        return  [
+            'command' => 'Command',
+            'planningDate' => 'Planning Date',
+            'logPath' => 'Log Path',
+            'status' => 'Status',
+            'user.firstName' => 'User',
+            'site.host' => 'Site',
+            'createdAt' => 'Created At',
+            'launchedAt' => 'Lunched At'
+        ];
+    }
+
     
 }

@@ -17,42 +17,44 @@ class ServerRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Server::class);
     }
-
-    //    /**
-    //     * @return Server[] Returns an array of Server objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Server
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
-    public function getFiltredServer(?string $search): QueryBuilder
+    public function getFiltredServer(array $criteria): QueryBuilder
     {
-        $server = $this->createQueryBuilder('s');
+        $qb = $this->createQueryBuilder('s');
 
-        if ($search) {
-            $server
-                ->where('s.host LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
+        foreach ($criteria as $index => $criterion) {
+            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
+                continue;
+            }
+
+            $parameterName = 'param' . $index;
+            $field = 's.' . $criterion['column'];
+
+            switch ($criterion['condition']) {
+                case 'is':
+                    $qb->andWhere($field . ' = :' . $parameterName);
+                    break;
+                case 'is_not':
+                    $qb->andWhere($field . ' != :' . $parameterName);
+                    break;
+                case 'contains':
+                    $qb->andWhere($field . ' LIKE :' . $parameterName);
+                    $criterion['value'] = '%' . $criterion['value'] . '%';
+                    break;
+                default:
+                    throw new \InvalidArgumentException('Unsupported condition: ' . $criterion['condition']);
+            }
+
+            $qb->setParameter($parameterName, $criterion['value']);
         }
 
-        return $server;
+        return $qb;
+    }
+    public function getColumnsForComponent(): array
+    {
+        return [
+            'host' => 'Host'
+            
+        ];
     }
 
     /**

@@ -37,9 +37,9 @@ class CrontabRepository extends ServiceEntityRepository
     public function getFiltredCrontabs(array $criteria): QueryBuilder
     {
         $qb = $this->createQueryBuilder('c')
-                   ->leftJoin('c.server', 'r')
-                   ->leftJoin('c.site', 's')
-                   ->addSelect('r', 's');
+                   ->leftJoin('c.server', 'sv')
+                   ->leftJoin('c.site', 'st')
+                   ->addSelect('sv', 'st');
     
         foreach ($criteria as $index => $criterion) {
             if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
@@ -49,13 +49,13 @@ class CrontabRepository extends ServiceEntityRepository
             $parameterName = 'param' . $index;
             $field = '';
     
-            // Handle nested attributes for user and site
+            // Handle nested attributes for server and site
             switch ($criterion['column']) {
-                case 'user.firstName':
-                    $field = 'r.host';
+                case 'server.host':
+                    $field = 'sv.host';
                     break;
                 case 'site.host':
-                    $field = 's.host';
+                    $field = 'st.host';
                     break;
                 default:
                     $field = 'c.' . $criterion['column'];
@@ -94,4 +94,18 @@ class CrontabRepository extends ServiceEntityRepository
     
         return $qb;
     }
+
+
+    public function getColumnsForComponent(): array
+    {
+        return [
+            'cmdLine' => 'Command Line',
+            'logPath' => 'Log Path',
+            'server.host' => 'Server Host',
+            'timing' => 'Timing',
+            'site.host' => 'Site Host',
+            'wwwData' => 'WWW Data',
+        ];
+    }
+
 }

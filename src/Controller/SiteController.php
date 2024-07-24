@@ -51,12 +51,8 @@ class SiteController extends AbstractController
             5 // Number of items per page
         );
 
-        $columnsForComponent = [
-            'server_path' => 'Server Path',
-            'host' => 'Host',
-            'plateform' => 'Platform',
-            'server.host' => 'Server'
-        ];
+        $columnsForComponent = $siteRepository->getColumnsForComponent();
+
 
         return $this->render('site/index.html.twig', [
             'pagination' => $pagination,

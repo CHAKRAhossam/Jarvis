@@ -51,14 +51,8 @@ class CrontabController extends AbstractController
             5 // Number of items per page
         );
 
-        $columnsForComponent = [
-            'cmdLine' => 'Command Line',
-            'logPath' => 'Log Path',
-            'server.host' => 'Server Host',
-            'timing' => 'Timing',
-            'site.host' => 'Site Host',
-            'wwwData' => 'WWW Data',
-        ];
+        $columnsForComponent = $crontabRepository->getColumnsForComponent();
+
 
         return $this->render('crontabs/index.html.twig', [
             'pagination' => $pagination,

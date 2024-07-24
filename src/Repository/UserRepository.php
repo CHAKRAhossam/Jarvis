@@ -68,16 +68,14 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
 
         return $qb;
     }
-    
-    
-    /**
-     * @return Users[] Returns an array of users objects
-     */
-    public function findAllActive()
+
+
+    public function getColumnsForComponent(): array
     {
-        return $this->createQueryBuilder('s')
-            ->andWhere('s.deleted_at IS NULL')
-            ->getQuery()
-            ->getResult();
+        return [
+            'firstName' => 'First Name',
+            'lastName' => 'Last Name',
+            'email' => 'Email'
+        ];
     }
 }

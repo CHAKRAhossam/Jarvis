@@ -48,4 +48,15 @@ class SiteRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function getColumnsForComponent(): array
+    {
+        return  [
+            'server_path' => 'Server Path',
+            'host' => 'Host',
+            'plateform' => 'Platform',
+            'server.host' => 'Server'
+        ];
+    }
+    
 }

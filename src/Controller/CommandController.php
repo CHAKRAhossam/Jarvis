@@ -57,16 +57,8 @@ class CommandController extends AbstractController
         );
 
         // Pass the columns parameter for the Twig component
-        $columnsForComponent = [
-            'command' => 'Command',
-            'planningDate' => 'Planning Date',
-            'logPath' => 'Log Path',
-            'status' => 'Status',
-            'user.firstName' => 'User',
-            'site.host' => 'Site',
-            'createdAt' => 'Created At',
-            'launchedAt' => 'Lunched At'
-        ];
+        $columnsForComponent = $commandRepository->getColumnsForComponent();
+
 
         return $this->render('command/index.html.twig', [
             'pagination' => $pagination,

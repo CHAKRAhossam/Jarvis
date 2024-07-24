@@ -65,11 +65,7 @@ class UserController extends AbstractController
             5 // Number of items per page
         );
 
-        $columnsForComponent = [
-            'firstName' => 'First Name',
-            'lastName' => 'Last Name',
-            'email' => 'Email'
-        ];
+        $columnsForComponent = $userRepository->getColumnsForComponent();
 
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
