@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Crontab{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h4 class="mb-4">Crontab</h4>
+
+        <table class="table table-striped">
+            <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ crontab.id }}</td>
+            </tr>
+            <tr>
+                <th>CMD</th>
+                <td>{{ crontab.cmdLine }}</td>
+            </tr>
+            <tr>
+                <th>Log path</th>
+                <td>{{ crontab.logPath }}</td>
+            </tr>
+            <tr>
+                <th>Server</th>
+                <td>{{ crontab.server.host }}</td>
+            </tr>
+            <tr>
+                <th>Timing</th>
+                <td>{{ crontab.timing |date('d-m-Y')  }}</td>
+            </tr>
+            <tr>
+                <th>Site</th>
+                <td>{{ crontab.site.host }}</td>
+            </tr>
+            <tr>
+                <th>www_data</th>
+                <td>{{ crontab.wwwData }}</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ path('crontab_index') }}" class="btn btn-secondary">Back to list</a>
+
+        <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-primary m-1">Edit</a>
+
+        <form method="post" action="{{ path('crontab_delete', {'id': crontab.id}) }}" style="display: inline-block;">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ crontab.id) }}">
+            <button class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+{% endblock %}

@@ -15,13 +15,13 @@ class Crontab
     private ?int $id = null;
 
     #[ORM\Column]
-    private ?bool $www_data = null;
+    private ?bool $wwwData = null;
 
     #[ORM\Column(length: 100)]
-    private ?string $cmd_line = null;
+    private ?string $cmdLine = null;
 
     #[ORM\Column(length: 100)]
-    private ?string $log_path = null;
+    private ?string $logPath = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $timing = null;
@@ -41,36 +41,36 @@ class Crontab
 
     public function isWwwData(): ?bool
     {
-        return $this->www_data;
+        return $this->wwwData;
     }
 
-    public function setWwwData(bool $www_data): static
+    public function setWwwData(bool $wwwData): static
     {
-        $this->www_data = $www_data;
+        $this->wwwData = $wwwData;
 
         return $this;
     }
 
     public function getCmdLine(): ?string
     {
-        return $this->cmd_line;
+        return $this->cmdLine;
     }
 
-    public function setCmdLine(string $cmd_line): static
+    public function setCmdLine(string $cmdLine): static
     {
-        $this->cmd_line = $cmd_line;
+        $this->cmdLine = $cmdLine;
 
         return $this;
     }
 
     public function getLogPath(): ?string
     {
-        return $this->log_path;
+        return $this->logPath;
     }
 
-    public function setLogPath(string $log_path): static
+    public function setLogPath(string $logPath): static
     {
-        $this->log_path = $log_path;
+        $this->logPath = $logPath;
 
         return $this;
     }

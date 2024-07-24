@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Crontab;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -11,10 +12,28 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class CrontabRepository extends ServiceEntityRepository
 {
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Crontab::class);
     }
+
+    public function getFiltedCrontabs(?string $search): QueryBuilder
+    {
+        $crontabs = $this->createQueryBuilder('c')
+            ->leftJoin('c.site', 's') // Join the Site table
+            ->addSelect('s'); // Select the Site data
+
+        if ($search) {
+            $crontabs
+                ->where(' s.host LIKE :search')
+                ->setParameter('search', '%' . $search . '%');
+        }
+
+        return $crontabs;
+
+    }
+
 
     //    /**
     //     * @return Crontab[] Returns an array of Crontab objects
