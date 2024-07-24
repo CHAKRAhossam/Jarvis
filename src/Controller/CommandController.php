@@ -11,6 +11,7 @@ use App\Repository\CommandRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Command;
 use App\Form\CommandType;
+use App\Form\CriteriaFormType;
 
 
 
@@ -24,8 +25,29 @@ class CommandController extends AbstractController
     #[Route('/', name: 'command_index', methods: ['GET'])]
     public function index(Request $request, CommandRepository $commandRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $commands = $commandRepository->getFiltedCommands($search);
+        $form = $this->createForm(CriteriaFormType::class, null, [
+            'method' => 'GET',
+            'action' => $this->generateUrl('command_index'),
+        ]);
+
+         // Retrieve all the query parameters
+         $queryParams = $request->query->all();
+         $columnsParam = $queryParams['column'] ?? [];
+         $conditionsParam = $queryParams['condition'] ?? [];
+         $valuesParam = $queryParams['value'] ?? [];
+ 
+         $criteria = [];
+         foreach ($columnsParam as $index => $column) {
+             if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
+                 $criteria[] = [
+                     'column' => $column,
+                     'condition' => $conditionsParam[$index],
+                     'value' => $valuesParam[$index],
+                 ];
+             }
+         }
+
+        $commands = $commandRepository->getFiltredCommands($criteria);
         $query = $commands->getQuery();
 
         $pagination = $paginator->paginate(
@@ -34,10 +56,25 @@ class CommandController extends AbstractController
             5 // Number of items per page
         );
 
+        // Pass the columns parameter for the Twig component
+        $columnsForComponent = [
+            'command' => 'Command',
+            'planningDate' => 'Planning Date',
+            'logPath' => 'Log Path',
+            'status' => 'Status',
+            'user.firstName' => 'User',
+            'site.host' => 'Site',
+            'createdAt' => 'Created At',
+            'launchedAt' => 'Lunched At'
+        ];
+
         return $this->render('command/index.html.twig', [
             'pagination' => $pagination,
+            'columns' => $columnsForComponent,
+            'form' => $form->createView(), // Pass the form to the view
         ]);
     }
+
 
     #[Route('/new', name: 'command_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response

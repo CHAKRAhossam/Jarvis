@@ -11,6 +11,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use App\Repository\CrontabRepository;
 use Symfony\Component\Routing\Annotation\Route;
 use Doctrine\ORM\EntityManagerInterface;
+use App\Form\CriteriaFormType;
 
 #[Route('/crontab')]
 class CrontabController extends AbstractController
@@ -18,9 +19,31 @@ class CrontabController extends AbstractController
     #[Route('/', name: 'crontab_index', methods: ['GET'])]
     public function index(Request $request, CrontabRepository $crontabRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $crontabs = $crontabRepository->getFiltedCrontabs($search);
-        $query = $crontabs->getQuery();
+        // Creating the form
+        $form = $this->createForm(CriteriaFormType::class, null, [
+            'method' => 'GET',
+            'action' => $this->generateUrl('crontab_index'),
+        ]);
+
+        // Retrieve all the query parameters
+        $queryParams = $request->query->all();
+        $columnsParam = $queryParams['column'] ?? [];
+        $conditionsParam = $queryParams['condition'] ?? [];
+        $valuesParam = $queryParams['value'] ?? [];
+
+        $criteria = [];
+        foreach ($columnsParam as $index => $column) {
+            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
+                $criteria[] = [
+                    'column' => $column,
+                    'condition' => $conditionsParam[$index],
+                    'value' => $valuesParam[$index],
+                ];
+            }
+        }
+
+        $crons = $crontabRepository->getFiltredCrontabs($criteria);
+        $query = $crons->getQuery();
 
         $pagination = $paginator->paginate(
             $query,
@@ -28,8 +51,19 @@ class CrontabController extends AbstractController
             5 // Number of items per page
         );
 
+        $columnsForComponent = [
+            'cmdLine' => 'Command Line',
+            'logPath' => 'Log Path',
+            'server.host' => 'Server Host',
+            'timing' => 'Timing',
+            'site.host' => 'Site Host',
+            'wwwData' => 'WWW Data',
+        ];
+
         return $this->render('crontabs/index.html.twig', [
             'pagination' => $pagination,
+            'columns' => $columnsForComponent,
+            'form' => $form->createView(),
         ]);
     }
 

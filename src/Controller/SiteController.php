@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface;
+use App\Form\CriteriaFormType;
 
 #[Route('/sites')]
 class SiteController extends AbstractController
@@ -18,19 +19,53 @@ class SiteController extends AbstractController
     #[Route('/', name: 'site_index', methods: ['GET'])]
     public function index(Request $request, SiteRepository $siteRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $query = $siteRepository->getFiltredSites($search);
-    
+        // Creating the form
+        $form = $this->createForm(CriteriaFormType::class, null, [
+            'method' => 'GET',
+            'action' => $this->generateUrl('site_index'),
+        ]);
+
+        // Retrieve all the query parameters
+        $queryParams = $request->query->all();
+        $columnsParam = $queryParams['column'] ?? [];
+        $conditionsParam = $queryParams['condition'] ?? [];
+        $valuesParam = $queryParams['value'] ?? [];
+
+        $criteria = [];
+        foreach ($columnsParam as $index => $column) {
+            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
+                $criteria[] = [
+                    'column' => $column,
+                    'condition' => $conditionsParam[$index],
+                    'value' => $valuesParam[$index],
+                ];
+            }
+        }
+
+        $sites = $siteRepository->getFiltredSites($criteria);
+        $query = $sites->getQuery();
+
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-    
+
+        $columnsForComponent = [
+            'server_path' => 'Server Path',
+            'host' => 'Host',
+            'plateform' => 'Platform',
+            'server.host' => 'Server'
+        ];
+
         return $this->render('site/index.html.twig', [
             'pagination' => $pagination,
+            'columns' => $columnsForComponent,
+            'form' => $form->createView(),
         ]);
     }
+
+    
 
     #[Route('/new', name: 'site_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response

@@ -23,18 +23,67 @@ class CommandRepository extends ServiceEntityRepository
         parent::__construct($registry, Command::class);
     }
 
-    public function getFiltedCommands(?string $search): QueryBuilder
+    public function getFiltredCommands(array $criteria): QueryBuilder
     {
-        $commands = $this->createQueryBuilder('c');
-
-        if ($search) {
-            $commands
-                ->where('c.command LIKE :search OR c.logPath LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
+        $qb = $this->createQueryBuilder('c')
+                   ->leftJoin('c.user', 'u')
+                   ->leftJoin('c.site', 's')
+                   ->addSelect('u', 's');
+    
+        foreach ($criteria as $index => $criterion) {
+            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
+                continue;
+            }
+    
+            $parameterName = 'param' . $index;
+            $field = '';
+    
+            // Handle nested attributes for user and site
+            switch ($criterion['column']) {
+                case 'user.firstName':
+                    $field = 'u.firstName';
+                    break;
+                case 'site.host':
+                    $field = 's.host';
+                    break;
+                default:
+                    $field = 'c.' . $criterion['column'];
+                    break;
+            }
+    
+            // Handle datetime fields
+            if (in_array($criterion['column'], ['createdAt', 'launchedAt', 'planningDate'])) {
+                $criterion['value'] = new \DateTimeImmutable($criterion['value']);
+            }
+    
+            switch ($criterion['condition']) {
+                case 'is':
+                    $qb->andWhere($field . ' = :' . $parameterName);
+                    break;
+                case 'is_not':
+                    $qb->andWhere($field . ' != :' . $parameterName);
+                    break;
+                case 'contains':
+                    if (in_array($criterion['column'], ['createdAt', 'launchedAt', 'planningDate'])) {
+                        // Format the date to 'Y-m-d' and convert it to string
+                        $dateString = $criterion['value']->format('Y-m-d');
+                        $qb->andWhere($field . ' LIKE :' . $parameterName);
+                        $criterion['value'] = '%' . $dateString . '%';
+                    } else {
+                        $qb->andWhere($field . ' LIKE :' . $parameterName);
+                        $criterion['value'] = '%' . $criterion['value'] . '%';
+                    }
+                    break;
+                default:
+                    throw new \InvalidArgumentException('Unsupported condition: ' . $criterion['condition']);
+            }
+    
+            $qb->setParameter($parameterName, $criterion['value']);
         }
-
-        return $commands;
+    
+        return $qb;
     }
+
 
     
 }

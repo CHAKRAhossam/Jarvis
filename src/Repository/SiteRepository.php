@@ -7,6 +7,9 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query;
 
+use Doctrine\ORM\QueryBuilder;
+
+
 /**
  * @extends ServiceEntityRepository<Site>
  */
@@ -22,7 +25,7 @@ class SiteRepository extends ServiceEntityRepository
      * @param string|null $search
      * @return Query
      */
-    public function getFiltredSites(?string $search): Query
+    public function getFiltredSites(array $criteria): QueryBuilder
     {
         $queryBuilder = $this->createQueryBuilder('s');
 
