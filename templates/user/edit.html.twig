@@ -3,12 +3,74 @@
 {% block title %}Edit User{% endblock %}
 
 {% block body %}
-    <h1>Edit User</h1>
+<div class="example-wrapper">
+    <h5 class="card-title fw-semibold mb-4">Edit User</h5>
+    <div class="card">
+        <div class="card-body">
+            {% for message in app.flashes('danger') %}
+                <div class="alert alert-danger" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+    
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+            
+            {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.email, {
+                    'attr': {
+                        'class': form_errors(form.email) ? 'form-control is-invalid' : 'form-control'
+                    }
+                }) }}
+                <div class="error-message">
+                    {{ form_errors(form.email) }}
+                </div>
+            </div>
 
-    {{ form_start(form,{'action':path('user_edit',{'id' :user.id })}) }}
-        {{ form_widget(form) }}
-        <button class="btn btn-success m-1">{{ button_label|default('Update') }}</button>
-    {{ form_end(form) }}
-
-    <a href="{{ path('user_index') }}">back to list</a>
+            <div class="mb-3">
+                {{ form_label(form.roles, 'Roles', {'label_attr': {'class': 'form-label'}}) }}
+                {% for role in form.roles %}
+                    <div class="form-check">
+                        {{ form_widget(role, {'attr': {'class': 'form-check-input'}}) }}
+                        {{ form_label(role, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                    </div>
+                {% endfor %}
+                <div class="error-message">
+                    {{ form_errors(form.roles) }}
+                </div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.firstName, 'First Name', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.firstName, {
+                    'attr': {
+                        'class': form_errors(form.firstName) ? 'form-control is-invalid' : 'form-control'
+                    }
+                }) }}
+                <div class="error-message">
+                    {{ form_errors(form.firstName) }}
+                </div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.lastName, 'Last Name', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.lastName, {
+                    'attr': {
+                        'class': form_errors(form.lastName) ? 'form-control is-invalid' : 'form-control'
+                    }
+                }) }}
+                <div class="error-message">
+                    {{ form_errors(form.lastName) }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+            {{ form_end(form) }}
+            
+            <a href="{{ path('user_index') }}" class="btn btn-secondary mt-3">Back to list</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

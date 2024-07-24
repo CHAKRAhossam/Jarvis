@@ -42,7 +42,7 @@ class Server
         return $this->host;
     }
 
-    public function setHost(string $host): static
+    public function setHost(?string $host): static
     {
         $this->host = $host;
         return $this;

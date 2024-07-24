@@ -11,22 +11,22 @@ class Command
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private ?int $id = null;
+    private ?int $id ;
 
     #[ORM\Column(length: 100)]
-    private ?string $command = null;
+    private ?string $command;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTimeInterface $planningDate = null;
+    private ?\DateTimeInterface $planningDate ;
 
     #[ORM\Column(length: 255)]
-    private ?string $logPath = null;
+    private ?string $logPath ;
 
     #[ORM\Column(length: 70)]
-    private ?string $status = null;
+    private ?string $status ;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $createdAt = null;
+    private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $launchedAt = null;
@@ -37,7 +37,7 @@ class Command
 
     #[ORM\ManyToOne(inversedBy: 'commands')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Site $site = null;
+    private ?Site $site ;
 
     public function getId(): ?int
     {
@@ -49,7 +49,7 @@ class Command
         return $this->command;
     }
 
-    public function setCommand(string $command): static
+    public function setCommand(?string $command): static
     {
         $this->command = $command;
 
@@ -73,7 +73,7 @@ class Command
         return $this->logPath;
     }
 
-    public function setLogPath(string $logPath): static
+    public function setLogPath(?string $logPath): static
     {
         $this->logPath = $logPath;
 
@@ -85,14 +85,14 @@ class Command
         return $this->status;
     }
 
-    public function setStatus(string $status): static
+    public function setStatus(?string $status): static
     {
         $this->status = $status;
 
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }

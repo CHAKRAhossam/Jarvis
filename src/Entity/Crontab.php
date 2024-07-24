@@ -14,8 +14,8 @@ class Crontab
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?bool $wwwData = null;
+    #[ORM\Column(length: 100)]
+    private ?string $defaultUser = 'www-data';
 
     #[ORM\Column(length: 100)]
     private ?string $cmdLine = null;
@@ -39,14 +39,14 @@ class Crontab
         return $this->id;
     }
 
-    public function isWwwData(): ?bool
+    public function getDefaultUser(): ?string
     {
-        return $this->wwwData;
+        return $this->defaultUser;
     }
 
-    public function setWwwData(bool $wwwData): static
+    public function setDefaultUser(?string $defaultUser): static
     {
-        $this->wwwData = $wwwData;
+        $this->defaultUser = $defaultUser;
 
         return $this;
     }
@@ -56,7 +56,7 @@ class Crontab
         return $this->cmdLine;
     }
 
-    public function setCmdLine(string $cmdLine): static
+    public function setCmdLine(?string $cmdLine): static
     {
         $this->cmdLine = $cmdLine;
 
@@ -68,7 +68,7 @@ class Crontab
         return $this->logPath;
     }
 
-    public function setLogPath(string $logPath): static
+    public function setLogPath(?string $logPath): static
     {
         $this->logPath = $logPath;
 
@@ -80,7 +80,7 @@ class Crontab
         return $this->timing;
     }
 
-    public function setTiming(\DateTimeInterface $timing): static
+    public function setTiming(?\DateTimeInterface $timing): static
     {
         $this->timing = $timing;
 

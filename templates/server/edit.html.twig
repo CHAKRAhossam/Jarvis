@@ -3,12 +3,25 @@
 {% block title %}Edit Server{% endblock %}
 
 {% block body %}
-    <h1>Edit Server</h1>
+<div class="example-wrapper">
+    <h5 class="card-title fw-semibold mb-4">Edit Server</h5>
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.host, 'Host', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.host, {'attr': {
+                        'class': form_errors(form.host) ? 'form-control is-invalid' : 'form-control'
+                    }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.host) }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+            {{ form_end(form) }}
 
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button class="btn btn-success m-1">{{ button_label|default('Update') }}</button>
-    {{ form_end(form) }}
-
-    <a href="{{ path('server_index') }}">back to list</a>
+            <a href="{{ path('server_index') }}" class="btn btn-secondary mt-3">Back to list</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

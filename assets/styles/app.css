@@ -1,6 +1,21 @@
 .dropdown-menu {
-    transform: translateX(-50px); 
-  }
-#changePasswordForm {
-    display: none;
-}  
+  transform: translateX(-50px); 
+}
+.is-invalid {
+  border-color: red;
+  /* Optionally, you can also adjust the border width or style */
+  border-width: 2px;
+}
+
+.is-invalid {
+  border-color: red;
+  /* Optionally, you can also adjust the border width or style */
+  border-width: 2px;
+}
+
+
+.error-message {
+  color: red;
+  font-size: 0.875rem; /* Adjust as needed */
+  margin-top: 0.25rem; /* Space between input and error message */
+}

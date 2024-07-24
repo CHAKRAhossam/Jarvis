@@ -67,7 +67,7 @@
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.server.host }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.timing |date('d-m-Y')  }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.site.host }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-normal mb-1">{{ crontab.wwwData }}</h6></td>
+            <td class="border-bottom-0"><h6 class="fw-normal mb-1">{{ crontab.defaultUser }}</h6></td>
             <td class="border-bottom-0">
               <a href="{{ path('crontab_show', {'id': crontab.id}) }}" class="btn btn-outline-primary m-1">Show</a>
               <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-outline-warning m-1">edit</a>
