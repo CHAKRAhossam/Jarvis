@@ -13,22 +13,50 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use App\Form\CriteriaFormType;
+
 
 
 #[Route('/user')]
 class UserController extends AbstractController
 {
      private UserPasswordHasherInterface $passwordHasher;
+
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
         $this->passwordHasher = $passwordHasher;
     }
 
-     #[Route('/', name: 'user_index', methods: ['GET'])]
+
+  
+
+    #[Route('/', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $users = $userRepository->getFiltredUsers($search);
+        // Creating the form
+        $form = $this->createForm(CriteriaFormType::class, null, [
+            'method' => 'GET',
+            'action' => $this->generateUrl('user_index'),
+        ]);
+
+        // Retrieve all the query parameters
+        $queryParams = $request->query->all();
+        $columnsParam = $queryParams['column'] ?? [];
+        $conditionsParam = $queryParams['condition'] ?? [];
+        $valuesParam = $queryParams['value'] ?? [];
+
+        $criteria = [];
+        foreach ($columnsParam as $index => $column) {
+            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
+                $criteria[] = [
+                    'column' => $column,
+                    'condition' => $conditionsParam[$index],
+                    'value' => $valuesParam[$index],
+                ];
+            }
+        }
+
+        $users = $userRepository->getFiltredUsers($criteria);
         $query = $users->getQuery();
 
         $pagination = $paginator->paginate(
@@ -37,8 +65,16 @@ class UserController extends AbstractController
             5 // Number of items per page
         );
 
+        $columnsForComponent = [
+            'firstName' => 'First Name',
+            'lastName' => 'Last Name',
+            'email' => 'Email'
+        ];
+
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
+            'columns' => $columnsForComponent,
+            'form' => $form->createView(),
         ]);
     }
 
