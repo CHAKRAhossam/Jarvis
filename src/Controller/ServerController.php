@@ -71,9 +71,6 @@ class ServerController extends AbstractController
     public function edit(Request $request, int $id, ServerRepository $serverRepository, EntityManagerInterface $entityManager): Response
     {
         $server = $serverRepository->find($id);
-        if (!$server) {
-            throw $this->createNotFoundException('The server does not exist');
-        }
 
         $form = $this->createForm(ServerType::class, $server);
         $form->handleRequest($request);
@@ -91,19 +88,20 @@ class ServerController extends AbstractController
     }
 
     #[Route('/delete/{id}', name: 'server_delete', methods: ['POST'])]
-    public function delete(Request $request, int $id, ServerRepository $serverRepository, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, int $id, ServerRepository $serverRepository,  EntityManagerInterface $entityManager): Response
     {
         $server = $serverRepository->find($id);
-        if (!$server) {
-            throw $this->createNotFoundException('The server does not exist');
-        }
 
         if ($this->isCsrfTokenValid('delete'.$server->getId(), $request->request->get('_token'))) {
             $now = new \DateTime();
             $server->setDeletedAt($now);
-            foreach ($server->getSites() as $site) {
-                $site->setDeletedAt($now);
-            }
+
+            $query = $entityManager->createQuery(
+                'UPDATE App\Entity\Site s SET s.deleted_at = :now WHERE s.server = :server'
+            )->setParameter('now', $now)
+             ->setParameter('server', $server);
+    
+            $query->execute();
             
             $entityManager->flush();
             $this->addFlash('warning', 'server and hosted sites on it were deleted successfully.');
@@ -115,17 +113,18 @@ class ServerController extends AbstractController
     #[Route('/restore/{id}', name: 'server_restore', methods: ['POST'])]
     public function restore(Request $request, int $id, ServerRepository $serverRepository, EntityManagerInterface $entityManager): Response
     {
-        $server = $serverRepository->find($id);
-        if (!$server) {
-            throw $this->createNotFoundException('The server does not exist');
-        }
+        $server = $serverRepository->find($id);       
 
         if ($this->isCsrfTokenValid('restore'.$server->getId(), $request->request->get('_token'))) {
             
             $server->setDeletedAt(null);
-            foreach ($server->getSites() as $site) {
-                $site->setDeletedAt(null);
-            }
+            
+            $query = $entityManager->createQuery(
+                'UPDATE App\Entity\Site s SET s.deleted_at = :now WHERE s.server = :server'
+            )->setParameter('now', null)
+             ->setParameter('server', $server);
+    
+            $query->execute();
             
             $entityManager->flush();
             $this->addFlash('success', 'Server and hosted sites on it were restored successfully.');
