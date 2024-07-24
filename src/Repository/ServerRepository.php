@@ -54,4 +54,16 @@ class ServerRepository extends ServiceEntityRepository
 
         return $server;
     }
+
+    /**
+     * @return Server[] Returns an array of Server objects
+     */
+    public function findAllActive()
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.deleted_at IS NULL')
+            ->getQuery()
+            ->getResult();
+    }
+
 }

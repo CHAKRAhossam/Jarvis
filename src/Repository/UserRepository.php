@@ -12,6 +12,11 @@ use Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<User>
+ *
+ * @method User|null find($id, $lockMode = null, $lockVersion = null)
+ * @method User|null findOneBy(array $criteria, array $orderBy = null)
+ * @method User[]    findAll()
+ * @method User[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
 class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface
 {
@@ -47,4 +52,15 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $users;
     }
     
+    
+    /**
+     * @return Users[] Returns an array of users objects
+     */
+    public function findAllActive()
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.deleted_at IS NULL')
+            ->getQuery()
+            ->getResult();
+    }
 }

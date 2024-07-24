@@ -99,8 +99,36 @@ class ServerController extends AbstractController
         }
 
         if ($this->isCsrfTokenValid('delete'.$server->getId(), $request->request->get('_token'))) {
-            $entityManager->remove($server);
+            $now = new \DateTime();
+            $server->setDeletedAt($now);
+            foreach ($server->getSites() as $site) {
+                $site->setDeletedAt($now);
+            }
+            
             $entityManager->flush();
+            $this->addFlash('warning', 'server and hosted sites on it were deleted successfully.');
+        }
+
+        return $this->redirectToRoute('server_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/restore/{id}', name: 'server_restore', methods: ['POST'])]
+    public function restore(Request $request, int $id, ServerRepository $serverRepository, EntityManagerInterface $entityManager): Response
+    {
+        $server = $serverRepository->find($id);
+        if (!$server) {
+            throw $this->createNotFoundException('The server does not exist');
+        }
+
+        if ($this->isCsrfTokenValid('restore'.$server->getId(), $request->request->get('_token'))) {
+            
+            $server->setDeletedAt(null);
+            foreach ($server->getSites() as $site) {
+                $site->setDeletedAt(null);
+            }
+            
+            $entityManager->flush();
+            $this->addFlash('success', 'Server and hosted sites on it were restored successfully.');
         }
 
         return $this->redirectToRoute('server_index', [], Response::HTTP_SEE_OTHER);

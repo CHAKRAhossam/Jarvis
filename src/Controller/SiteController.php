@@ -84,11 +84,13 @@ class SiteController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'site_delete', methods: ['POST'])]
+    #[Route('/{id}/delete', name: 'site_delete', methods: ['POST'])]
     public function delete(Request $request, Site $site, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$site->getId(), $request->request->get('_token'))) {
-            $entityManager->remove($site);
+            $now = new \DateTime();
+            $site->setDeletedAt($now);
+
             $entityManager->flush();
             $this->addFlash('warning', 'Site has been deleted successfully.');
 
@@ -97,7 +99,21 @@ class SiteController extends AbstractController
         return $this->redirectToRoute('site_index');
     }
 
+    #[Route('/{id}/restore', name: 'site_restore', methods: ['POST'])]
+    public function restore(Request $request, Site $site, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('restore'.$site->getId(), $request->request->get('_token'))) {
+            $site->setDeletedAt(null);
 
+            $entityManager->flush();
+            $this->addFlash('success', 'Site has been restored successfully.');
+
+        }
+
+        return $this->redirectToRoute('site_index');
+    }
+
+    
         
     #[Route("/site/{id}/commands", name:"site_commands")]
     public function showCommands(Site $site): Response

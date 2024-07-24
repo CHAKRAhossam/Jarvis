@@ -17,7 +17,10 @@ class Server
 
     #[ORM\Column(length: 70)]
     private ?string $host = null;
-  
+
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $deleted_at = null;
+
     /**
      * @var Collection<int, Site>
      */
@@ -49,6 +52,18 @@ class Server
     public function setHost(string $host): static
     {
         $this->host = $host;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTimeInterface
+    {
+        return $this->deleted_at;
+    }
+
+    public function setDeletedAt(?\DateTimeInterface $deleted_at): static
+    {
+        $this->deleted_at = $deleted_at;
 
         return $this;
     }

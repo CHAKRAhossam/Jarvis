@@ -67,15 +67,26 @@
                          <td class="border-bottom-0">
                             <h6 class="fw-normal">{{ site.server.host }}</h6>
                         </td>
-                     
-                        <td class="border-bottom-0">
+
+                        {% if site.getDeletedAt() is null %}  
+                            <td class="border-bottom-0">
                             <a href="{{ path('site_show', {'id': site.id}) }}" class="btn btn-outline-primary m-1">Show</a>
                             <a href="{{ path('site_edit', {'id': site.id}) }}" class="btn btn-outline-warning m-1">edit</a>
                             <form method="post" action="{{ path('site_delete', {'id': site.id}) }}" style="display: inline-block">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ site.id) }}">
                                 <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
                             </form>                     
+                        </td>  
+                        {% else %}  
+                            <td class="border-bottom-0">
+                            
+                            <form method="post" action="{{ path('site_restore', {'id': site.id}) }}" style="display: inline-block">
+                                <input type="hidden" name="_token" value="{{ csrf_token('restore' ~ site.id) }}">
+                                <button type="submit" class="btn btn-outline-success m-1">restore</button>
+                            </form>                     
                         </td>
+                        {% endif %} 
+                        
                       </tr>  
                     {% endfor %}                     
                     </tbody>

@@ -22,6 +22,7 @@
                 {% if sites|length > 0 %}
                     <ul>
                         {% for site in sites %}
+                            {% if site.getDeletedAt() is null %}
                             <li>
                                 name :<a href="{{ path('site_show', {'id': site.id}) }}">{{ site.host }}</a>
                                 <ul>
@@ -31,6 +32,7 @@
                             </li>
                             <br>
                             <br>
+                            {% endif %}
                         {% endfor %}
                     </ul>
                 {% else %}
