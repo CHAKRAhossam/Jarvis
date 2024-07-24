@@ -4,10 +4,9 @@
 
 {% block body %}
     <h3>Search a user</h3>
-
-    <form id="search-form" action="{{ path('user_index') }}" method="get">
-        <table class="table">
-            <thead>
+       {{ form_start(form) }}
+        <table class="table" >
+            <thead id="table-header" style="display:none;">
                 <tr>
                     <th>Delete</th>
                     <th>Column</th>
@@ -19,7 +18,8 @@
         </table>
         <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
         <button type="submit" class="btn btn-dark m-1">Search</button>
-    </form>
+{{ form_end(form, {'render_rest': false}) }}
+
     <hr/>
     <div class="card w-100">
         <div class="card-body p-4"> 

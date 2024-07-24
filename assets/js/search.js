@@ -4,6 +4,7 @@
     // Example usage in your existing code
     var addRowBtn = document.getElementById('add-row-btn');
     var tableBody = document.getElementById('table-body');
+    var tableHeader = document.getElementById('table-header');
     var columns = JSON.parse(tableBody.getAttribute('data-columns'));
 
     // Function to add a new row
@@ -31,6 +32,9 @@
     }
 
     addRowBtn.addEventListener('click', function() {
+        if (tableHeader.style.display === 'none') {
+            tableHeader.style.display = '';
+        }
         addRow();
     });
 
@@ -55,5 +59,6 @@
         for (let i = 0; i < columnsParam.length; i++) {
             addRow(columnsParam[i], conditionsParam[i], valuesParam[i]);
         }
-    } 
+        tableHeader.style.display = ''; // Show the header if there are initial rows
+    }
 })();

@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Form\CriteriaFormType;
 
 
 
@@ -21,59 +21,63 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 class UserController extends AbstractController
 {
      private UserPasswordHasherInterface $passwordHasher;
+
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
         $this->passwordHasher = $passwordHasher;
     }
 
+
+  
+
     #[Route('/', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
-        // Retrieve all query parameters
+        // Creating the form
+        $form = $this->createForm(CriteriaFormType::class, null, [
+            'method' => 'GET',
+            'action' => $this->generateUrl('user_index'),
+        ]);
+
+        // Retrieve all the query parameters
         $queryParams = $request->query->all();
-    
-        // Extract columns, conditions, and values from query parameters
-        $columns = $queryParams['column'] ?? [];
-        $conditions = $queryParams['condition'] ?? [];
-        $values = $queryParams['value'] ?? [];
-    
+        $columnsParam = $queryParams['column'] ?? [];
+        $conditionsParam = $queryParams['condition'] ?? [];
+        $valuesParam = $queryParams['value'] ?? [];
+
         $criteria = [];
-        foreach ($columns as $index => $column) {
-            // Ensure that each criterion has corresponding values in conditions and values arrays
-            if (isset($conditions[$index]) && isset($values[$index])) {
+        foreach ($columnsParam as $index => $column) {
+            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
                 $criteria[] = [
                     'column' => $column,
-                    'condition' => $conditions[$index],
-                    'value' => $values[$index],
+                    'condition' => $conditionsParam[$index],
+                    'value' => $valuesParam[$index],
                 ];
             }
         }
-    
+
         $users = $userRepository->getFiltredUsers($criteria);
         $query = $users->getQuery();
-    
+
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
 
-         // Pass the columns parameter for the Twig component
-         $columnsForComponent = [
-                'firstName' => 'First Name',
-                'lastName' => 'Last Name',
-                'email' => 'Email'
-            
+        $columnsForComponent = [
+            'firstName' => 'First Name',
+            'lastName' => 'Last Name',
+            'email' => 'Email'
         ];
-        
-    
+
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
-            'columns' =>$columnsForComponent
-
+            'columns' => $columnsForComponent,
+            'form' => $form->createView(),
         ]);
     }
-    
+
 
     #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
