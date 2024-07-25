@@ -9,10 +9,10 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
+use App\Validator\Constraints\CronExpression;
 
 class CronType extends AbstractType
 {
@@ -47,20 +47,19 @@ class CronType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('timing', DateTimeType::class, [
-                'label' => 'timing',
+            ->add('timing', TextType::class, [
+                'label' => 'Timing',
                 'required' => false,
-                'attr' => ['class' => 'form-control'],
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter cron expression e.g. ( * * * * * )'],
                 'constraints' => [
-                    new Assert\GreaterThanOrEqual([
-                        'value' => 'now',
-                        'message' => 'The timing date must be in the future.'
-                    ]),
                     new Assert\NotBlank([
-                        'message' => 'timing field is required.'
+                        'message' => 'Timing field is required.',
+                    ]),
+                    new CronExpression([
+                        'message' => 'The cron expression "{{ string }}" is not valid. Please provide a valid cron expression.',
                     ]),
                 ],
-            ])
+            ])    
             ->add('server', EntityType::class, [
                 'class' => Server::class,
                 'required' => false,
@@ -71,7 +70,7 @@ class CronType extends AbstractType
                 'label' => 'Server',
                 'constraints' => [
                     new Assert\NotBlank([
-                        'message' => 'server field is required.'
+                        'message' => 'Server field is required.'
                     ]),
                 ],
             ])
@@ -85,7 +84,7 @@ class CronType extends AbstractType
                 'label' => 'Site',
                 'constraints' => [
                     new Assert\NotBlank([
-                        'message' => 'site field is required.'
+                        'message' => 'Site field is required.'
                     ]),
                 ],
             ])
