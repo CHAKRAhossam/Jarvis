@@ -6,6 +6,7 @@ use App\Entity\Server;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
+use App\Traits\FilterTrait;
 
 
 /**
@@ -13,42 +14,25 @@ use Doctrine\ORM\QueryBuilder;
  */
 class ServerRepository extends ServiceEntityRepository
 {
+    use  FilterTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Server::class);
     }
+
     public function getFiltredServer(array $criteria): QueryBuilder
     {
         $qb = $this->createQueryBuilder('s');
 
-        foreach ($criteria as $index => $criterion) {
-            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
-                continue;
-            }
+        $nestedAttributes = [];
 
-            $parameterName = 'param' . $index;
-            $field = 's.' . $criterion['column'];
+        $datetimeFields = [];
 
-            switch ($criterion['condition']) {
-                case 'is':
-                    $qb->andWhere($field . ' = :' . $parameterName);
-                    break;
-                case 'is_not':
-                    $qb->andWhere($field . ' != :' . $parameterName);
-                    break;
-                case 'contains':
-                    $qb->andWhere($field . ' LIKE :' . $parameterName);
-                    $criterion['value'] = '%' . $criterion['value'] . '%';
-                    break;
-                default:
-                    throw new \InvalidArgumentException('Unsupported condition: ' . $criterion['condition']);
-            }
-
-            $qb->setParameter($parameterName, $criterion['value']);
-        }
-
-        return $qb;
+        return $this->getFilteredResults($criteria, $qb, 's', $nestedAttributes, $datetimeFields);
     }
+
+
     public function getColumnsForComponent(): array
     {
         return [

@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Command;
+use App\Traits\FilterTrait;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
@@ -18,6 +19,8 @@ use Doctrine\ORM\QueryBuilder;
  */
 class CommandRepository extends ServiceEntityRepository
 {
+
+    use  FilterTrait;
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Command::class);
@@ -25,63 +28,16 @@ class CommandRepository extends ServiceEntityRepository
 
     public function getFiltredCommands(array $criteria): QueryBuilder
     {
-        $qb = $this->createQueryBuilder('c')
-                   ->leftJoin('c.user', 'u')
-                   ->leftJoin('c.site', 's')
-                   ->addSelect('u', 's');
-    
-        foreach ($criteria as $index => $criterion) {
-            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
-                continue;
-            }
-    
-            $parameterName = 'param' . $index;
-            $field = '';
-    
-            // Handle nested attributes for user and site
-            switch ($criterion['column']) {
-                case 'user.firstName':
-                    $field = 'u.firstName';
-                    break;
-                case 'site.host':
-                    $field = 's.host';
-                    break;
-                default:
-                    $field = 'c.' . $criterion['column'];
-                    break;
-            }
-    
-            // Handle datetime fields
-            if (in_array($criterion['column'], ['createdAt', 'launchedAt', 'planningDate'])) {
-                $criterion['value'] = new \DateTimeImmutable($criterion['value']);
-            }
-    
-            switch ($criterion['condition']) {
-                case 'is':
-                    $qb->andWhere($field . ' = :' . $parameterName);
-                    break;
-                case 'is_not':
-                    $qb->andWhere($field . ' != :' . $parameterName);
-                    break;
-                case 'contains':
-                    if (in_array($criterion['column'], ['createdAt', 'launchedAt', 'planningDate'])) {
-                        // Format the date to 'Y-m-d' and convert it to string
-                        $dateString = $criterion['value']->format('Y-m-d');
-                        $qb->andWhere($field . ' LIKE :' . $parameterName);
-                        $criterion['value'] = '%' . $dateString . '%';
-                    } else {
-                        $qb->andWhere($field . ' LIKE :' . $parameterName);
-                        $criterion['value'] = '%' . $criterion['value'] . '%';
-                    }
-                    break;
-                default:
-                    throw new \InvalidArgumentException('Unsupported condition: ' . $criterion['condition']);
-            }
-    
-            $qb->setParameter($parameterName, $criterion['value']);
-        }
-    
-        return $qb;
+        $qb = $this->createQueryBuilder('c');
+
+        $nestedAttributes = [
+            'user.firstName' => ['field' => 'u.firstName', 'join' => 'user', 'alias' => 'u'],
+            'site.host' => ['field' => 's.host', 'join' => 'site', 'alias' => 's']
+        ];
+
+        $datetimeFields = ['createdAt', 'launchedAt', 'planningDate'];
+
+        return $this->getFilteredResults($criteria, $qb, 'c', $nestedAttributes, $datetimeFields);
     }
 
 

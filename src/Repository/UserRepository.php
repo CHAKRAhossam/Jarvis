@@ -10,6 +10,8 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 use Doctrine\ORM\QueryBuilder;
 
+use App\Traits\FilterTrait;
+
 /**
  * @extends ServiceEntityRepository<User>
  *
@@ -20,6 +22,8 @@ use Doctrine\ORM\QueryBuilder;
  */
 class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface
 {
+    use  FilterTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, User::class);
@@ -43,30 +47,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         $qb = $this->createQueryBuilder('u');
 
-        foreach ($criteria as $index => $criterion) {
-            if (!isset($criterion['column'], $criterion['condition'], $criterion['value'])) {
-                continue;
-            }
+        $nestedAttributes = [];
 
-            $parameterName = 'param' . $index;
+        $datetimeFields = [];
 
-            switch ($criterion['condition']) {
-                case 'is':
-                    $qb->andWhere('u.' . $criterion['column'] . ' = :' . $parameterName);
-                    break;
-                case 'is_not':
-                    $qb->andWhere('u.' . $criterion['column'] . ' != :' . $parameterName);
-                    break;
-                case 'contains':
-                    $qb->andWhere('u.' . $criterion['column'] . ' LIKE :' . $parameterName);
-                    $criterion['value'] = '%' . $criterion['value'] . '%';
-                    break;
-            }
-
-            $qb->setParameter($parameterName, $criterion['value']);
-        }
-
-        return $qb;
+        return $this->getFilteredResults($criteria, $qb, 'u', $nestedAttributes, $datetimeFields);
     }
 
 
@@ -77,5 +62,16 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             'lastName' => 'Last Name',
             'email' => 'Email'
         ];
+    }
+
+        /**
+     * @return Users[] Returns an array of users objects
+     */
+    public function findAllActive()
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.deleted_at IS NULL')
+            ->getQuery()
+            ->getResult();
     }
 }

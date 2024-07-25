@@ -6,6 +6,7 @@ use App\Entity\Site;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query;
+use App\Traits\FilterTrait;
 
 use Doctrine\ORM\QueryBuilder;
 
@@ -15,6 +16,8 @@ use Doctrine\ORM\QueryBuilder;
  */
 class SiteRepository extends ServiceEntityRepository
 {
+    use  FilterTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Site::class);
@@ -27,26 +30,15 @@ class SiteRepository extends ServiceEntityRepository
      */
     public function getFiltredSites(array $criteria): QueryBuilder
     {
-        $queryBuilder = $this->createQueryBuilder('s');
+        $qb = $this->createQueryBuilder('s');
 
-        if ($search) {
-            $queryBuilder
-                ->where('s.plateform LIKE :search OR s.host LIKE :search') // Adjust fields as necessary
-                ->setParameter('search', '%' . $search . '%');
-        }
+        $nestedAttributes = [
+            'server.host' => ['field' => 'sr.host', 'join' => 'server', 'alias' => 'sr']
+        ];
 
-        return $queryBuilder->getQuery();
-    }
+        $datetimeFields = [];
 
-    /**
-     * @return Site[] Returns an array of site objects
-     */
-    public function findAllActive()
-    {
-        return $this->createQueryBuilder('s')
-            ->andWhere('s.deleted_at IS NULL')
-            ->getQuery()
-            ->getResult();
+        return $this->getFilteredResults($criteria, $qb, 's', $nestedAttributes, $datetimeFields);
     }
 
     public function getColumnsForComponent(): array
@@ -57,6 +49,17 @@ class SiteRepository extends ServiceEntityRepository
             'plateform' => 'Platform',
             'server.host' => 'Server'
         ];
+    }
+
+     /**
+     * @return Site[] Returns an array of site objects
+     */
+    public function findAllActive()
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.deleted_at IS NULL')
+            ->getQuery()
+            ->getResult();
     }
     
 }
