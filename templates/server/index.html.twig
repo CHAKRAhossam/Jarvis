@@ -24,6 +24,13 @@
                         <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
                     </form>      
                 </div>  
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ label }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %} 
                   <table class="table text-nowrap mb-0 align-middle">
                     <thead class="text-dark fs-4">
                       <tr>
@@ -46,7 +53,7 @@
                         <td class="border-bottom-0">
                             <h6 class="fw-semibold mb-1">{{ server.host }}</h6>
                         
-                        
+                        {%  if server.getDeletedAt() is null  %}   
                         <td class="border-bottom-0">
                             <a href="{{ path('server_show', {'id': server.id}) }}" class="btn btn-outline-primary m-1">Show</a>
                             <a href="{{ path('server_edit', {'id': server.id}) }}" class="btn btn-outline-warning m-1">edit</a>
@@ -55,8 +62,18 @@
                                 <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
                             </form>                     
                         </td>
-                      </tr>  
-                    {% endfor %}                     
+                        
+                      {% else %}  
+                            <td class="border-bottom-0">
+                            
+                            <form method="post" action="{{ path('server_restore', {'id': server.id}) }}" style="display: inline-block">
+                                <input type="hidden" name="_token" value="{{ csrf_token('restore' ~ server.id) }}">
+                                <button type="submit" class="btn btn-outline-success m-1">restore</button>
+                            </form>                     
+                        </td>
+                      {% endif %}
+                    {% endfor %} 
+                    </tr>                    
                     </tbody>
                   </table>
                   <!-- Pagination Controls -->

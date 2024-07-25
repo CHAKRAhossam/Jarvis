@@ -17,23 +17,19 @@ class Server
 
     #[ORM\Column(length: 70)]
     private ?string $host = null;
-  
+
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $deleted_at = null;
+
     /**
      * @var Collection<int, Site>
      */
-    #[ORM\OneToMany(targetEntity: Site::class, mappedBy: 'server')]
+    #[ORM\OneToMany(targetEntity: Site::class, mappedBy: 'server', cascade: ['persist', 'remove'])]
     private Collection $sites;
-
-    /**
-     * @var Collection<int, Crontab>
-     */
-    #[ORM\OneToMany(targetEntity: Crontab::class, mappedBy: 'server')]
-    private Collection $crontabs;
 
     public function __construct()
     {
         $this->sites = new ArrayCollection();
-        $this->crontabs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -49,6 +45,22 @@ class Server
     public function setHost(string $host): static
     {
         $this->host = $host;
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTimeInterface
+    {
+        return $this->deleted_at;
+    }
+
+    public function setDeletedAt(?\DateTimeInterface $deleted_at): static
+    {
+        $this->deleted_at = $deleted_at;
+        
+        // Update the deleted_at field of related sites
+        foreach ($this->getSites() as $site) {
+            $site->setDeletedAt($deleted_at);
+        }
 
         return $this;
     }
@@ -77,36 +89,6 @@ class Server
             // set the owning side to null (unless already changed)
             if ($site->getServer() === $this) {
                 $site->setServer(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Crontab>
-     */
-    public function getCrontabs(): Collection
-    {
-        return $this->crontabs;
-    }
-
-    public function addCrontab(Crontab $crontab): static
-    {
-        if (!$this->crontabs->contains($crontab)) {
-            $this->crontabs->add($crontab);
-            $crontab->setServer($this);
-        }
-
-        return $this;
-    }
-
-    public function removeCrontab(Crontab $crontab): static
-    {
-        if ($this->crontabs->removeElement($crontab)) {
-            // set the owning side to null (unless already changed)
-            if ($crontab->getServer() === $this) {
-                $crontab->setServer(null);
             }
         }
 

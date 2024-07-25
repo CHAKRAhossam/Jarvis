@@ -138,17 +138,33 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'user_delete', methods: ['POST'])]
+    #[Route('/{id}/delete', name: 'user_delete', methods: ['POST'])]
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token'))) {
-            $entityManager->remove($user);
+            $now = new \DateTime();
+            $user->setDeletedAt($now);
+
             $entityManager->flush();
             $this->addFlash('warning', 'User has been deleted successfully.');
 
         }
 
         return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/{id}/restore', name: 'user_restore', methods: ['POST'])]
+    public function restore(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('restore'.$user->getId(), $request->request->get('_token'))) {
+            $user->setDeletedAt(null);
+
+            $entityManager->flush();
+            $this->addFlash('success', 'User has been restored successfully.');
+
+        }
+
+        return $this->redirectToRoute('user_index');
     }
 
     #[Route('/user/commands', name: 'user_commands', methods: ['GET'])]

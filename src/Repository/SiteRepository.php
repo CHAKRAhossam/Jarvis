@@ -34,4 +34,15 @@ class SiteRepository extends ServiceEntityRepository
 
         return $queryBuilder->getQuery();
     }
+
+    /**
+     * @return Site[] Returns an array of site objects
+     */
+    public function findAllActive()
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.deleted_at IS NULL')
+            ->getQuery()
+            ->getResult();
+    }
 }

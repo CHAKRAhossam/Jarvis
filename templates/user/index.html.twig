@@ -83,6 +83,7 @@
                           </div>
                         </td>
                         <td class="border-bottom-0">
+                          {% if user.getDeletedAt() is null %}  
                             <a href="{{ path('user_show', {'id': user.id}) }}" class="btn btn-outline-primary m-1">Show</a>
                             <a href="{{ path('user_edit', {'id': user.id}) }}" class="btn btn-outline-warning m-1">edit</a>
                             {% if is_granted('ROLE_ADMIN') %}
@@ -90,7 +91,18 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
                                 <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
                             </form>
-                            {% endif %}                     
+                            {% endif %}  
+                          {% else %}  
+                            {% if is_granted('ROLE_ADMIN') %}
+                            
+                              <form method="post" action="{{ path('user_restore', {'id': user.id}) }}" style="display: inline-block">
+                                  <input type="hidden" name="_token" value="{{ csrf_token('restore' ~ user.id) }}">
+                                  <button type="submit" class="btn btn-outline-success m-1" >restore</button>
+                              </form>                     
+                            
+                            {% endif %}  
+                          {% endif %}  
+                                                 
                         </td>
                       </tr>  
                     {% endfor %}                     
