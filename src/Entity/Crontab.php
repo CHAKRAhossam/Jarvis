@@ -23,8 +23,8 @@ class Crontab
     #[ORM\Column(length: 100)]
     private ?string $logPath = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?\DateTimeInterface $timing = null;
+    #[ORM\Column(length: 100)]
+    private ?string $timing = null;
 
     #[ORM\ManyToOne(inversedBy: 'crontabs')]
     #[ORM\JoinColumn(nullable: false)]
@@ -75,12 +75,12 @@ class Crontab
         return $this;
     }
 
-    public function getTiming(): ?\DateTimeInterface
+    public function getTiming(): ?string
     {
         return $this->timing;
     }
 
-    public function setTiming(?\DateTimeInterface $timing): static
+    public function setTiming(?string $timing): static
     {
         $this->timing = $timing;
 
