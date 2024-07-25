@@ -35,9 +35,9 @@
         <div class="col-md-4 mb-3">
           <div class="card">
             {% if site.imageFilename %}
-              <img src="{{ asset('uploads/images/' ~ site.imageFilename) }}" class="card-img-top" alt="Image for {{ site.host }}" style="width: 100%;height: 40vh;object-fit: cover;">
+              <img src="{{ asset('uploads/images/' ~ site.imageFilename) }}" class="card-img-top" alt="Image for {{ site.host }}" style="width: 100%;height: 15vw;object-fit: cover;">
             {% else %}
-              <img src="{{ asset('uploads/images/default.jpeg') }}" class="card-img-top" alt="Default image" style="width: 100%;height: 40vh;object-fit: cover;">
+              <img src="{{ asset('uploads/images/default.jpeg') }}" class="card-img-top" alt="Default image" style="width: 100%;height: 15vw;object-fit: cover;">
             {% endif %}
             <div class="card-body" style="white-space: nowrap;">
               <h5 class="card-title">{{ site.host }}</h5>
