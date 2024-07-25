@@ -62,7 +62,6 @@ class Site
     public function setServerPath(string $server_path): static
     {
         $this->server_path = $server_path;
-
         return $this;
     }
 
@@ -74,7 +73,6 @@ class Site
     public function setHost(string $host): static
     {
         $this->host = $host;
-
         return $this;
     }
 
@@ -86,7 +84,6 @@ class Site
     public function setPlateform(?string $plateform): static
     {
         $this->plateform = $plateform;
-
         return $this;
     }
 
@@ -98,7 +95,6 @@ class Site
     public function setServer(?Server $server): static
     {
         $this->server = $server;
-
         return $this;
     }
 
@@ -110,7 +106,6 @@ class Site
     public function setDeletedAt(?\DateTimeInterface $deleted_at): static
     {
         $this->deleted_at = $deleted_at;
-
         return $this;
     }
 
