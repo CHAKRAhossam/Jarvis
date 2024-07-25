@@ -33,6 +33,12 @@
                     {{ form_widget(form.server, {'attr': {'class': 'form-control'}}) }}
                     {{ form_errors(form.server) }}
                 </div>
+                <div class="form-group col-md-6">
+                {{ form_label(form.image, 'image', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.image) }}
+                </div>
+                
             
             </div>
             <button class="btn btn-primary">{{ is_edit ? 'Update' : 'Create' }}</button>

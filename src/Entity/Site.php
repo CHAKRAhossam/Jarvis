@@ -6,6 +6,9 @@ use App\Repository\SiteRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: SiteRepository::class)]
 class Site
@@ -30,6 +33,9 @@ class Site
     #[ORM\ManyToOne(inversedBy: 'sites')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Server $server = null;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $imageFilename = null;
 
     /**
      * @var Collection<int, Crontab>
@@ -165,6 +171,18 @@ class Site
                 $command->setSite(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getImageFilename(): ?string
+    {
+        return $this->imageFilename;
+    }
+
+    public function setImageFilename(?string $imageFilename): self
+    {
+        $this->imageFilename = $imageFilename;
 
         return $this;
     }

@@ -10,6 +10,9 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Validator\Constraints\Image;
+
 
 class SiteType extends AbstractType
 {
@@ -37,7 +40,18 @@ class SiteType extends AbstractType
                 },
                 'label' => 'Server',
             ])
-        ;
+            ->add('image', FileType::class, [
+                'label' => 'Site Image (JPEG, PNG file)',
+                'mapped' => false,
+                'required' => false,
+                'constraints' => [
+                    new Image([
+                        'mimeTypes' => ['image/jpeg', 'image/png'],
+                        'mimeTypesMessage' => 'Please upload a valid image',
+                    ])
+                ],
+            ])
+            ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

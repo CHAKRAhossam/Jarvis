@@ -3,97 +3,74 @@
 {% block title %}Sites index{% endblock %}
 
 {% block body %}
-
-
-<div class="card w-100">
-              <div class="card-body p-4"> 
-              <h4>Search a site</h4>
-              {{ form_start(form) }}
-                <table class="table" >
-                    <thead id="table-header" style="display:none;">
-                        <tr>
-                            <th>Delete</th>
-                            <th>Column</th>
-                            <th>Condition</th>
-                            <th>Value</th>
-                        </tr>
-                    </thead>
-                    <tbody id="table-body" data-columns="{{ columns|json_encode|e('html_attr') }}"></tbody>
-                </table>
-                <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
-                <button type="submit" class="btn btn-dark m-1">Search</button>
-             {{ form_end(form, {'render_rest': false}) }}
-              <hr/>
-                <h2 class="card-title fw-semibold mb-4">Sites List</h2>
-                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                    <a href="{{ path('site_new') }}" class="btn btn-success my-3">Add Site</a>
-                </div>
-                <div class="table-responsive">
-                {% for label, messages in app.flashes %}
-  <div class="card-body p-2" > 
-  {% endfor  %}
-
- 
-    <div class="row" >
-    {% for label, messages in app.flashes %}
-                    {% for message in messages %}
-                        <div class="alert alert-{{ label }}">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endfor %} 
-                {% for site in pagination.items %}
-                      
-                      
-                      <div class="col-md-4">
-                        
-                        <div class="card" >
-                          <img src="data:image/jpeg;base64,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" class="card-img-top" alt="...">
-                          <div class="card-body" style="white-space: nowrap;">
-                            <h5 class="card-title">{{ site.host }}</h5>
-                            <p class="card-text" >
-                                  <ul>
-                                      <li>ID :{{ site.id }}</li>
-                                      
-                                      <li>Path: <a target="_blank" href={{ site.serverPath }}>{{ site.serverPath }}</a></li>
-                                      <li>Platform: {{ site.plateform }}</li>
-                                      <li>server :<a href="{{ path('server_show', {'id': site.server.id}) }}">{{ site.server.host }}</a></li>
-                                      </ul>
-                                  </p>
-                            {% if site.getDeletedAt() is null %}  
-                                  
-                                  <a href="{{ path('site_show', {'id': site.id}) }}" class="btn btn-outline-primary m-1">Show</a>
-                                  <a href="{{ path('site_edit', {'id': site.id}) }}" class="btn btn-outline-warning m-1">edit</a>
-                                  <form method="post" action="{{ path('site_delete', {'id': site.id}) }}" style="display: inline-block">
-                                      <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ site.id) }}">
-                                      <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
-                                  </form>                     
-                               
-                              {% else %}  
-                                  <td class="border-bottom-0">
-                                  
-                                  <form method="post" action="{{ path('site_restore', {'id': site.id}) }}" style="display: inline-block">
-                                      <input type="hidden" name="_token" value="{{ csrf_token('restore' ~ site.id) }}">
-                                      <button type="submit" class="btn btn-outline-success m-1">restore</button>
-                                  </form>                     
-                        
-                        {% endif %}
-                    </div>
-                  </div>
-                </div>
-                
-                    {% endfor %}
-            </div>                    
-                    
-                  <!-- Pagination Controls -->
-                  <div class="navigation">
-                    {{ knp_pagination_render(pagination) }}
-                  </div>
-                </div>
-              </div>
+  <div class="card-body p-2">
+    <h4 class="card-title fw-semibold mb-4">Sites List</h4>
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+      <a href="{{ path('site_new') }}" class="btn btn-success my-3">Add Site</a>
+    </div>
+    
+    <!-- Search Form -->
+    <div class="mb-3">
+      <form method="get" action="{{ path('site_index') }}" class="form-inline mb-3">
+        <label for="siteSearch" class="form-label">Search site</label>
+        <input type="text" name="search" class="form-control mr-2" id="siteSearch" placeholder="Search by name" value="{{ app.request.query.get('search') }}" autofocus>
+        <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
+      </form>
+    </div>
+    
+    <!-- Flash Messages -->
+    <div class="mb-3">
+      {% for label, messages in app.flashes %}
+        {% for message in messages %}
+          <div class="alert alert-{{ label }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    
+    <!-- Sites List -->
+    <div class="row">
+      {% for site in pagination.items %}
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            {% if site.imageFilename %}
+              <img src="{{ asset('uploads/images/' ~ site.imageFilename) }}" class="card-img-top" alt="Image for {{ site.host }}" style="width: 100%;height: 40vh;object-fit: cover;">
+            {% else %}
+              <img src="{{ asset('uploads/images/default.jpeg') }}" class="card-img-top" alt="Default image" style="width: 100%;height: 40vh;object-fit: cover;">
+            {% endif %}
+            <div class="card-body" style="white-space: nowrap;">
+              <h5 class="card-title">{{ site.host }}</h5>
+              <p class="card-text">
+                <ul>
+                  <li>ID: {{ site.id }}</li>
+                  <li>Path: <a target="_blank" href="{{ site.serverPath }}">{{ site.serverPath }}</a></li>
+                  <li>Platform: {{ site.plateform }}</li>
+                  <li>Server: <a href="{{ path('server_show', {'id': site.server.id}) }}">{{ site.server.host }}</a></li>
+                </ul>
+              </p>
+              {% if site.getDeletedAt() is null %}
+                <a href="{{ path('site_show', {'id': site.id}) }}" class="btn btn-outline-primary m-1">Show</a>
+                <a href="{{ path('site_edit', {'id': site.id}) }}" class="btn btn-outline-warning m-1">Edit</a>
+                <form method="post" action="{{ path('site_delete', {'id': site.id}) }}" style="display: inline-block">
+                  <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ site.id) }}">
+                  <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
+                </form>
+              {% else %}
+                <form method="post" action="{{ path('site_restore', {'id': site.id}) }}" style="display: inline-block">
+                  <input type="hidden" name="_token" value="{{ csrf_token('restore' ~ site.id) }}">
+                  <button type="submit" class="btn btn-outline-success m-1">Restore</button>
+                </form>
+              {% endif %}
             </div>
-{% block javascripts %}
-    <script src="{{ asset('js/search.js') }}"></script>
-
-{% endblock %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    <!-- Pagination Controls -->
+    <div class="navigation">
+      {{ knp_pagination_render(pagination) }}
+    </div>
+  </div>
 {% endblock %}

@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\String\Slugger\SluggerInterface;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use App\Form\CriteriaFormType;
 
 #[Route('/sites')]
@@ -48,7 +50,7 @@ class SiteController extends AbstractController
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
-            5 // Number of items per page
+            32 // Number of items per page
         );
 
         $columnsForComponent = $siteRepository->getColumnsForComponent();
@@ -64,13 +66,30 @@ class SiteController extends AbstractController
     
 
     #[Route('/new', name: 'site_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
         $site = new Site();
         $form = $this->createForm(SiteType::class, $site);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $imageFile = $form->get('image')->getData();
+            if ($imageFile) {
+                $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($originalFilename);
+                $newFilename = $safeFilename.'-'.uniqid().'.'.$imageFile->guessExtension();
+
+                try {
+                    $imageFile->move(
+                        $this->getParameter('images_directory'),
+                        $newFilename
+                    );
+                } catch (FileException $e) {
+                    // Handle the exception if something goes wrong during file upload
+                }
+
+                $site->setImageFilename($newFilename);
+            }
             $entityManager->persist($site);
             $entityManager->flush();
             $this->addFlash('success', 'Site has been created successfully.');
@@ -95,12 +114,28 @@ class SiteController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'site_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Site $site, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Site $site, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
         $form = $this->createForm(SiteType::class, $site);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $imageFile = $form->get('image')->getData();
+            if ($imageFile) {
+                $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($originalFilename);
+                $newFilename = $safeFilename.'-'.uniqid().'.'.$imageFile->guessExtension();
+
+                try {
+                    $imageFile->move(
+                        $this->getParameter('images_directory'),
+                        $newFilename
+                    );
+                } catch (FileException $e) {
+                    // Handle the exception if something goes wrong during file upload
+                }
+                $site->setImageFilename($newFilename);
+            }
             $entityManager->flush();
             $this->addFlash('success', 'Site has been updated successfully.');
 
