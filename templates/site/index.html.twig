@@ -38,7 +38,7 @@
                             <h5 class="card-title">{{ site.host }}</h5>
                             <p class="card-text" >
                                   <ul>
-                                      <li>ID :<a href="{{ path('site_show', {'id': site.id}) }}">{{ site.id }}</a></li>
+                                      <li>ID :{{ site.id }}</li>
                                       
                                       <li>Path: <a target="_blank" href={{ site.serverPath }}>{{ site.serverPath }}</a></li>
                                       <li>Platform: {{ site.plateform }}</li>
