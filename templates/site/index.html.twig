@@ -42,6 +42,7 @@
                                       
                                       <li>Path: <a target="_blank" href={{ site.serverPath }}>{{ site.serverPath }}</a></li>
                                       <li>Platform: {{ site.plateform }}</li>
+                                      <li>server :<a href="{{ path('server_show', {'id': site.server.id}) }}">{{ site.server.host }}</a></li>
                                       </ul>
                                   </p>
                             {% if site.getDeletedAt() is null %}  
