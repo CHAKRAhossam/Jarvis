@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Doctrine\ORM\EntityManagerInterface;
+use App\Form\CriteriaFormType;
+
 
 #[Route('/servers')]
 class ServerController extends AbstractController
@@ -18,9 +20,31 @@ class ServerController extends AbstractController
     #[Route('/', name: 'server_index')]
     public function index(Request $request, ServerRepository $serverRepository, PaginatorInterface $paginator): Response
     {
-        $search = $request->query->get('search');
-        $servers = $serverRepository->getFiltredServer($search);
-        $query = $servers->getQuery();
+        // Creating the form
+        $form = $this->createForm(CriteriaFormType::class, null, [
+            'method' => 'GET',
+            'action' => $this->generateUrl('server_index'),
+        ]);
+
+        // Retrieve all the query parameters
+        $queryParams = $request->query->all();
+        $columnsParam = $queryParams['column'] ?? [];
+        $conditionsParam = $queryParams['condition'] ?? [];
+        $valuesParam = $queryParams['value'] ?? [];
+
+        $criteria = [];
+        foreach ($columnsParam as $index => $column) {
+            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
+                $criteria[] = [
+                    'column' => $column,
+                    'condition' => $conditionsParam[$index],
+                    'value' => $valuesParam[$index],
+                ];
+            }
+        }
+
+        $server = $serverRepository->getFiltredServer($criteria);
+        $query = $server->getQuery();
 
         $pagination = $paginator->paginate(
             $query,
@@ -28,8 +52,13 @@ class ServerController extends AbstractController
             5 // Number of items per page
         );
 
+        $columnsForComponent = $serverRepository->getColumnsForComponent();
+
+
         return $this->render('server/index.html.twig', [
             'pagination' => $pagination,
+            'columns' => $columnsForComponent,
+            'form' => $form->createView(),
         ]);
     }
 

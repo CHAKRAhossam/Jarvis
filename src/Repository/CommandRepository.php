@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Command;
+use App\Traits\FilterTrait;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
@@ -18,22 +19,40 @@ use Doctrine\ORM\QueryBuilder;
  */
 class CommandRepository extends ServiceEntityRepository
 {
+
+    use  FilterTrait;
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Command::class);
     }
 
-    public function getFiltedCommands(?string $search): QueryBuilder
+    public function getFiltredCommands(array $criteria): QueryBuilder
     {
-        $commands = $this->createQueryBuilder('c');
+        $qb = $this->createQueryBuilder('c');
 
-        if ($search) {
-            $commands
-                ->where('c.command LIKE :search OR c.logPath LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
-        }
+        $nestedAttributes = [
+            'user.firstName' => ['field' => 'u.firstName', 'join' => 'user', 'alias' => 'u'],
+            'site.host' => ['field' => 's.host', 'join' => 'site', 'alias' => 's']
+        ];
 
-        return $commands;
+        $datetimeFields = ['createdAt', 'launchedAt', 'planningDate'];
+
+        return $this->getFilteredResults($criteria, $qb, 'c', $nestedAttributes, $datetimeFields);
+    }
+
+
+    public function getColumnsForComponent(): array
+    {
+        return  [
+            'command' => 'Command',
+            'planningDate' => 'Planning Date',
+            'logPath' => 'Log Path',
+            'status' => 'Status',
+            'user.firstName' => 'User',
+            'site.host' => 'Site',
+            'createdAt' => 'Created At',
+            'launchedAt' => 'Lunched At'
+        ];
     }
 
     

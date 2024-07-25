@@ -31,7 +31,10 @@ class CronType extends AbstractType
             ])
             ->add('server', EntityType::class, [
                 'class' => Server::class,
-                'choice_label' => 'id', // This should be a property that can be converted to string
+                'choice_label' => function (Server $server) {
+                    return $server->getHost() ;
+                    
+                }, // This should be a property that can be converted to string
                 'label' => 'Server'
             ])
             ->add('site', EntityType::class, [

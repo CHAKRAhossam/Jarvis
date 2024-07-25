@@ -6,6 +6,7 @@ use App\Entity\Server;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\QueryBuilder;
+use App\Traits\FilterTrait;
 
 
 /**
@@ -13,46 +14,31 @@ use Doctrine\ORM\QueryBuilder;
  */
 class ServerRepository extends ServiceEntityRepository
 {
+    use  FilterTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Server::class);
     }
 
-    //    /**
-    //     * @return Server[] Returns an array of Server objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Server
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
-    public function getFiltredServer(?string $search): QueryBuilder
+    public function getFiltredServer(array $criteria): QueryBuilder
     {
-        $server = $this->createQueryBuilder('s');
+        $qb = $this->createQueryBuilder('s');
 
-        if ($search) {
-            $server
-                ->where('s.host LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
-        }
+        $nestedAttributes = [];
 
-        return $server;
+        $datetimeFields = [];
+
+        return $this->getFilteredResults($criteria, $qb, 's', $nestedAttributes, $datetimeFields);
+    }
+
+
+    public function getColumnsForComponent(): array
+    {
+        return [
+            'host' => 'Host'
+            
+        ];
     }
 
     /**

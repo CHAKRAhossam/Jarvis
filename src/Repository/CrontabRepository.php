@@ -6,6 +6,7 @@ use App\Entity\Crontab;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Traits\FilterTrait;
 
 /**
  * @extends ServiceEntityRepository<Crontab>
@@ -13,50 +14,40 @@ use Doctrine\Persistence\ManagerRegistry;
 class CrontabRepository extends ServiceEntityRepository
 {
 
+    use  FilterTrait;
+
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Crontab::class);
     }
 
-    public function getFiltedCrontabs(?string $search): QueryBuilder
+ public function getFiltredCrontabs(array $criteria): QueryBuilder
+ {
+     $qb = $this->createQueryBuilder('cr');
+
+     $nestedAttributes = [
+         'site.host' => ['field' => 's.host', 'join' => 'site', 'alias' => 's'],
+         'server.host' => ['field' => 'r.host', 'join' => 'server', 'alias' => 'r']
+
+     ];
+
+     $datetimeFields = ['timing'];
+
+     return $this->getFilteredResults($criteria, $qb, 'cr', $nestedAttributes, $datetimeFields);
+ }
+
+
+    public function getColumnsForComponent(): array
     {
-        $crontabs = $this->createQueryBuilder('c')
-            ->leftJoin('c.site', 's') // Join the Site table
-            ->addSelect('s'); // Select the Site data
-
-        if ($search) {
-            $crontabs
-                ->where(' s.host LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
-        }
-
-        return $crontabs;
-
+        return [
+            'cmdLine' => 'Command Line',
+            'logPath' => 'Log Path',
+            'server.host' => 'Server Host',
+            'timing' => 'Timing',
+            'site.host' => 'Site Host',
+            'wwwData' => 'WWW Data',
+        ];
     }
 
-
-    //    /**
-    //     * @return Crontab[] Returns an array of Crontab objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Crontab
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }
