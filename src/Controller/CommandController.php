@@ -47,11 +47,26 @@ class CommandController extends AbstractController
              }
          }
 
-        $commands = $commandRepository->getFiltredCommands($criteria);
-        $query = $commands->getQuery();
+         $user = $this->getUser();
+
+         if ($this->isGranted('ROLE_ADMIN')) {
+             // Admins can see all commands
+             
+         } else {
+             // Non-admins can only see their own commands
+             $criteria[] = [
+                 'column' => 'user',
+                 'condition' => 'is',
+                 'value' => $user->getId(),
+             ];
+             
+         }
+         $commands = $commandRepository->getFiltredCommands($criteria);
+        //$commands=$this->getUser()->getCommands();
+        //$query = $commands->getQuery();
 
         $pagination = $paginator->paginate(
-            $query,
+            $commands,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
