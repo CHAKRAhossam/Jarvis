@@ -53,7 +53,7 @@
                         <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
                         <span class="hide-menu">MENU</span>
                     </li>
-                    {% if  is_granted('ROLE_ADMIN')  %}
+                    
                     <li class="sidebar-item">
                         <a class="sidebar-link" href="{{ path('user_index') }}" aria-expanded="false">
                             <span>
@@ -95,7 +95,7 @@
                         <span class="hide-menu">server</span>
                         </a>
                     </li>
-                    {% endif %}
+                    
                        <li class="sidebar-item">
                         <a class="sidebar-link"  href="{{ path('user_commands') }}" aria-expanded="false">
                         <span>
@@ -135,7 +135,12 @@
                     <li class="nav-item dropdown">
                         <div class="d-flex align-items-center">
                             <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown" aria-expanded="false">
+                                
+                                {% if app.user.imageFilename %}
+                                <img src="{{ asset('uploads/images/' ~ app.user.imageFilename) }}" alt="" width="35" height="35" class="rounded-circle">
+                                {% else %}
                                 <img src="{{ asset('images/profile/user-1.jpg') }}" alt="" width="35" height="35" class="rounded-circle">
+                                {% endif %}
                             </a>
                             <div class="my-2">
                                 <h6 class="fw-semibold mt-3"> {{ app.user.firstName }} {{ app.user.lastName }} </h6>

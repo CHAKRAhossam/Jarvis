@@ -14,7 +14,11 @@
         <div class="col-md-6">
             <div class="profile-card">
                 <div class="avatar">
+                    {% if user.imageFilename %}
+                    <img src="{{ asset('uploads/images/' ~ user.imageFilename) }}" alt="User Avatar">
+                    {% else %}
                     <img src="{{ asset('images/profile/user-1.jpg') }}" alt="User Avatar">
+                    {% endif %}
                 </div>
                 <div class="info">
                     <h4>{{ user.firstName }} {{ user.lastName }}</h4>
@@ -25,7 +29,7 @@
                             User
                         {% endif %}
                     </span>
-                    <a href="{{ path('user_editprofil', {'id': user.id}) }}" class="btn btn-success btn-sm mt-2">Edit Profile</a>
+                    <a href="{{ path('user_edit', {'id': user.id}) }}" class="btn btn-success btn-sm mt-2">Edit Profile</a>
                 </div>
             </div>
         </div>

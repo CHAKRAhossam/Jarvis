@@ -11,7 +11,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\String\Slugger\SluggerInterface;
 use App\Form\CriteriaFormType;
+use App\Service\FileUploader;
 
 #[Route('/sites')]
 class SiteController extends AbstractController
@@ -48,7 +50,7 @@ class SiteController extends AbstractController
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
-            5 // Number of items per page
+            10 // Number of items per page
         );
 
         $columnsForComponent = $siteRepository->getColumnsForComponent();
@@ -64,13 +66,20 @@ class SiteController extends AbstractController
     
 
     #[Route('/new', name: 'site_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
         $site = new Site();
+        $fileUploader= new FileUploader("uploads/images/",$slugger);
         $form = $this->createForm(SiteType::class, $site);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var UploadedFile $file */
+            $file = $form->get('image')->getData();
+            if ($file) {
+                $newFilename = $fileUploader->upload($file);
+                $site->setImageFilename($newFilename);
+            }
             $entityManager->persist($site);
             $entityManager->flush();
             $this->addFlash('success', 'Site has been created successfully.');
@@ -95,12 +104,19 @@ class SiteController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'site_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Site $site, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Site $site, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
+        $fileUploader= new FileUploader("uploads/images/",$slugger);
         $form = $this->createForm(SiteType::class, $site);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var UploadedFile $file */
+            $file = $form->get('image')->getData();
+            if ($file) {
+                $newFilename = $fileUploader->upload($file);
+                $site->setImageFilename($newFilename);
+            }
             $entityManager->flush();
             $this->addFlash('success', 'Site has been updated successfully.');
 

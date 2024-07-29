@@ -53,7 +53,7 @@ class SecurityController extends AbstractController
     #[Route('/profil', name: 'profil', methods: ['GET'])]
     public function loggedUser(Security $security): Response
     {
-        return $this->render('security/profil.html.twig', [
+        return $this->render('user/profil.html.twig', [
             'user' => $security->getUser(),
         ]);
     }
