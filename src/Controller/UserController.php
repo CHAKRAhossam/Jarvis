@@ -14,6 +14,9 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use App\Form\CriteriaFormType;
+use App\Form\EditProfilType;
+use App\Service\FileUploader;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 
 
@@ -76,9 +79,10 @@ class UserController extends AbstractController
 
 
     #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
         $user = new User();
+        $fileUploader= new FileUploader("uploads/images/",$slugger);
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
@@ -87,7 +91,13 @@ class UserController extends AbstractController
                 // Set the default password
                 $hashedPassword = $this->passwordHasher->hashPassword($user, 'tomodify');
                 $user->setPassword($hashedPassword);
-    
+                
+                /** @var UploadedFile $file */
+                $file = $form->get('image')->getData();
+                if ($file) {
+                    $newFilename = $fileUploader->upload($file);
+                    $user->setImageFilename($newFilename);
+                }
                 $entityManager->persist($user);
                 $entityManager->flush();
                 $this->addFlash('success', 'User has been created successfully.');
@@ -115,18 +125,27 @@ class UserController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
-        $form = $this->createForm(UserType::class, $user);
+        $fileUploader= new FileUploader("uploads/images/",$slugger);
+        $form = $this->createForm(EditProfilType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var UploadedFile $file */
+            $file = $form->get('image')->getData();
+            if ($file) {
+                $newFilename = $fileUploader->upload($file);
+                $user->setImageFilename($newFilename);
+            }
             $entityManager->flush();
             $this->addFlash('success', 'User has been updated successfully.');
 
 
             return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
         }
+
+        //dd($form->getErrors()->count());
 
         return $this->render('user/edit.html.twig', [
             'user' => $user,

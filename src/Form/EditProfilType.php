@@ -9,6 +9,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Validator\Constraints\Image;
+
 
 
 
@@ -43,6 +46,18 @@ class EditProfilType extends AbstractType
             'required' => false,
             'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Enter password'],
             
+        ])
+        ->add('image', FileType::class, [
+            'label' => 'Profil Image (JPEG, PNG file)',
+            'mapped' => false,
+            'required' => false,
+            'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Profil image'],
+            'constraints' => [
+                new Image([
+                    'mimeTypes' => ['image/jpeg', 'image/png'],
+                    'mimeTypesMessage' => 'Please upload a valid image',
+                ])
+            ],
         ])
         ;
 }
