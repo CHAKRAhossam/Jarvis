@@ -27,3 +27,6 @@
   background-color: black;
   color: white;
 }
+.letter-spaced {
+  letter-spacing: 2px !important;
+}

@@ -7,7 +7,7 @@
         <h3 class="mb-4">Crontab</h3>
         <div class="card card-black">
             <div class="card-body p-4">
-                <h3><b><code class="monospaced">{{ crontab.timing}} &nbsp; {{ crontab.cmdLine }} &nbsp; >> &nbsp; {{ crontab.logPath }}</code></b></h3>
+                <h3><b><code class="monospaced"><span class ="letter-spaced">{{ crontab.timing}} </span> {{ crontab.cmdLine }} >> {{ crontab.logPath }}</code></b></h3>
             </div>
         </div>
         <table class="table table-striped">
@@ -30,7 +30,7 @@
             </tr>
             <tr>
                 <th>Timing</th>
-                <td>{{ crontab.timing | format_cron | raw }}</td>
+                <td class="letter-spaced">{{ crontab.timing }}</td>
             </tr>
             <tr>
                 <th>Site</th>
