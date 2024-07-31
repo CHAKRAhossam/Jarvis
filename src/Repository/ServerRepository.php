@@ -52,4 +52,12 @@ class ServerRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function countServers(): int
+    {
+        return $this->createQueryBuilder('s')
+            ->select('count(s.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
 }

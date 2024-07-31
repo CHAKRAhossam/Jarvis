@@ -61,5 +61,23 @@ class SiteRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function countSites(): int
+    {
+        return $this->createQueryBuilder('s')
+            ->select('count(s.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function findSitesWithCommandCounts(): array
+    {
+        return $this->createQueryBuilder('s')
+            ->select('s.id, s.host, COUNT(c.id) as command_count')
+            ->leftJoin('s.commands', 'c') // Assuming 'commands' is the property name in the Site entity
+            ->groupBy('s.id')
+            ->getQuery()
+            ->getResult();
+    }
     
 }
