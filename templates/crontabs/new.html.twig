@@ -1,57 +1,71 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div class="container mt-4">
-        <h3>{{ is_edit ? 'Edit Crontab' : 'Create new Crontab' }}</h3>
-
-        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
-        <div class="form-row my-3">
-            <div class="form-group col-md-6">
-                {{ form_label(form.wwwData, 'Www_Data', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.wwwData, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(form.wwwData) }}
+<div class="example-wrapper">
+    <h5 class="card-title fw-semibold mb-4">{{ is_edit ? 'Edit Site' : 'Add Site' }}</h5>
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.defaultUser, 'User', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.defaultUser, {'attr': {
+                    'class': form_errors(form.defaultUser) ? 'form-control is-invalid' : 'form-control'
+                }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.defaultUser) }}
+                </div>
             </div>
-        </div>
-        <div class="form-row my-3">
-            <div class="form-group col-md-6">
+            <div class="mb-3">
                 {{ form_label(form.logPath, 'Path', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.logPath, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(form.logPath) }}
+                {{ form_widget(form.logPath, {'attr': {
+                    'class': form_errors(form.logPath) ? 'form-control is-invalid' : 'form-control'
+                }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.logPath) }}
+                </div>
             </div>
-        </div>
-        <div class="form-row my-3">
-            <div class="form-group col-md-6">
+            <div class="mb-3">
                 {{ form_label(form.cmdLine, 'Cmd Line', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.cmdLine, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(form.cmdLine) }}
+                {{ form_widget(form.cmdLine, {'attr': {
+                    'class': form_errors(form.cmdLine) ? 'form-control is-invalid' : 'form-control'
+                }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.cmdLine) }}
+                </div>
             </div>
-        </div>
-        <div class="form-row my-3">
-             <div class="form-group col-md-6">
+            <div class="mb-3">
                 {{ form_label(form.server, 'Server', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.server, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(form.server) }}
+                {{ form_widget(form.server, {'attr': {
+                    'class': form_errors(form.server) ? 'form-select is-invalid' : 'form-select'
+                }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.server) }}
+                </div>
             </div>
-        </div>
-        <div class="form-row my-3">
-            <div class="form-group col-md-6">
+            <div class="mb-3">
                 {{ form_label(form.site, 'Site', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.site, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(form.site) }}
+                {{ form_widget(form.site, {'attr': {
+                    'class': form_errors(form.site) ? 'form-select is-invalid' : 'form-select'
+                }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.site) }}
+                </div>
             </div>
-        </div>
-        <div class="form-row my-3">
-            <div class="form-group col-md-6">
+            <div class="mb-3">
                 {{ form_label(form.timing, 'Timing', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.timing, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(form.timing) }}
+                {{ form_widget(form.timing, {'attr': {
+                    'class': form_errors(form.timing) ? 'form-control is-invalid' : 'form-control'
+                }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.timing) }}
+                </div>
             </div>
-        </div>
-
-        <div>
-            <button class="btn btn-primary">{{ is_edit ? 'Update' : 'Create' }}</button>
+            <button type="submit" class="btn btn-primary">Submit</button>
             {{ form_end(form) }}
+            <a href="{{ path('crontab_index') }}" class="btn btn-secondary mt-3">Back to list</a>
         </div>
-        <a href="{{ path('crontab_index') }}" class="btn btn-secondary mt-3">Back to list</a>
     </div>
+</div>
 {% endblock %}
+
+

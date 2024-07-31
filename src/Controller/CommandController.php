@@ -116,7 +116,7 @@ class CommandController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'command_edit', methods: ['GET', 'POST'])]
+    #[Route('/command/{id}/edit', name: 'command_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Command $command, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(CommandType::class, $command);
@@ -124,13 +124,14 @@ class CommandController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->addFlash('success', 'Command has been updated successfully.');
 
             return $this->redirectToRoute('command_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('command/edit.html.twig', [
             'command' => $command,
-            'form' => $form,
+            'form' => $form->createView(),
         ]);
     }
 

@@ -4,32 +4,58 @@
 
 {% block body %}
 <div class="example-wrapper">
-    <h5 class="card-title fw-semibold mb-4">Add command</h5>
+    <h5 class="card-title fw-semibold mb-4">Edit Command</h5>
     <div class="card">
         <div class="card-body">
             {{ form_start(form) }}
             <div class="mb-3">
                 {{ form_label(form.site, 'Site', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.site, {'attr': {'class': 'form-select'}}) }}
+                {{ form_widget(form.site, {'attr': {
+                        'class': form_errors(form.site) ? 'form-select is-invalid' : 'form-select'
+                    }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.site) }}
+                </div>
             </div>
             <div class="mb-3">
                 {{ form_label(form.command, 'Command', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.command, {'attr': {'class': 'form-control'}}) }}
+                {{ form_widget(form.command, {'attr': {
+                        'class': form_errors(form.command) ? 'form-control is-invalid' : 'form-control'
+                    }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.command) }}
+                </div>
             </div>
             <div class="mb-3">
                 {{ form_label(form.logPath, 'Log Path', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.logPath, {'attr': {'class': 'form-control'}}) }}
+                {{ form_widget(form.logPath, {'attr': {
+                        'class': form_errors(form.logPath) ? 'form-control is-invalid' : 'form-control'
+                    }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.logPath) }}
+                </div>
             </div>
             <div class="mb-3">
                 {{ form_label(form.status, 'Status', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+                {{ form_widget(form.status, {'attr': {
+                        'class': form_errors(form.status) ? 'form-control is-invalid' : 'form-control'
+                    }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.status) }}
+                </div>
             </div>
             <div class="mb-3">
                 {{ form_label(form.planningDate, 'Planning date', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.planningDate, {'attr': {'class': 'form-control'}}) }}
+                {{ form_widget(form.planningDate, {'attr': {
+                        'class': form_errors(form.planningDate) ? 'form-control is-invalid' : 'form-control'
+                    }}) }}
+                <div class="error-message">
+                    {{ form_errors(form.planningDate) }}
+                </div>
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
             {{ form_end(form) }}
+            <a href="{{ path('command_index') }}" class="btn btn-secondary mt-3">Back to list</a>
         </div>
     </div>
 </div>

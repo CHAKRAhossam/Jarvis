@@ -46,7 +46,7 @@ class CrontabRepository extends ServiceEntityRepository
             'server.host' => 'Server Host',
             'timing' => 'Timing',
             'site.host' => 'Site Host',
-            'wwwData' => 'WWW Data',
+            'defaultUser' => 'Default User',
         ];
     }
 

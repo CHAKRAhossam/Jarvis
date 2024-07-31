@@ -13,13 +13,13 @@ class Site
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private ?int $id = null;
+    private ?int $id ;
 
     #[ORM\Column(length: 255)]
-    private ?string $server_path = null;
+    private ?string $server_path ;
 
     #[ORM\Column(length: 70)]
-    private ?string $host = null;
+    private ?string $host ;
 
     #[ORM\Column(length: 60, nullable: true)]
     private ?string $plateform = null;
@@ -29,7 +29,7 @@ class Site
 
     #[ORM\ManyToOne(inversedBy: 'sites')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Server $server = null;
+    private ?Server $server ;
 
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private ?string $imageFilename = null;
@@ -62,7 +62,7 @@ class Site
         return $this->server_path;
     }
 
-    public function setServerPath(string $server_path): static
+    public function setServerPath(?string $server_path): static
     {
         $this->server_path = $server_path;
         return $this;
@@ -73,7 +73,7 @@ class Site
         return $this->host;
     }
 
-    public function setHost(string $host): static
+    public function setHost(?string $host): static
     {
         $this->host = $host;
         return $this;

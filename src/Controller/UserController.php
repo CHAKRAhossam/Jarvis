@@ -9,7 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -23,7 +23,7 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 #[Route('/user')]
 class UserController extends AbstractController
 {
-     private UserPasswordHasherInterface $passwordHasher;
+    private UserPasswordHasherInterface $passwordHasher;
 
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
@@ -98,6 +98,12 @@ class UserController extends AbstractController
                     $newFilename = $fileUploader->upload($file);
                     $user->setImageFilename($newFilename);
                 }
+
+                // Set roles to the user
+                $roles = $form->get('roles')->getData();
+                $user->setRoles($roles);
+
+                // Persist the user entity
                 $entityManager->persist($user);
                 $entityManager->flush();
                 $this->addFlash('success', 'User has been created successfully.');
@@ -110,7 +116,6 @@ class UserController extends AbstractController
         }
     
         return $this->render('user/new.html.twig', [
-            'user' => $user,
             'form' => $form->createView(),
         ]);
     }
@@ -149,14 +154,14 @@ class UserController extends AbstractController
 
         return $this->render('user/edit.html.twig', [
             'user' => $user,
-            'form' => $form,
+            'form' => $form->createView(),
         ]);
     }
 
     #[Route('/{id}/delete', name: 'user_delete', methods: ['POST'])]
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->get('_token'))) {
             $now = new \DateTime();
             $user->setDeletedAt($now);
 
@@ -171,7 +176,7 @@ class UserController extends AbstractController
     #[Route('/{id}/restore', name: 'user_restore', methods: ['POST'])]
     public function restore(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('restore'.$user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('restore' . $user->getId(), $request->request->get('_token'))) {
             $user->setDeletedAt(null);
 
             $entityManager->flush();

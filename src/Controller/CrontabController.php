@@ -70,6 +70,11 @@ class CrontabController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
 
+            // Ensure defaultUser is set to 'www-Data' if null
+            if ($crontab->getDefaultUser() === null) {
+                $crontab->setDefaultUser('www-data');
+            }
+    
             $entityManager->persist($crontab);
             $entityManager->flush();
 
