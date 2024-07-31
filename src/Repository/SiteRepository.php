@@ -52,7 +52,7 @@ class SiteRepository extends ServiceEntityRepository
     }
 
      /**
-     * @return Site[] Returns an array of site objects
+     * @return Site[] 
      */
     public function findAllActive()
     {
@@ -64,17 +64,14 @@ class SiteRepository extends ServiceEntityRepository
 
     public function countSites(): int
     {
-        return $this->createQueryBuilder('s')
-            ->select('count(s.id)')
-            ->getQuery()
-            ->getSingleScalarResult();
+        return $this->count([]);
     }
 
     public function findSitesWithCommandCounts(): array
     {
         return $this->createQueryBuilder('s')
             ->select('s.id, s.host, COUNT(c.id) as command_count')
-            ->leftJoin('s.commands', 'c') // Assuming 'commands' is the property name in the Site entity
+            ->leftJoin('s.commands', 'c') 
             ->groupBy('s.id')
             ->getQuery()
             ->getResult();

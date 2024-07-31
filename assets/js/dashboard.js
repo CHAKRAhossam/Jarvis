@@ -1,4 +1,9 @@
-// public/js/dashboard.js
+document.addEventListener('DOMContentLoaded', function() {
+    const chartElement = document.getElementById('chart');
+    const siteCommandCountsData = chartElement.dataset.siteCommandCounts;
+    let siteCommandCounts = JSON.parse(siteCommandCountsData);
+    initializeChart(siteCommandCounts);
+});
 
 function initializeChart(siteCommandCounts) {
     var categories = siteCommandCounts.map(site => site.host);

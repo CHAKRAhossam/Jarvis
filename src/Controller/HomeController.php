@@ -1,20 +1,14 @@
 <?php
-
-// src/Controller/HomeController.php
-
 namespace App\Controller;
 
-use App\Repository\CommandRepository;
-use App\Repository\SiteRepository;
-use App\Repository\UserRepository;
-use App\Repository\ServerRepository;
+use App\Repository\{CommandRepository,SiteRepository, UserRepository, ServerRepository };
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 class HomeController extends AbstractController
 {
-    #[Route('/home', name: 'app_home')]
+    #[Route('/home', name: 'home')]
     public function dashboard(
         CommandRepository $commandRepository,
         UserRepository $userRepository,
@@ -28,16 +22,12 @@ class HomeController extends AbstractController
 
         $userCount = $userRepository->countUsers();
 
-        $serverCount = $serverRepository->countServers();
-        $siteCount = $siteRepository->countSites();
-        $siteCommandCounts = $siteRepository->findSitesWithCommandCounts();
-
-
-        $adminUsers = $userRepository->findUsersWithAdminRole();
-        $adminCount = count($adminUsers);
-
-
-        // Process data for the chart
+        [$userCount,$serverCount, $siteCount,
+         $siteCommandCounts, $adminUsers ] = [$userRepository->countUsers(), 
+            $serverRepository->countServers(), $siteRepository->countSites(), 
+            $siteRepository->findSitesWithCommandCounts(), 
+            $userRepository->findUsersWithAdminRole()];
+            $adminCount = count($adminUsers);
 
         return $this->render('home/index.html.twig', [
             'doneCount' => $doneCount,
