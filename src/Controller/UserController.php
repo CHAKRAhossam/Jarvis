@@ -133,7 +133,7 @@ class UserController extends AbstractController
     public function edit(Request $request, User $user, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
     {
         $fileUploader= new FileUploader("uploads/images/",$slugger);
-        $form = $this->createForm(EditProfilType::class, $user);
+        $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
