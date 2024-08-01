@@ -88,18 +88,17 @@ class EditProfilType extends AbstractType
             'required' => false,
         ])
         ->add('image', FileType::class, [
-            'label' => 'Profil Image (JPEG, PNG file)',
+            'label' => 'Profile Image (JPEG, PNG file)',
             'mapped' => false,
             'required' => false,
-            'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Profil image'],
+            'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Profile image'],
             'constraints' => [
                 new Image([
                     'mimeTypes' => ['image/jpeg', 'image/png'],
-                    'mimeTypesMessage' => 'Please upload a valid image',
-                ])
-            ],
-        ])
-        ;
+                    'mimeTypesMessage' => 'Please upload a valid image'
+                ]),
+            ]
+        ]);
 }
 
 

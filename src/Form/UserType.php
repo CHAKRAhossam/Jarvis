@@ -9,10 +9,10 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Component\Form\CallbackTransformer;use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Validator\Constraints\Image;
-
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Form\CallbackTransformer;
 
 class UserType extends AbstractType
 {
@@ -35,6 +35,7 @@ class UserType extends AbstractType
                 ],
                 'multiple' => false,
                 'expanded' => true,
+                'label' => 'Roles',
             ])
             ->add('firstName', TextType::class, [
                 'label' => 'First Name',
@@ -50,17 +51,19 @@ class UserType extends AbstractType
                 'attr' => ['class' => 'form-control'],
                 'constraints' => [
                     new Assert\NotBlank(['message' => 'Last name field is required.']),
-                ],])
+                ],
+            ])
             ->add('image', FileType::class, [
-                    'label' => 'Profil Image (JPEG, PNG file)',
-                    'mapped' => false,
-                    'required' => false,
-                    'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Profil image'],
-                    'constraints' => [
-                        new Image([
-                            'mimeTypes' => ['image/jpeg', 'image/png'],
-                                'mimeTypesMessage' => 'Please upload a valid image']),
-                    ]
+                'label' => 'Profile Image (JPEG, PNG file)',
+                'mapped' => false,
+                'required' => false,
+                'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Profile image'],
+                'constraints' => [
+                    new Image([
+                        'mimeTypes' => ['image/jpeg', 'image/png'],
+                        'mimeTypesMessage' => 'Please upload a valid image'
+                    ]),
+                ]
             ]);
 
         // Add the data transformer to the roles field
