@@ -19,3 +19,14 @@
   font-size: 0.875rem; /* Adjust as needed */
   margin-top: 0.25rem; /* Space between input and error message */
 }
+.monospaced {
+  font-family: "Courier New", Courier, "Lucida Console", Monaco, monospace;
+  color: aliceblue;
+}
+.card-black {
+  background-color: black;
+  color: white;
+}
+.letter-spaced {
+  letter-spacing: 2px !important;
+}

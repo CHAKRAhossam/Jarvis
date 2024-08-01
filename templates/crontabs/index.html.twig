@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CrontabController!{% endblock %}
+{% block title %}Crontab!{% endblock %}
 
 {% block body %}
 
@@ -65,7 +65,11 @@
             <td class="border-bottom-0"><h6 class="fw-normal mb-0">{{ crontab.cmdLine }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.logPath }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.server.host }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.timing |date('d-m-Y')  }}</h6></td>
+            <td class="border-bottom-0 " >
+              <h6 class="fw-normal mb-0 fs-4">
+                <span class="letter-spaced">{{ crontab.timing }}</span>
+              </h6>
+            </td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.site.host }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-1">{{ crontab.defaultUser }}</h6></td>
             <td class="border-bottom-0">
