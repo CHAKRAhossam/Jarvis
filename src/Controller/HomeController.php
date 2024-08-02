@@ -45,11 +45,11 @@ class HomeController extends AbstractController
 
         [
             $userCount,
-        $serverCount, 
-        $siteCount,
-         $siteCommandCounts, 
-         $serverSiteCounts,
-         $adminUsers 
+            $serverCount, 
+            $siteCount,
+            $siteCommandCounts, 
+            $serverSiteCounts,
+            $adminUsers 
          ]
           =
           [
