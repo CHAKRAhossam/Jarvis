@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const options = {
         chart: {
-            type: 'line',
+            type: 'area',
             height: 350
         },
         series: [{
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         yaxis: {
             title: {
-                text: 'Number of Commands'
+                text: 'execution activitie'
             }
         },
         tooltip: {
