@@ -43,18 +43,23 @@ class HomeController extends AbstractController
 
         $userCount = $userRepository->countUsers();
 
-        [$userCount,
+        [
+            $userCount,
         $serverCount, 
         $siteCount,
          $siteCommandCounts, 
          $serverSiteCounts,
-         $adminUsers ] =
-          [$userRepository->countUsers(), 
+         $adminUsers 
+         ]
+          =
+          [
+            $userRepository->countUsers(), 
             $serverRepository->countServers(),
             $siteRepository->countSites(), 
             $siteRepository->findSitesWithCommandCounts(), 
             $serverRepository->findServersWithSiteCounts(),
-            $userRepository->findUsersWithAdminRole()];
+            $userRepository->findUsersWithAdminRole()
+        ];
 
             $adminCount = count($adminUsers);
 
