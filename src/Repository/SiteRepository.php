@@ -52,12 +52,27 @@ class SiteRepository extends ServiceEntityRepository
     }
 
      /**
-     * @return Site[] Returns an array of site objects
+     * @return Site[] 
      */
     public function findAllActive()
     {
         return $this->createQueryBuilder('s')
             ->andWhere('s.deleted_at IS NULL')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function countSites(): int
+    {
+        return $this->count([]);
+    }
+
+    public function findSitesWithCommandCounts(): array
+    {
+        return $this->createQueryBuilder('s')
+            ->select('s.id, s.host, COUNT(c.id) as command_count')
+            ->leftJoin('s.commands', 'c') 
+            ->groupBy('s.id')
             ->getQuery()
             ->getResult();
     }

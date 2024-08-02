@@ -52,4 +52,8 @@ class ServerRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function countServers(): int
+    {
+        return $this->count([]);
+    }
 }
