@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const serverSiteCountsData = chartElement.dataset.serverSiteCounts;
     let serverSiteCounts = JSON.parse(serverSiteCountsData);
     if (!chartElement.hasAttribute('data-server_site-rendered')) {
-    initializeServer_Site_Graph(serverSiteCounts);
-    chartElement.setAttribute('data-server_site-rendered', 'true');    
+       initializeServer_Site_Graph(serverSiteCounts);
+       chartElement.setAttribute('data-server_site-rendered', 'true');    
     }
 });
 
