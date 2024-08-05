@@ -56,4 +56,13 @@ class ServerRepository extends ServiceEntityRepository
     {
         return $this->count([]);
     }
+    public function findServersWithSiteCounts(): array
+    {
+        return $this->createQueryBuilder('s')
+            ->select('s.id, s.host, COUNT(c.id) as site_count')
+            ->leftJoin('s.sites', 'c') 
+            ->groupBy('s.id')
+            ->getQuery()
+            ->getResult();
+    }
 }

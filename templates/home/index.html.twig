@@ -106,9 +106,24 @@
 <div class="card overflow-hidden">
     <div class="card-body p-4">
         <h5 class="card-title mb-9 fw-semibold">Number of commands per site :</h5>
-        <div id="chart" data-site-command-counts='{{ siteCommandCounts|json_encode|raw }}'>
-            <h5 class="card-title mb-9 fw-semibold">Number of commands per site:</h5>
-        </div>
+        <div id="chart" data-site-command-counts='{{ siteCommandCounts|json_encode|raw }}'></div>
+    </div>
+</div>
+<div class="card overflow-hidden">
+    <div class="card-body p-4">    
+        <h5 class="card-title mb-9 fw-semibold">Number of site per server :</h5>
+        <div id="server_site" data-server-site-counts='{{ serverSiteCounts|json_encode|raw }}'></div>
+    </div>
+</div>
+<div class="card overflow-hidden">
+    <div class="card-body p-4">    
+        <h5 class="card-title mb-9 fw-semibold">Command Forecast for the Next 10 Days</h5>
+        <div id="forecastChart" data-daily-command-counts='{{ dailyCommandCounts|json_encode|raw }}'></div>
+    </div>
+</div>
+        
+        
+        
     </div>
 </div>
 
@@ -116,6 +131,8 @@
 <script src="{{ asset('js/apexcharts.min.js') }}"></script>
 <script src="{{ asset('js/chart.js') }}"></script>
 <script src="{{ asset('js/dashboard.js') }}"></script>
+<script src="{{ asset('js/server_site_dashboard.js') }}"></script>
+<script src="{{ asset('js/forecast_chart.js') }}"></script>
 
 
 {% endblock %}

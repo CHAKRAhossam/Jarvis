@@ -15,18 +15,52 @@ class HomeController extends AbstractController
         ServerRepository $serverRepository,
         SiteRepository $siteRepository
     ): Response {
+        //previson off activity 
+        // Get today's date and the date 10 days from now
+        $today = new \DateTimeImmutable();
+        $tenDaysAhead = $today->modify('+10 days');
 
+        // Fetch commands between today and ten days ahead
+        $commands = $commandRepository->findCommandsByDateRange($today, $tenDaysAhead);
+
+        // Prepare data for the chart
+        $dailyCommandCounts = [];
+        $period = new \DatePeriod($today, new \DateInterval('P1D'), $tenDaysAhead->modify('+1 day'));
+
+        foreach ($period as $date) {
+            $dateString = $date->format('Y-m-d');
+            $dailyCommandCounts[$dateString] = 0; // Initialize with zero
+        }
+
+        foreach ($commands as $command) {
+            $dateString = $command['planningDate']->format('Y-m-d');
+            $dailyCommandCounts[$dateString]++;
+        }
+        //
         $doneCount = $commandRepository->count(['status' => 'done']);
         $inProgressCount = $commandRepository->count(['status' => 'inprogress']);
         $rejectedCount = $commandRepository->count(['status' => 'rejected']);
 
         $userCount = $userRepository->countUsers();
 
-        [$userCount,$serverCount, $siteCount,
-         $siteCommandCounts, $adminUsers ] = [$userRepository->countUsers(), 
-            $serverRepository->countServers(), $siteRepository->countSites(), 
+        [
+            $userCount,
+            $serverCount, 
+            $siteCount,
+            $siteCommandCounts, 
+            $serverSiteCounts,
+            $adminUsers 
+         ]
+          =
+          [
+            $userRepository->countUsers(), 
+            $serverRepository->countServers(),
+            $siteRepository->countSites(), 
             $siteRepository->findSitesWithCommandCounts(), 
-            $userRepository->findUsersWithAdminRole()];
+            $serverRepository->findServersWithSiteCounts(),
+            $userRepository->findUsersWithAdminRole()
+        ];
+
             $adminCount = count($adminUsers);
 
         return $this->render('home/index.html.twig', [
@@ -38,6 +72,8 @@ class HomeController extends AbstractController
             'serverCount'=>$serverCount,
             'siteCount'=>$siteCount,
             'siteCommandCounts' => $siteCommandCounts,
+            'serverSiteCounts' => $serverSiteCounts,
+            'dailyCommandCounts' => $dailyCommandCounts,
 
        
         ]);

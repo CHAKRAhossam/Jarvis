@@ -2,7 +2,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const chartElement = document.getElementById('chart');
     const siteCommandCountsData = chartElement.dataset.siteCommandCounts;
     let siteCommandCounts = JSON.parse(siteCommandCountsData);
-    initializeChart(siteCommandCounts);
+    if (!chartElement.hasAttribute('data-chart-rendered')) {
+        initializeChart(siteCommandCounts);
+        chartElement.setAttribute('data-chart-rendered', 'true');    
+    }
 });
 
 function initializeChart(siteCommandCounts) {
