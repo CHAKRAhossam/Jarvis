@@ -30,3 +30,6 @@
 .letter-spaced {
   letter-spacing: 2px !important;
 }
+.hidden {
+  display: none;
+}
