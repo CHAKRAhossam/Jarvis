@@ -4,20 +4,44 @@
 
 {% block body %}
   <div class="card-body p-2">
-    <h4 class="card-title fw-semibold mb-4">Sites List</h4>
-    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-      <a href="{{ path('site_new') }}" class="btn btn-success my-3">Add Site</a>
-    </div>
-    
-    <!-- Search Form -->
-    <div class="mb-3">
-      <form method="get" action="{{ path('site_index') }}" class="form-inline mb-3">
-        <label for="siteSearch" class="form-label">Search site</label>
-        <input type="text" name="search" class="form-control mr-2" id="siteSearch" placeholder="Search by name" value="{{ app.request.query.get('search') }}" autofocus>
-        <button type="submit" class="btn btn-dark mx-2 my-3">Search</button>
-      </form>
-    </div>
-    
+   <h3>Search a site</h3>
+    {{ form_start(form) }}
+            <table class="table">
+                <thead id="table-header" class="hidden">
+                    <tr>
+                        <th>Delete</th>
+                        <th>Column</th>
+                        <th>Condition</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body" data-columns="{{ columns|json_encode }}" data-prototype="{{ form_row(form.criteria.vars.prototype)|e('html_attr') }}">
+                    {% for row in form.criteria %}
+                        <tr>
+                            <td>
+                                {{ form_widget(row.delete, { 'attr': { 'class': 'icon-trash text-danger', 'onclick': 'deleteRow(this)' }}) }}
+                            </td>
+                            <td>
+                                {{ form_widget(row.column, { 'attr': { 'class': 'form-control' } }) }}
+                            </td>
+                            <td>
+                                {{ form_widget(row.condition, { 'attr': { 'class': 'form-control' } }) }}
+                            </td>
+                            <td>
+                                {{ form_widget(row.value, { 'attr': { 'class': 'form-control' } }) }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
+            <button type="submit" class="btn btn-dark m-1">Search</button>
+    {{ form_end(form, {'render_rest': false}) }}
+    <hr/>
+      <h4 class="card-title fw-semibold mb-4">Sites List</h4>
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <a href="{{ path('site_new') }}" class="btn btn-success my-3">Add Site</a>
+      </div>
     <!-- Flash Messages -->
     <div class="mb-3">
       {% for label, messages in app.flashes %}
@@ -73,4 +97,9 @@
       {{ knp_pagination_render(pagination) }}
     </div>
   </div>
+
+  {% block extra_js %}
+    <script src="{{ asset('js/search.js') }}"></script>
+
+  {% endblock %} 
 {% endblock %}

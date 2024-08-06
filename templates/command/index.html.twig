@@ -1,29 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CommandController!{% endblock %}
+{% block title %}Commands{% endblock %}
 
 {% block body %}
 
             <div class="card w-100">
               <div class="card-body p-4">
                <h3>Search a command</h3>
-            {{ form_start(form) }}
-              <table class="table" >
-                  <thead id="table-header" style="display:none;">
-                      <tr>
-                          <th>Delete</th>
-                          <th>Column</th>
-                          <th>Condition</th>
-                          <th>Value</th>
-                      </tr>
-                  </thead>
-                  <tbody id="table-body" data-columns="{{ columns|json_encode|e('html_attr') }}"></tbody>
-              </table>
-              <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
-              <button type="submit" class="btn btn-dark m-1">Search</button>
-         {{ form_end(form, {'render_rest': false}) }}
+                {{ form_start(form) }}
+                        <table class="table">
+                            <thead id="table-header" class="hidden">
+                                <tr>
+                                    <th>Delete</th>
+                                    <th>Column</th>
+                                    <th>Condition</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body" data-columns="{{ columns|json_encode }}" data-prototype="{{ form_row(form.criteria.vars.prototype)|e('html_attr') }}">
+                                {% for row in form.criteria %}
+                                    <tr>
+                                        <td>
+                                            {{ form_widget(row.delete, { 'attr': { 'class': 'icon-trash text-danger', 'onclick': 'deleteRow(this)' }}) }}
+                                        </td>
+                                        <td>
+                                            {{ form_widget(row.column, { 'attr': { 'class': 'form-control' } }) }}
+                                        </td>
+                                        <td>
+                                            {{ form_widget(row.condition, { 'attr': { 'class': 'form-control' } }) }}
+                                        </td>
+                                        <td>
+                                            {{ form_widget(row.value, { 'attr': { 'class': 'form-control' } }) }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
+                        <button type="submit" class="btn btn-dark m-1">Search</button>
+                {{ form_end(form, {'render_rest': false}) }}
 
-    <hr/>
+                <hr/>
                 <h4 class="card-title fw-semibold mb-4">Command List</h4>
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
                     <a href="{{ path('command_new') }}" class="btn btn-success my-3">Add Command</a>
@@ -122,8 +139,8 @@
                 </div>
               </div>
             </div>
-{% block javascripts %}
+{% block extra_js %}
     <script src="{{ asset('js/search.js') }}"></script>
 
-{% endblock %}
+{% endblock %} 
 {% endblock %}
