@@ -178,7 +178,10 @@
         <script src="{{asset('libs/jquery/dist/jquery.min.js')}}"></script>
         <script src="{{asset('js/sidebarmenu.js')}}"></script>
         <script src="{{asset('js/app.min.js')}}"></script>
-        <script src="{{asset('libs/simplebar/dist/simplebar.js')}}"></script>        
+        <script src="{{asset('libs/simplebar/dist/simplebar.js')}}"></script>
+        {% block extra_js %} 
+        {% endblock %}
+      
     </body>
 
           

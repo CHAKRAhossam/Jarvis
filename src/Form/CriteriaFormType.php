@@ -12,27 +12,32 @@ class CriteriaFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
+        $columns = $options['columns'];
+
         $builder
-        ->add('column', CollectionType::class, [
-            'entry_type' => TextType::class,
-            'allow_add' => true,
-            'allow_delete' => true,
-        ])
-        ->add('condition', CollectionType::class, [
-            'entry_type' => TextType::class,
-            'allow_add' => true,
-            'allow_delete' => true,
-        ])
-        ->add('value', CollectionType::class, [
-            'entry_type' => TextType::class,
-            'allow_add' => true,
-            'allow_delete' => true,
-        ]);
-}
+            ->add('criteria', CollectionType::class, [
+                'entry_type' => SearchRowType::class,
+                'entry_options' => [
+                    'columns' => $columns,
+                    'label' => false,
+                ],
+                'allow_add' => true,
+                'allow_delete' => true,
+                'by_reference' => false,
+                'prototype' => true,
+                'attr' => [
+                    'class' => 'criteria-collection',
+                ],
+            ]);
+    }
 
     public function configureOptions(OptionsResolver $resolver)
     {
         $resolver->setDefaults([
+            'data_class' => null,
+            'columns' => [], // Default value for columns
         ]);
+
+        $resolver->setAllowedTypes('columns', 'array');
     }
 }

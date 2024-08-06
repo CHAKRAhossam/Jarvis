@@ -13,6 +13,8 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\HttpFoundation\Request;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Service\FileUploader;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 
 class SecurityController extends AbstractController
@@ -30,7 +32,7 @@ class SecurityController extends AbstractController
     {
         // Check if the user is already logged in
         if ($this->isGranted('IS_AUTHENTICATED_FULLY')) {
-            return $this->redirectToRoute('app_home');
+            return $this->redirectToRoute('home');
         }
 
         // get the login error if there is one
@@ -59,12 +61,20 @@ class SecurityController extends AbstractController
     }
 
     #[Route('/{id}/profil/edit', name: 'user_editprofil', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher): Response
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher,SluggerInterface $slugger): Response
     {
+        $fileUploader= new FileUploader("uploads/images/",$slugger);
         $form = $this->createForm(EditProfilType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+             /** @var UploadedFile $file */
+             $file = $form->get('image')->getData();
+             if ($file) {
+                 $newFilename = $fileUploader->upload($file);
+                 $user->setImageFilename($newFilename);
+             }
+
             $plainPassword = $form->get('password')->getData();
             if (!empty($plainPassword)) {
                 $encodedPassword = $passwordHasher->hashPassword($user, $plainPassword);

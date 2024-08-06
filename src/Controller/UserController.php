@@ -9,21 +9,18 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use App\Form\CriteriaFormType;
-use App\Form\EditProfilType;
-use App\Service\FileUploader;
-use Symfony\Component\String\Slugger\SluggerInterface;
 
 
 
 #[Route('/user')]
 class UserController extends AbstractController
 {
-    private UserPasswordHasherInterface $passwordHasher;
+     private UserPasswordHasherInterface $passwordHasher;
 
     public function __construct(UserPasswordHasherInterface $passwordHasher)
     {
@@ -36,53 +33,60 @@ class UserController extends AbstractController
     #[Route('/', name: 'user_index', methods: ['GET'])]
     public function index(Request $request, UserRepository $userRepository, PaginatorInterface $paginator): Response
     {
+        $columnsForComponent = $userRepository->getColumnsForComponent();
+    
         // Creating the form
         $form = $this->createForm(CriteriaFormType::class, null, [
             'method' => 'GET',
             'action' => $this->generateUrl('user_index'),
+            'columns' => $columnsForComponent, 
         ]);
-
-        // Retrieve all the query parameters
-        $queryParams = $request->query->all();
-        $columnsParam = $queryParams['column'] ?? [];
-        $conditionsParam = $queryParams['condition'] ?? [];
-        $valuesParam = $queryParams['value'] ?? [];
-
+    
+        // Handle form submission
+        $form->handleRequest($request);
         $criteria = [];
-        foreach ($columnsParam as $index => $column) {
-            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
-                $criteria[] = [
-                    'column' => $column,
-                    'condition' => $conditionsParam[$index],
-                    'value' => $valuesParam[$index],
-                ];
+    
+        if ($form->isSubmitted() && $form->isValid()) {
+            $criteria = $form->getData()['criteria'];
+        } else {
+            // Manually parse query parameters if the form is not submitted
+            $queryParams = $request->query->all();
+    
+            // Adjust your keys based on how your form fields are named
+            $criteriaParams = $queryParams['criteria_form']['criteria'] ?? [];
+            foreach ($criteriaParams as $param) {
+                if (isset($param['column'], $param['condition'], $param['value'])) {
+                    $criteria[] = [
+                        'column' => $param['column'],
+                        'condition' => $param['condition'],
+                        'value' => $param['value'],
+                    ];
+                }
             }
         }
-
+    
         $users = $userRepository->getFiltredUsers($criteria);
         $query = $users->getQuery();
-
+    
         $pagination = $paginator->paginate(
             $query,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-
-        $columnsForComponent = $userRepository->getColumnsForComponent();
-
+    
         return $this->render('user/index.html.twig', [
             'pagination' => $pagination,
             'columns' => $columnsForComponent,
             'form' => $form->createView(),
         ]);
     }
+    
 
 
     #[Route('/new', name: 'user_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = new User();
-        $fileUploader= new FileUploader("uploads/images/",$slugger);
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
@@ -91,19 +95,7 @@ class UserController extends AbstractController
                 // Set the default password
                 $hashedPassword = $this->passwordHasher->hashPassword($user, 'tomodify');
                 $user->setPassword($hashedPassword);
-                
-                /** @var UploadedFile $file */
-                $file = $form->get('image')->getData();
-                if ($file) {
-                    $newFilename = $fileUploader->upload($file);
-                    $user->setImageFilename($newFilename);
-                }
-
-                // Set roles to the user
-                $roles = $form->get('roles')->getData();
-                $user->setRoles($roles);
-
-                // Persist the user entity
+    
                 $entityManager->persist($user);
                 $entityManager->flush();
                 $this->addFlash('success', 'User has been created successfully.');
@@ -116,6 +108,7 @@ class UserController extends AbstractController
         }
     
         return $this->render('user/new.html.twig', [
+            'user' => $user,
             'form' => $form->createView(),
         ]);
     }
@@ -130,19 +123,12 @@ class UserController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'user_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager,SluggerInterface $slugger): Response
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
-        $fileUploader= new FileUploader("uploads/images/",$slugger);
         $form = $this->createForm(UserType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            /** @var UploadedFile $file */
-            $file = $form->get('image')->getData();
-            if ($file) {
-                $newFilename = $fileUploader->upload($file);
-                $user->setImageFilename($newFilename);
-            }
             $entityManager->flush();
             $this->addFlash('success', 'User has been updated successfully.');
 
@@ -150,18 +136,16 @@ class UserController extends AbstractController
             return $this->redirectToRoute('user_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        //dd($form->getErrors()->count());
-
         return $this->render('user/edit.html.twig', [
             'user' => $user,
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
     #[Route('/{id}/delete', name: 'user_delete', methods: ['POST'])]
     public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete' . $user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$user->getId(), $request->request->get('_token'))) {
             $now = new \DateTime();
             $user->setDeletedAt($now);
 
@@ -176,7 +160,7 @@ class UserController extends AbstractController
     #[Route('/{id}/restore', name: 'user_restore', methods: ['POST'])]
     public function restore(Request $request, User $user, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('restore' . $user->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('restore'.$user->getId(), $request->request->get('_token'))) {
             $user->setDeletedAt(null);
 
             $entityManager->flush();

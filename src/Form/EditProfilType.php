@@ -71,9 +71,7 @@ class EditProfilType extends AbstractType
                 'label' => 'Password',
                 'attr' => ['class' => 'form-control my-2', 'placeholder' => 'Enter new password'],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Please enter a password',
-                    ]),
+
                     new Length([
                         'min' => 6,
                         'minMessage' => 'Your password should be at least {{ limit }} characters',
