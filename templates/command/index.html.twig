@@ -7,38 +7,50 @@
             <div class="card w-100">
               <div class="card-body p-4">
                <h3>Search a command</h3>
-                {{ form_start(form) }}
-                        <table class="table">
-                            <thead id="table-header" class="hidden">
+                  {{ form_start(form) }}
+                    <table class="table">
+                        <thead id="table-header" class="hidden">
+                            <tr>
+                                <th>Delete</th>
+                                <th>Column</th>
+                                <th>Condition</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" data-columns="{{ columns|json_encode }}" data-prototype="{{ form_row(form.criteria.vars.prototype)|e('html_attr') }}">
+                            {% for row in form.criteria %}
                                 <tr>
-                                    <th>Delete</th>
-                                    <th>Column</th>
-                                    <th>Condition</th>
-                                    <th>Value</th>
+                                    <td>
+                                        {{ form_widget(row.delete, { 'attr': { 'class': 'icon-trash text-danger', 'onclick': 'deleteRow(this)' }}) }}
+                                    </td>
+                                    <td>
+                                        {% set column_class = form_errors(row.column) ? 'form-select is-invalid' : 'form-select' %}
+                                        {{ form_widget(row.column, { 'attr': { 'class': column_class } }) }}
+                                        <div class="error-message">
+                                            {{ form_errors(row.column) }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% set condition_class = form_errors(row.condition) ? 'form-select is-invalid' : 'form-select' %}
+                                        {{ form_widget(row.condition, { 'attr': { 'class': condition_class } }) }}
+                                        <div class="error-message">
+                                            {{ form_errors(row.condition) }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% set value_class = form_errors(row.value) ? 'form-select is-invalid' : 'form-select' %}
+                                        {{ form_widget(row.value, { 'attr': { 'class': value_class } }) }}
+                                        <div class="error-message">
+                                            {{ form_errors(row.value) }}
+                                        </div>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody id="table-body" data-columns="{{ columns|json_encode }}" data-prototype="{{ form_row(form.criteria.vars.prototype)|e('html_attr') }}">
-                                {% for row in form.criteria %}
-                                    <tr>
-                                        <td>
-                                            {{ form_widget(row.delete, { 'attr': { 'class': 'icon-trash text-danger', 'onclick': 'deleteRow(this)' }}) }}
-                                        </td>
-                                        <td>
-                                            {{ form_widget(row.column, { 'attr': { 'class': 'form-control' } }) }}
-                                        </td>
-                                        <td>
-                                            {{ form_widget(row.condition, { 'attr': { 'class': 'form-control' } }) }}
-                                        </td>
-                                        <td>
-                                            {{ form_widget(row.value, { 'attr': { 'class': 'form-control' } }) }}
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                        <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
-                        <button type="submit" class="btn btn-dark m-1">Search</button>
-                {{ form_end(form, {'render_rest': false}) }}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <button id="add-row-btn" type="button" class="btn btn-primary m-1">+ Add Search Row</button>
+                    <button type="submit" class="btn btn-dark m-1">Search</button>
+                 {{ form_end(form, {'render_rest': false}) }}
 
                 <hr/>
                 <h4 class="card-title fw-semibold mb-4">Command List</h4>
