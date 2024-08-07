@@ -91,11 +91,13 @@
             <td class="border-bottom-0"><h6 class="fw-normal mb-1">{{ crontab.defaultUser }}</h6></td>
             <td class="border-bottom-0">
               <a href="{{ path('crontab_show', {'id': crontab.id}) }}" class="btn btn-outline-primary m-1">Show</a>
+              {% if is_granted ("ROLE ADMIN")%}
               <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-outline-warning m-1">edit</a>
               <form method="post" action="{{ path('crontab_delete', {'id': crontab.id}) }}" style="display: inline-block">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ crontab.id) }}">
                 <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
               </form>
+              {% endif %}
             </td>
           </tr>
         {% endfor %}

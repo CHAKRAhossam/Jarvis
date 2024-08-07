@@ -54,21 +54,13 @@
                         <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
                         <span class="hide-menu">MENU</span>
                     </li>
-                    
+                    {% if is_granted ("ROLE ADMIN")%}
                     <li class="sidebar-item">
                         <a class="sidebar-link" href="{{ path('user_index') }}" aria-expanded="false">
                             <span>
                             <i class="ti ti-users"></i>
                             </span>
                             <span class="hide-menu">Users</span>
-                        </a>
-                    </li>
-                    <li class="sidebar-item">
-                        <a class="sidebar-link" href="{{ path('command_index') }}" aria-expanded="false">
-                            <span>
-                            <i class="ti ti-terminal-2"></i>
-                            </span>
-                            <span class="hide-menu">Command</span>
                         </a>
                     </li>
                     <li class="sidebar-item">
@@ -79,15 +71,6 @@
                         <span class="hide-menu">site</span>
                         </a>
                     </li>
-
-                    <li class="sidebar-item">
-                        <a class="sidebar-link" href="{{ path('crontab_index') }}" aria-expanded="false">
-                        <span>
-                            <i class="ti ti-calendar"></i>
-                        </span>
-                        <span class="hide-menu">crontab</span>
-                        </a>
-                    </li>
                     <li class="sidebar-item">
                         <a class="sidebar-link" href="{{ path('server_index') }}" aria-expanded="false">
                         <span>
@@ -96,7 +79,23 @@
                         <span class="hide-menu">server</span>
                         </a>
                     </li>
-                    
+                    {% endif %}
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{{ path('command_index') }}" aria-expanded="false">
+                            <span>
+                            <i class="ti ti-terminal-2"></i>
+                            </span>
+                            <span class="hide-menu">Command</span>
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{{ path('crontab_index') }}" aria-expanded="false">
+                        <span>
+                            <i class="ti ti-calendar"></i>
+                        </span>
+                        <span class="hide-menu">crontab</span>
+                        </a>
+                    </li>
                        <li class="sidebar-item">
                         <a class="sidebar-link"  href="{{ path('user_commands') }}" aria-expanded="false">
                         <span>
@@ -153,6 +152,10 @@
                             <a  href="{{ path('profil') }}" class="d-flex align-items-center gap-2 dropdown-item">
                                 <i class="ti ti-user fs-6"></i>
                                 <p class="mb-0 fs-3">My Profile</p>
+                            </a>
+                            <a  href="{{ path('app_help') }}" class="d-flex align-items-center gap-2 dropdown-item">
+                                <i class="ti ti-help"></i>
+                                <p class="mb-0 fs-3">Help</p>
                             </a>
                             
                             <a href="{{ path('app_logout') }}" class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</a>

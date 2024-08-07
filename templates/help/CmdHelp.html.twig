@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Help{% endblock %}
+
+{% block stylesheets %}
+<style>
+.help-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+.help-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.card {
+    margin-bottom: 2rem;
+}
+.card-body {
+    padding: 2rem;
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h3 class="mb-4 text-primary border-bottom pb-2">Access the entity :</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="help-text">To access the list of an entity, click on it's "Name"  in the sidebar menu.</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="{{ asset('images/help/commands/sidebar.png') }}" alt="sidebar" class="img-fluid help-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="help-text">The action column displays buttons for various operations you can perform on the entity.</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="{{ asset('images/help/commands/action.png') }}" alt="action" class="img-fluid help-img" width="400" height="300">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div >
+                <div >
+                    <p class="help-text">The "Add" button is located at the top of the list .</p>
+                </div>
+                <div >
+                    <img src="{{ asset('images/help/commands/add.png') }}" alt="add" class="img-fluid help-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="help-text">To filter commands, click the "Add Search Rows" button and select the desired criteria.</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="{{ asset('images/help/commands/search.png') }}" width="390" height="177" alt="search" class="img-fluid help-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div >
+                <div >
+                    <p class="help-text">You can continue to click to add additional rows as needed.</p>
+                </div>
+                <div >
+                    <img src="{{ asset('images/help/commands/rows.png') }}" alt="rows" class="img-fluid help-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_help') }}" class="btn btn-secondary">Back to Help Page</a>
+    </div>
+</div>
+{% endblock %}

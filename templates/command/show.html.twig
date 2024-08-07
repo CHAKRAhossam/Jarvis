@@ -3,30 +3,69 @@
 {% block title %}Command{% endblock %}
 
 {% block body %}
-      <div class="container-fluid">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title fw-semibold mb-4">Command</h5>
-            <h2>Command ID : {{ command.id }}</h2>
-            <h4 class="pt-4 pb-1">Command : {{ command.command }}</h4>
-            <h4 class="py-1">Log : {{ command.logPath }}</h4>
-            <h4 class="py-1">User : {{ command.user.firstName }} {{ command.user.lastName }} </h4>
-            <h4 class="py-1">Site : {{ command.site.host }}</h4>
-            <h4 class="py-1">Status : {{ command.status }}</h4>
-            <h4 class="py-1">Created at : {{ command.createdAt|date('d-m-Y') }}</h4>
-            {% if command.planningDate is not null %}
-              <h4 class="py-1">Planing date : {{ command.planningDate|date('d-m-Y') }}</h4>
-            {% else %}
-              <h4 class="py-1">Planing date : No planning date</h4>
-            {% endif %}
-            {% if command.launchedAt is not null %}
-              <h4 class="py-1">launched At : {{ command.launchedAt|date('d-m-Y') }}</h4>
-            {% else %}
-              <h4 class="py-1">launched At : Not yet</h4>
-            {% endif %}
-            <a href="{{ path('command_edit', {'id': command.id}) }}" class="btn btn-outline-warning btn-lg btn-block m-3">edit</a>
-            <a href="{{ path('command_index') }}" class="btn btn-outline-danger btn-lg btn-block m-3">back</a>
-          </div>
+<div class="container-fluid">
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title fw-semibold mb-4">Command Details</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Command ID</th>
+                            <td>{{ command.id }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Command</th>
+                            <td>{{ command.command }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Log Path</th>
+                            <td>{{ command.logPath }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">User</th>
+                            <td>{{ command.user.firstName }} {{ command.user.lastName }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Site</th>
+                            <td>{{ command.site.host }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Status</th>
+                            <td>{{ command.status }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Created At</th>
+                            <td>{{ command.createdAt|date('d-m-Y') }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Planning Date</th>
+                            <td>
+                                {% if command.planningDate is not null %}
+                                    {{ command.planningDate|date('d-m-Y') }}
+                                {% else %}
+                                    No planning date
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Launched At</th>
+                            <td>
+                                {% if command.launchedAt is not null %}
+                                    {{ command.launchedAt|date('d-m-Y') }}
+                                {% else %}
+                                    Not yet
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between">
+                <a href="{{ path('command_edit', {'id': command.id}) }}" class="btn btn-outline-warning btn-lg">Edit</a>
+                <a href="{{ path('command_index') }}" class="btn btn-outline-danger btn-lg">Back</a>
+            </div>
         </div>
-      </div>
+    </div>
+</div>
 {% endblock %}

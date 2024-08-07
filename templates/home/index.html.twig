@@ -34,7 +34,7 @@
             </div>
         </div>
     </div>
-
+    {% if is_granted ("ROLE ADMIN")%}
     <!-- Cards Column -->
     <div class="col-lg-4">
         <div class="row">
@@ -80,7 +80,7 @@
                 </div>
             </div>
             <div class="col-lg-12">
-                <!-- Monthly Earnings Card -->
+                <!-- Sites Card -->
                 <div class="card">
                     <div class="card-body p-4">
                         <div class="row align-items-start">
@@ -115,13 +115,14 @@
         <div id="server_site" data-server-site-counts='{{ serverSiteCounts|json_encode|raw }}'></div>
     </div>
 </div>
+
 <div class="card overflow-hidden">
     <div class="card-body p-4">    
         <h5 class="card-title mb-9 fw-semibold">Command Forecast for the Next 10 Days</h5>
         <div id="forecastChart" data-daily-command-counts='{{ dailyCommandCounts|json_encode|raw }}'></div>
     </div>
 </div>
-        
+{% endif %}        
         
         
     </div>

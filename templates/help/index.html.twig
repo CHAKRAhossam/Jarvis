@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Help{% endblock %}
+{% block stylesheets %}
+<style>
+.icon-size {
+    font-size: 24px; /* Adjust the size of the icons */
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 14px; /* Adjust font size if needed */
+}
+</style>
+{% endblock %}
+{% block body %}
+<div class="container mt-4">
+    <h3>Help Page</h3>
+    <br/>
+    <div class="row">
+
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti ti-book me-3 icon-size"></i>
+                        <h5 class="card-title mb-2"><a href="{{ path('cmd_help') }}" class="text-decoration-none">Discover how to manage your entities</a></h5>
+                    </div>
+                    <hr>
+                    <p class="card-text">Learn the details of managing entities effectively.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti ti-book me-3 icon-size"></i>
+                        <h5 class="card-title mb-2"><a href="#" class="text-decoration-none">Discover how to manage actions</a></h5>
+                    </div>
+                    <hr>
+                    <p class="card-text">Learn the details of managing actions effectively.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti ti-book me-3 icon-size"></i>
+                        <h5 class="card-title mb-2"><a href="#" class="text-decoration-none">Discover how to manage your profile</a></h5>
+                    </div>
+                    <hr>
+                    <p class="card-text">Learn the details of managing your profile effectively.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

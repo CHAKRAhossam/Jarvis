@@ -37,9 +37,13 @@ class HomeController extends AbstractController
             $dailyCommandCounts[$dateString]++;
         }
         //
-        $doneCount = $commandRepository->count(['status' => 'done']);
-        $inProgressCount = $commandRepository->count(['status' => 'inprogress']);
-        $rejectedCount = $commandRepository->count(['status' => 'rejected']);
+        $user = $this->getUser();
+        $roles = $user->getRoles();
+
+        $doneCount = $commandRepository->countByStatus('done', in_array('ROLE_USER', $roles) ? $user : null);
+        $inProgressCount = $commandRepository->countByStatus('inprogress', in_array('ROLE_USER', $roles) ? $user : null);
+        $rejectedCount = $commandRepository->countByStatus('rejected', in_array('ROLE_USER', $roles) ? $user : null);
+
 
         $userCount = $userRepository->countUsers();
 

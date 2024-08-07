@@ -60,9 +60,6 @@
                           <h6 class="fw-semibold mb-0">planing date</h6>
                         </th>
                         <th class="border-bottom-0">
-                          <h6 class="fw-semibold mb-0">log path</h6>
-                        </th>
-                        <th class="border-bottom-0">
                           <h6 class="fw-semibold mb-0">status</h6>
                         </th>
                         <th class="border-bottom-0">
@@ -73,9 +70,6 @@
                         </th>
                         <th class="border-bottom-0">
                           <h6 class="fw-semibold mb-0">created at</h6>
-                        </th>
-                        <th class="border-bottom-0">
-                          <h6 class="fw-semibold mb-0">lunched at</h6>
                         </th>
                         <th class="border-bottom-0">
                           <h6 class="fw-semibold mb-0">action</h6>
@@ -97,9 +91,6 @@
                               {% endif %}
                           </td>
                           <td class="border-bottom-0">
-                            <h6 class="fw-semibold mb-0 fs-4">{{ command.logPath }}</h6>
-                          </td>
-                          <td class="border-bottom-0">
                             <div class="d-flex align-items-center gap-2">
                               <span class="badge bg-danger rounded-3 fw-semibold">{{ command.status }}</span>
                             </div>
@@ -112,13 +103,6 @@
                           </td>
                           <td class="border-bottom-0">
                             <p class="mb-0 fw-normal">{{ command.createdAt|date('Y-m-d H:i:s') }}</p>
-                          </td>
-                          <td class="border-bottom-0">
-                              {% if command.launchedAt is not null %}
-                                  <p class="mb-0 fw-normal">{{ command.launchedAt|date('Y-m-d H:i:s') }}</p>
-                              {% else %}
-                                  <p class="mb-0 fw-normal">Not launched</p>
-                              {% endif %}
                           </td>
                           <td class="border-bottom-0">
                               <a href="{{ path('command_show', {'id': command.id}) }}" class="btn btn-outline-primary m-1">Show</a>
