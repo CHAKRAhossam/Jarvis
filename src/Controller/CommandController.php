@@ -114,13 +114,9 @@ class CommandController extends AbstractController
     }
 
     #[Route('/{id}', name: 'command_show', methods: ['GET'])]
-    public function show(int $id, EntityManagerInterface $entityManager): Response
+    public function show(Command $command, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
-
-        // Fetch the command
-        $commandRepository = $entityManager->getRepository(Command::class);
-        $command = $commandRepository->find($id);
 
         // Check if the command exists
         if (!$command) {
@@ -140,14 +136,9 @@ class CommandController extends AbstractController
     
 
     #[Route('/command/{id}/edit', name: 'command_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, int $id, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Command $command, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
-    
-        // Fetch the command
-        $commandRepository = $entityManager->getRepository(Command::class);
-        $command = $commandRepository->find($id);
-    
         // Check if the command exists
         if (!$command) {
             throw $this->createNotFoundException('The command does not exist.');

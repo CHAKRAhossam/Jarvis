@@ -72,14 +72,16 @@ class CommandRepository extends ServiceEntityRepository
             ->select('count(c.id)')
             ->where('c.status = :status')
             ->setParameter('status', $status);
-
-        if ($user) {
+    
+        // Check if the user has ROLE_ADMIN
+        if ($user && !$user->hasRole('ROLE_ADMIN')) {
             $qb->andWhere('c.user = :user')
                ->setParameter('user', $user);
         }
-
+    
         return $qb->getQuery()
                   ->getSingleScalarResult();
     }
+    
     
 }

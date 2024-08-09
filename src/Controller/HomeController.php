@@ -40,9 +40,16 @@ class HomeController extends AbstractController
         $user = $this->getUser();
         $roles = $user->getRoles();
 
-        $doneCount = $commandRepository->countByStatus('done', in_array('ROLE_USER', $roles) ? $user : null);
-        $inProgressCount = $commandRepository->countByStatus('inprogress', in_array('ROLE_USER', $roles) ? $user : null);
-        $rejectedCount = $commandRepository->countByStatus('rejected', in_array('ROLE_USER', $roles) ? $user : null);
+        // Prioritize ROLE_ADMIN
+    $isAdminRole = in_array('ROLE_ADMIN', $roles);
+
+    // If the user is not an admin, check for ROLE_USER
+    $isUserRole = !$isAdminRole && in_array('ROLE_USER', $roles);
+
+    // Count the commands based on the roles
+    $doneCount = $commandRepository->countByStatus('done', $isUserRole ? $user : null);
+    $inProgressCount = $commandRepository->countByStatus('inprogress', $isUserRole ? $user : null);
+    $rejectedCount = $commandRepository->countByStatus('rejected', $isUserRole ? $user : null);
 
 
         $userCount = $userRepository->countUsers();

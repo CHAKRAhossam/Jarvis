@@ -7,6 +7,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\ButtonType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class SearchRowType extends AbstractType
 {
@@ -28,6 +29,11 @@ class SearchRowType extends AbstractType
                 'choices' => array_flip($columns),
                 'attr' => ['class' => 'form-control'],
                 'label' => false,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'field required',
+                    ]),
+                ],
             ])
             ->add('condition', ChoiceType::class, [
                 'choices' => [
@@ -37,10 +43,20 @@ class SearchRowType extends AbstractType
                 ],
                 'attr' => ['class' => 'form-control'],
                 'label' => false,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'field required',
+                    ]),
+                ],
             ])
             ->add('value', TextType::class, [
                 'attr' => ['class' => 'form-control'],
                 'label' => false,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'field required',
+                    ]),
+                ],
             ]);
     }
 
