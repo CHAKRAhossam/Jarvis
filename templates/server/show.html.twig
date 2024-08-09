@@ -3,53 +3,56 @@
 {% block title %}Server{% endblock %}
 
 {% block body %}
-    <div class="container mt-4">
-        <h1 class="mb-4">Server</h1>
-
-        <table class="table table-striped">
-            <tbody>
-                <tr>
-                    <th>Id</th>
-                    <td>{{ server.id }}</td>
-                </tr>
-                <tr>
-                    <th>host name</th>
-                    <td>{{ server.host }}</td>
-                </tr>
-                <tr>
-                <th>Sites Hosted</th>
-                <td>
-                {% if sites|length > 0 %}
-                    <ul>
-                        {% for site in sites %}
-                            {% if site.getDeletedAt() is null %}
-                            <li>
-                                name :<a href="{{ path('site_show', {'id': site.id}) }}">{{ site.host }}</a>
-                                <ul>
-                                    <li>Server Path: <a target="_blank" href={{ site.serverPath }}>{{ site.serverPath }}</a></li>
-                                    <li>Platform: {{ site.plateform }}</li>
-                                </ul>
-                            </li>
-                            <br>
-                            <br>
-                            {% endif %}
-                        {% endfor %}
-                    </ul>
-                {% else %}
-                    <p>No sites are currently hosted on this server.</p>
-                {% endif %}
-                </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <a href="{{ path('server_index') }}" class="btn btn-secondary">Back to list</a>
-
-        <a href="{{ path('server_edit', {'id': server.id}) }}" class="btn btn-primary m-1">Edit</a>
-
-        <form method="post" action="{{ path('server_delete', {'id': server.id}) }}" style="display: inline-block;">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ server.id) }}">
-            <button class="btn btn-danger">Delete</button>
-        </form>
+<div class="container-fluid">
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title fw-semibold mb-4">Server Details</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Id</th>
+                            <td>{{ server.id }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Host Name</th>
+                            <td>{{ server.host }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sites Hosted</th>
+                            <td>
+                                {% if sites|length > 0 %}
+                                    <ul>
+                                        {% for site in sites %}
+                                            {% if site.getDeletedAt() is null %}
+                                                <li>
+                                                    Name: <a href="{{ path('site_show', {'id': site.id}) }}">{{ site.host }}</a>
+                                                    <ul>
+                                                        <li>Server Path: <a target="_blank" href="{{ site.serverPath }}">{{ site.serverPath }}</a></li>
+                                                        <li>Platform: {{ site.plateform }}</li>
+                                                    </ul>
+                                                </li>
+                                                <br><br>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p>No sites are currently hosted on this server.</p>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between">
+                <a href="{{ path('server_edit', {'id': server.id}) }}" class="btn btn-secondary m-1">Edit</a>
+                <a href="{{ path('server_index') }}" class="btn btn-dark m-1">Back to list</a>
+                <form method="post" action="{{ path('server_delete', {'id': server.id}) }}" style="display: inline-block;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ server.id) }}">
+                    <button class="btn btn-danger m-1">Delete</button>
+                </form>
+            </div>
+        </div>
     </div>
+</div>
 {% endblock %}

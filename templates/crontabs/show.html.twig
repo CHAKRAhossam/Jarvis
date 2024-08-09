@@ -3,54 +3,60 @@
 {% block title %}Crontab{% endblock %}
 
 {% block body %}
-    <div class="container mt-4">
-        <h3 class="mb-4">Crontab</h3>
-        <div class="card card-black">
-            <div class="card-body p-4">
-                <h3><b><code class="monospaced"><span class ="letter-spaced">{{ crontab.timing}} </span> {{ crontab.cmdLine }} >> {{ crontab.logPath }}</code></b></h3>
+<div class="container-fluid">
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title fw-semibold mb-4">Crontab Details</h5>
+            <div class="card card-black">
+                <div class="card-body p-4">
+                    <h3><b><code class="monospaced"><span class="letter-spaced">{{ crontab.timing }} </span> {{ crontab.cmdLine }} >> {{ crontab.logPath }}</code></b></h3>
+                </div>
+            </div>
+            <div class="table-responsive mt-4">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th scope="row">Id</th>
+                            <td>{{ crontab.id }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CMD</th>
+                            <td>{{ crontab.cmdLine }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Log Path</th>
+                            <td>{{ crontab.logPath }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Server</th>
+                            <td>{{ crontab.server.host }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Timing</th>
+                            <td class="letter-spaced">{{ crontab.timing }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Site</th>
+                            <td>{{ crontab.site.host }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">www_data</th>
+                            <td>{{ crontab.defaultUser }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ path('crontab_index') }}" class="btn btn-dark m-1">Back to list</a>
+                {% if is_granted("ROLE_ADMIN") %}
+                <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-secondary m-1">Edit</a>
+                <form method="post" action="{{ path('crontab_delete', {'id': crontab.id}) }}" style="display: inline-block;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ crontab.id) }}">
+                    <button class="btn btn-danger m-1">Delete</button>
+                </form>
+                {% endif %}
             </div>
         </div>
-        <table class="table table-striped">
-            <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ crontab.id }}</td>
-            </tr>
-            <tr>
-                <th>CMD</th>
-                <td>{{ crontab.cmdLine }}</td>
-            </tr>
-            <tr>
-                <th>Log path</th>
-                <td>{{ crontab.logPath }}</td>
-            </tr>
-            <tr>
-                <th>Server</th>
-                <td>{{ crontab.server.host }}</td>
-            </tr>
-            <tr>
-                <th>Timing</th>
-                <td class="letter-spaced">{{ crontab.timing }}</td>
-            </tr>
-            <tr>
-                <th>Site</th>
-                <td>{{ crontab.site.host }}</td>
-            </tr>
-            <tr>
-                <th>www_data</th>
-                <td>{{ crontab.defaultUser }}</td>
-            </tr>
-            </tbody>
-        </table>
-
-        <a href="{{ path('crontab_index') }}" class="btn btn-secondary">Back to list</a>
-        {% if is_granted ("ROLE ADMIN")%}
-        <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-primary m-1">Edit</a>
-
-        <form method="post" action="{{ path('crontab_delete', {'id': crontab.id}) }}" style="display: inline-block;">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ crontab.id) }}">
-            <button class="btn btn-danger">Delete</button>
-        </form>
-        {% endif %}
     </div>
+</div>
 {% endblock %}

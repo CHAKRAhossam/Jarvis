@@ -81,11 +81,11 @@
                         <tr>
                           <td class="border-bottom-0"><h6 class="fw-semibold mb-0">{{ command.id }}</h6></td>
                           <td class="border-bottom-0">
-                              <h6 class="fw-semibold mb-1">{{ command.command }}</h6>
+                              <h6 class="fw-normal">{{ command.command }}</h6>
                           </td>
                           <td class="border-bottom-0">
                               {% if command.planningDate is not null %}
-                                  <h6 class="fw-semibold mb-0">{{ command.planningDate|date('Y-m-d H:i:s') }}</h6>
+                                  <h6 class="fw-normal">{{ command.planningDate|date('Y-m-d H:i:s') }}</h6>
                               {% else %}
                                   <h6 class="fw-semibold mb-0">No planning date</h6>
                               {% endif %}
@@ -96,13 +96,13 @@
                             </div>
                           </td>
                           <td class="border-bottom-0">
-                              <h6 class="fw-semibold mb-1">{{ command.user.firstName}}</h6>                      
+                              <h6 class="fw-normal">{{ command.user.firstName}}</h6>                      
                           </td>
                           <td class="border-bottom-0">
-                            <p class="mb-0 fw-normal">{{ command.site.host}}</p>
+                            <p class="fw-normal">{{ command.site.host}}</p>
                           </td>
                           <td class="border-bottom-0">
-                            <p class="mb-0 fw-normal">{{ command.createdAt|date('Y-m-d H:i:s') }}</p>
+                            <p class="fw-normal">{{ command.createdAt|date('Y-m-d H:i:s') }}</p>
                           </td>
                           <td class="border-bottom-0">
                               <a href="{{ path('command_show', {'id': command.id}) }}" class="btn btn-outline-primary m-1">Show</a>
