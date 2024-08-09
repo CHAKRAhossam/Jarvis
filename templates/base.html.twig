@@ -123,11 +123,14 @@
                     </a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link nav-icon-hover" href="javascript:void(0)">
-                    <i class="ti ti-bell-ringing"></i>
-                    <div class="notification bg-primary rounded-circle"></div>
+                    <a class="nav-link nav-icon-hover" href="#" id="show-actions">
+                        <i class="ti ti-bell-ringing"></i>
+                        <div class="notification bg-primary rounded-circle"></div>
                     </a>
                 </li>
+                <div id="actions-container" style="display:none;">
+                    <!-- Actions list will be loaded here -->
+                </div>
                 </ul>
                 <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
                 
@@ -177,6 +180,8 @@
         <script src="{{asset('js/sidebarmenu.js')}}"></script>
         <script src="{{asset('js/app.min.js')}}"></script>
         <script src="{{asset('libs/simplebar/dist/simplebar.js')}}"></script>
+        <script src="{{asset('js/notif.js')}}"></script>
+
         {% block extra_js %} 
         {% endblock %}
       

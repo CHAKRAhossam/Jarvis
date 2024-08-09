@@ -1,0 +1,31 @@
+{# templates/action/list.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Actions List</h1>
+
+    {% if actions is not empty %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for action in actions %}
+                    <tr>
+                        <td>{{ action.id }}</td>
+                        <td>{{ action.user.lastName }}</td> {# Adjust if user is represented differently #}
+                        <td>{{ action.date|date('Y-m-d H:i') }}</td>
+                        <td>{{ action.action }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No actions found.</p>
+    {% endif %}
+{% endblock %}
