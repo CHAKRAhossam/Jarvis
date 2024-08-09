@@ -33,3 +33,7 @@
 .hidden {
   display: none;
 }
+
+.icon-size {
+  font-size: 24px; /* Adjust the size of the icons */
+}

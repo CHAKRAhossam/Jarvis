@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Site;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Query;
@@ -67,14 +68,28 @@ class SiteRepository extends ServiceEntityRepository
         return $this->count([]);
     }
 
-    public function findSitesWithCommandCounts(): array
+    public function findSitesWithCommandCounts(User $user): array
     {
-        return $this->createQueryBuilder('s')
+        $queryBuilder = $this->createQueryBuilder('s')
             ->select('s.id, s.host, COUNT(c.id) as command_count')
-            ->leftJoin('s.commands', 'c') 
-            ->groupBy('s.id')
-            ->getQuery()
-            ->getResult();
+            ->leftJoin('s.commands', 'c')
+            ->groupBy('s.id');
+
+        if ($user->hasRole('ROLE_ADMIN')) {
+            // Admins see all commands
+            return $queryBuilder
+                ->getQuery()
+                ->getResult();
+        } elseif ($user->hasRole('ROLE_USER')) {
+            // Users see only their own commands
+            return $queryBuilder
+                ->andWhere('c.user = :user')
+                ->setParameter('user', $user)
+                ->getQuery()
+                ->getResult();
+        }
+
+        return [];
     }
     
 }

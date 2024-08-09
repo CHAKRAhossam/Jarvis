@@ -65,5 +65,23 @@ class CommandRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function countByStatus($status, $user = null)
+    {
+        $qb = $this->createQueryBuilder('c')
+            ->select('count(c.id)')
+            ->where('c.status = :status')
+            ->setParameter('status', $status);
+    
+        // Check if the user has ROLE_ADMIN
+        if ($user && !$user->hasRole('ROLE_ADMIN')) {
+            $qb->andWhere('c.user = :user')
+               ->setParameter('user', $user);
+        }
+    
+        return $qb->getQuery()
+                  ->getSingleScalarResult();
+    }
+    
     
 }

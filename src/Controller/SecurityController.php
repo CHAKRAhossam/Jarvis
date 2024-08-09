@@ -61,41 +61,49 @@ class SecurityController extends AbstractController
     }
 
     #[Route('/{id}/profil/edit', name: 'user_editprofil', methods: ['GET', 'POST'])]
-    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher,SluggerInterface $slugger): Response
+    public function edit(Request $request, User $user, EntityManagerInterface $entityManager, UserPasswordHasherInterface $passwordHasher, SluggerInterface $slugger): Response
     {
-        $fileUploader= new FileUploader("uploads/images/",$slugger);
+        $authenticatedUser = $this->getUser();
+    
+        // Ensure the authenticated user can only edit their own profile
+        if ($authenticatedUser->getId() !== $user->getId()) {
+            throw $this->createAccessDeniedException('You do not have access to edit this profile.');
+        }
+    
+        $fileUploader = new FileUploader("uploads/images/", $slugger);
         $form = $this->createForm(EditProfilType::class, $user);
         $form->handleRequest($request);
-
+    
         if ($form->isSubmitted() && $form->isValid()) {
-             /** @var UploadedFile $file */
-             $file = $form->get('image')->getData();
-             if ($file) {
-                 $newFilename = $fileUploader->upload($file);
-                 $user->setImageFilename($newFilename);
-             }
-
+            /** @var UploadedFile $file */
+            $file = $form->get('image')->getData();
+            if ($file) {
+                $newFilename = $fileUploader->upload($file);
+                $user->setImageFilename($newFilename);
+            }
+    
             $plainPassword = $form->get('password')->getData();
             if (!empty($plainPassword)) {
                 $encodedPassword = $passwordHasher->hashPassword($user, $plainPassword);
                 $user->setPassword($encodedPassword);
-
+    
                 // Add a flash message for successful password change
                 $this->addFlash('success', 'Password changed successfully.');
             }
-
+    
             $entityManager->flush();
-            // Add a flash message for successful password change
-            $this->addFlash('success', 'Profil updated successfully.');
-
-            return $this->redirectToRoute('user_editprofil',['id' => $user->getId()], Response::HTTP_SEE_OTHER);
+            // Add a flash message for successful profile update
+            $this->addFlash('success', 'Profile updated successfully.');
+    
+            return $this->redirectToRoute('user_editprofil', ['id' => $user->getId()], Response::HTTP_SEE_OTHER);
         }
-
+    
         return $this->render('security/editProfile.html.twig', [
             'user' => $user,
-            'form' => $form,
+            'form' => $form->createView(),
         ]);
     }
+    
 
    
 }

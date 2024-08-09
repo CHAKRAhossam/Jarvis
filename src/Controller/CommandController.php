@@ -114,31 +114,57 @@ class CommandController extends AbstractController
     }
 
     #[Route('/{id}', name: 'command_show', methods: ['GET'])]
-    public function show(Command $command): Response
+    public function show(Command $command, EntityManagerInterface $entityManager): Response
     {
+        $user = $this->getUser();
+
+        // Check if the command exists
+        if (!$command) {
+            throw $this->createNotFoundException('The command does not exist.');
+        }
+
+        // Check access
+        if (!$this->isGranted('ROLE_ADMIN') && $command->getUser() !== $user) {
+            throw $this->createAccessDeniedException('You do not have access to this command.');
+        }
+
         return $this->render('command/show.html.twig', [
             'command' => $command,
         ]);
     }
 
+    
+
     #[Route('/command/{id}/edit', name: 'command_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Command $command, EntityManagerInterface $entityManager): Response
     {
+        $user = $this->getUser();
+        // Check if the command exists
+        if (!$command) {
+            throw $this->createNotFoundException('The command does not exist.');
+        }
+    
+        // Check access
+        if (!$this->isGranted('ROLE_ADMIN') && $command->getUser() !== $user) {
+            throw $this->createAccessDeniedException('You do not have access to this command.');
+        }
+    
         $form = $this->createForm(CommandType::class, $command);
         $form->handleRequest($request);
-
+    
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
             $this->addFlash('success', 'Command has been updated successfully.');
-
+    
             return $this->redirectToRoute('command_index', [], Response::HTTP_SEE_OTHER);
         }
-
+    
         return $this->render('command/edit.html.twig', [
             'command' => $command,
             'form' => $form->createView(),
         ]);
     }
+    
 
     #[Route('/{id}', name: 'command_delete', methods: ['POST'])]
     public function delete(Request $request, Command $command, EntityManagerInterface $entityManager): Response
