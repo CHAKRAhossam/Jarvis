@@ -20,28 +20,37 @@ class ServerController extends AbstractController
     #[Route('/', name: 'server_index')]
     public function index(Request $request, ServerRepository $serverRepository, PaginatorInterface $paginator): Response
     {
+        $columnsForComponent = $serverRepository->getColumnsForComponent();
+
         // Creating the form
         $form = $this->createForm(CriteriaFormType::class, null, [
             'method' => 'GET',
             'action' => $this->generateUrl('server_index'),
+            'columns' => $columnsForComponent, 
         ]);
 
-        // Retrieve all the query parameters
-        $queryParams = $request->query->all();
-        $columnsParam = $queryParams['column'] ?? [];
-        $conditionsParam = $queryParams['condition'] ?? [];
-        $valuesParam = $queryParams['value'] ?? [];
+       // Handle form submission
+       $form->handleRequest($request);
+       $criteria = [];
 
-        $criteria = [];
-        foreach ($columnsParam as $index => $column) {
-            if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
-                $criteria[] = [
-                    'column' => $column,
-                    'condition' => $conditionsParam[$index],
-                    'value' => $valuesParam[$index],
-                ];
-            }
-        }
+       if ($form->isSubmitted() && $form->isValid()) {
+           $criteria = $form->getData()['criteria'];
+       } else {
+           // Manually parse query parameters if the form is not submitted
+           $queryParams = $request->query->all();
+
+           // Adjust your keys based on how your form fields are named
+           $criteriaParams = $queryParams['criteria_form']['criteria'] ?? [];
+           foreach ($criteriaParams as $param) {
+               if (isset($param['column'], $param['condition'], $param['value'])) {
+                   $criteria[] = [
+                       'column' => $param['column'],
+                       'condition' => $param['condition'],
+                       'value' => $param['value'],
+                   ];
+               }
+           }
+       }
 
         $server = $serverRepository->getFiltredServer($criteria);
         $query = $server->getQuery();
@@ -51,10 +60,6 @@ class ServerController extends AbstractController
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-
-        $columnsForComponent = $serverRepository->getColumnsForComponent();
-
-
         return $this->render('server/index.html.twig', [
             'pagination' => $pagination,
             'columns' => $columnsForComponent,

@@ -25,27 +25,38 @@ class CommandController extends AbstractController
     #[Route('/', name: 'command_index', methods: ['GET'])]
     public function index(Request $request, CommandRepository $commandRepository, PaginatorInterface $paginator): Response
     {
+        // Pass the columns parameter for the Twig component
+        $columnsForComponent = $commandRepository->getColumnsForComponent();
+
         $form = $this->createForm(CriteriaFormType::class, null, [
             'method' => 'GET',
             'action' => $this->generateUrl('command_index'),
+            'columns' => $columnsForComponent, 
         ]);
 
-         // Retrieve all the query parameters
-         $queryParams = $request->query->all();
-         $columnsParam = $queryParams['column'] ?? [];
-         $conditionsParam = $queryParams['condition'] ?? [];
-         $valuesParam = $queryParams['value'] ?? [];
- 
-         $criteria = [];
-         foreach ($columnsParam as $index => $column) {
-             if (isset($conditionsParam[$index]) && isset($valuesParam[$index])) {
-                 $criteria[] = [
-                     'column' => $column,
-                     'condition' => $conditionsParam[$index],
-                     'value' => $valuesParam[$index],
-                 ];
-             }
-         }
+       // Handle form submission
+       $form->handleRequest($request);
+       $criteria = [];
+   
+       if ($form->isSubmitted() && $form->isValid()) {
+           $criteria = $form->getData()['criteria'];
+       } else {
+           // Manually parse query parameters if the form is not submitted
+           $queryParams = $request->query->all();
+   
+           // Adjust your keys based on how your form fields are named
+           $criteriaParams = $queryParams['criteria_form']['criteria'] ?? [];
+           foreach ($criteriaParams as $param) {
+               if (isset($param['column'], $param['condition'], $param['value'])) {
+                   $criteria[] = [
+                       'column' => $param['column'],
+                       'condition' => $param['condition'],
+                       'value' => $param['value'],
+                   ];
+               }
+           }
+       }
+   
 
          $user = $this->getUser();
 
@@ -62,18 +73,12 @@ class CommandController extends AbstractController
              
          }
          $commands = $commandRepository->getFiltredCommands($criteria);
-        //$commands=$this->getUser()->getCommands();
-        //$query = $commands->getQuery();
 
         $pagination = $paginator->paginate(
             $commands,
             $request->query->getInt('page', 1), // Current page number, defaults to 1
             5 // Number of items per page
         );
-
-        // Pass the columns parameter for the Twig component
-        $columnsForComponent = $commandRepository->getColumnsForComponent();
-
 
         return $this->render('command/index.html.twig', [
             'pagination' => $pagination,

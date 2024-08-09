@@ -14,6 +14,8 @@ symfony.lock
 ###> symfony/asset-mapper ###
 /public/assets/
 /assets/vendor/
+/public/uploads/
+
 ###< symfony/asset-mapper ###
 
 /.idea
