@@ -116,7 +116,7 @@ class CommandController extends AbstractController
            $action = $this->actionService->createAction(
             $user,
             'Create command',
-            'Command', // e.g., 'User'
+            'Command', 
             $command->getId() // ID of the entity related to this action
         );
 
@@ -153,7 +153,7 @@ class CommandController extends AbstractController
     #[Route('/command/{id}/edit', name: 'command_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Command $command, EntityManagerInterface $entityManager): Response
     {
-        $user = $this->getUser();
+        $user = $command->getUser();
         // Check if the command exists
         if (!$command) {
             throw $this->createNotFoundException('The command does not exist.');

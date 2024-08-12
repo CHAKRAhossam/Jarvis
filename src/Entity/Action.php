@@ -2,17 +2,17 @@
 
 namespace App\Entity;
 
-use App\Repository\ActionsRepository;
+use App\Repository\ActionRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: ActionsRepository::class)]
-class Actions
+#[ORM\Entity(repositoryClass: ActionRepository::class)]
+class Action
 {
     
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private ?int $id;
+    private int $id;
 
     #[ORM\Column(type: "datetime")]
     private ?\DateTimeInterface $date = null;
@@ -29,6 +29,9 @@ class Actions
 
     #[ORM\Column(type: "integer")]
     private ?int $entityId = null;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $status = null;
 
 
 // Getters and setters
@@ -91,4 +94,19 @@ class Actions
         $this->entityId = $entityId;
         return $this;
     }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+    public function setStatus(?string $status): self
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+
+
+
 }

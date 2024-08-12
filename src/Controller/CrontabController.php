@@ -13,10 +13,17 @@ use DateTime;
 use Symfony\Component\Routing\Annotation\Route;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Form\CriteriaFormType;
+use App\Service\ActionService;
 
 #[Route('/crontab')]
 class CrontabController extends AbstractController
 {
+    private ActionService $actionService;
+
+    public function __construct(ActionService $actionService)
+    {
+        $this->actionService = $actionService;
+    }
     #[Route('/', name: 'crontab_index', methods: ['GET'])]
     public function index(Request $request, CrontabRepository $crontabRepository, PaginatorInterface $paginator): Response
     {
@@ -52,6 +59,20 @@ class CrontabController extends AbstractController
                   }
               }
           }
+          $user = $this->getUser();
+
+         if ($this->isGranted('ROLE_ADMIN')) {
+             // Admins can see all commands
+             
+         } else {
+             // Non-admins can only see their own commands
+             $criteria[] = [
+                 'column' => 'owner',
+                 'condition' => 'is',
+                 'value' => $user->getId(),
+             ];
+             
+         }
         $crons = $crontabRepository->getFiltredCrontabs($criteria);
         $query = $crons->getQuery();
 
@@ -76,6 +97,10 @@ class CrontabController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
 
+            $user = $this->getUser();
+            $crontab->setOwner($user);
+            $crontab->setStatus("inprogress");
+
             // Ensure defaultUser is set to 'www-Data' if null
             if ($crontab->getDefaultUser() === null) {
                 $crontab->setDefaultUser('www-data');
@@ -83,6 +108,14 @@ class CrontabController extends AbstractController
     
             $entityManager->persist($crontab);
             $entityManager->flush();
+
+              // Use the ActionService to create the Action entity
+           $action = $this->actionService->createAction(
+            $user,
+            'Create crontab',
+            'Crontab',
+            $crontab->getId() // ID of the entity related to this action
+        );
 
             return $this->redirectToRoute('crontab_index');
         }
@@ -109,6 +142,14 @@ class CrontabController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $user=$crontab->getOwner();
+              // Use the ActionService to create the Action entity
+           $action = $this->actionService->createAction(
+            $user,
+            'Edit crontab',
+            'Crontab', // e.g., 'User'
+            $crontab->getId() // ID of the entity related to this action
+        );
 
             return $this->redirectToRoute('crontab_index');
         }

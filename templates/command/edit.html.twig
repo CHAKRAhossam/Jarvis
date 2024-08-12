@@ -36,15 +36,6 @@
                 </div>
             </div>
             <div class="mb-3">
-                {{ form_label(form.status, 'Status', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.status, {'attr': {
-                        'class': form_errors(form.status) ? 'form-control is-invalid' : 'form-control'
-                    }}) }}
-                <div class="error-message">
-                    {{ form_errors(form.status) }}
-                </div>
-            </div>
-            <div class="mb-3">
                 {{ form_label(form.planningDate, 'Planning date', {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.planningDate, {'attr': {
                         'class': form_errors(form.planningDate) ? 'form-control is-invalid' : 'form-control'

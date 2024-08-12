@@ -34,7 +34,7 @@
                 </div>
             </div>
             <!-- Sidebar navigation-->
-            <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+            <nav  class="sidebar-nav scroll-sidebar" data-simplebar="">
                 <ul id="sidebarnav">
                     
                     <li class="nav-small-cap">
@@ -97,11 +97,11 @@
                         </a>
                     </li>
                        <li class="sidebar-item">
-                        <a class="sidebar-link"  href="{{ path('user_commands') }}" aria-expanded="false">
+                        <a class="sidebar-link"  href="{{ path('action_index') }}" aria-expanded="false">
                         <span>
                             <i class="ti ti-code-off"></i>
                         </span>
-                        <span class="hide-menu">Commands history</span>
+                        <span class="hide-menu">Actions</span>
                         </a>
                     </li>
                 </ul>
@@ -123,14 +123,15 @@
                     </a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link nav-icon-hover" href="#" id="show-actions">
+                    <a class="nav-link nav-icon-hover" href="#" id="show-actions" data-bs-toggle="dropdown" aria-expanded="false" data-url="{{ path('action_list') }}">
                         <i class="ti ti-bell-ringing"></i>
                         <div class="notification bg-primary rounded-circle"></div>
                     </a>
+                    <div class="dropdown-menu dropdown-menu-end" id="actions-container" style="display:none; margin-left:40px; ">
+                        <!-- Actions list will be loaded here -->
+                    </div>
                 </li>
-                <div id="actions-container" style="display:none;">
-                    <!-- Actions list will be loaded here -->
-                </div>
+
                 </ul>
                 <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
                 
