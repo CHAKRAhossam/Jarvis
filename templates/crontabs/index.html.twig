@@ -68,13 +68,13 @@
               <h6 class="fw-semibold mb-0">CMD</h6>
             </th>
             <th class="border-bottom-0">
-              <h6 class="fw-semibold mb-0">log path</h6>
-            </th>
-            <th class="border-bottom-0">
               <h6 class="fw-semibold mb-0">Server</h6>
             </th>
             <th class="border-bottom-0">
               <h6 class="fw-semibold mb-0">Timing</h6>
+            </th>
+            <th class="border-bottom-0">
+              <h6 class="fw-semibold mb-0">Status</h6>
             </th>
             <th class="border-bottom-0">
               <h6 class="fw-semibold mb-0">Site</h6>
@@ -92,24 +92,26 @@
           <tr>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0">{{ crontab.id }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0">{{ crontab.cmdLine }}</h6></td>
-            <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.logPath }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.server.host }}</h6></td>
             <td class="border-bottom-0 " >
               <h6 class="fw-normal mb-0 fs-4">
                 <span class="letter-spaced">{{ crontab.timing }}</span>
               </h6>
             </td>
+            <td class="border-bottom-0">
+              <div class="d-flex align-items-center gap-2">
+                   <span class="badge bg-danger rounded-3 fw-semibold">{{ crontab.status }}</span>
+              </div>
+            </td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-0 fs-4">{{ crontab.site.host }}</h6></td>
             <td class="border-bottom-0"><h6 class="fw-normal mb-1">{{ crontab.defaultUser }}</h6></td>
             <td class="border-bottom-0">
               <a href="{{ path('crontab_show', {'id': crontab.id}) }}" class="btn btn-outline-primary m-1">Show</a>
-              {% if is_granted ("ROLE_ADMIN")%}
               <a href="{{ path('crontab_edit', {'id': crontab.id}) }}" class="btn btn-outline-warning m-1">edit</a>
               <form method="post" action="{{ path('crontab_delete', {'id': crontab.id}) }}" style="display: inline-block">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ crontab.id) }}">
                 <button type="submit" class="btn btn-outline-danger m-1">Delete</button>
               </form>
-              {% endif %}
             </td>
           </tr>
         {% endfor %}

@@ -12,6 +12,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Command;
 use App\Form\CommandType;
 use App\Form\CriteriaFormType;
+use App\Service\ActionService;
 
 
 
@@ -21,6 +22,12 @@ use App\Form\CriteriaFormType;
 #[Route('/command')]
 class CommandController extends AbstractController
 {
+    private ActionService $actionService;
+
+    public function __construct(ActionService $actionService)
+    {
+        $this->actionService = $actionService;
+    }
 
     #[Route('/', name: 'command_index', methods: ['GET'])]
     public function index(Request $request, CommandRepository $commandRepository, PaginatorInterface $paginator): Response
@@ -105,6 +112,14 @@ class CommandController extends AbstractController
             $entityManager->persist($command);
             $entityManager->flush();
 
+            // Use the ActionService to create the Action entity
+           $action = $this->actionService->createAction(
+            $user,
+            'Create command',
+            'Command', 
+            $command->getId() // ID of the entity related to this action
+        );
+
             return $this->redirectToRoute('command_index');
         }
 
@@ -138,7 +153,7 @@ class CommandController extends AbstractController
     #[Route('/command/{id}/edit', name: 'command_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Command $command, EntityManagerInterface $entityManager): Response
     {
-        $user = $this->getUser();
+        $user = $command->getUser();
         // Check if the command exists
         if (!$command) {
             throw $this->createNotFoundException('The command does not exist.');
@@ -155,6 +170,13 @@ class CommandController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
             $this->addFlash('success', 'Command has been updated successfully.');
+
+             // Use the ActionService to create the Action entity
+           $action = $this->actionService->createAction(
+            $user,
+            'Edit command',
+            'Command', // e.g., 'User'
+            $command->getId() );// ID of the entity related to this action
     
             return $this->redirectToRoute('command_index', [], Response::HTTP_SEE_OTHER);
         }
