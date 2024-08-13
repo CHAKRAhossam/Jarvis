@@ -21,6 +21,10 @@ class Server
     #[ORM\Column(type: 'datetime', nullable: true)]
     private ?\DateTimeInterface $deleted_at = null;
 
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $createdAt=null;
+
+
     /**
      * @var Collection<int, Site>
      */
@@ -91,6 +95,18 @@ class Server
                 $site->setServer(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCreatedAt(): \DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(?\DateTimeInterface $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }

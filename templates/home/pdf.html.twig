@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Report</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            background: #007bff;
+            color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #007bff;
+            color: #007bff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden; /* Ensures border-radius works on table */
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            font-size: 15px;
+            border: 1px solid #dee2e6; /* Excel-like border for cells */
+        }
+        th {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9; /* Alternating row color */
+        }
+        tr:hover {
+            background-color: #e2e6ea; /* Highlight row on hover */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Activity Report</h1>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>Report Overview</h2>
+            <p>This report provides an overview of the activities conducted over the specified period. It includes details of each activity, along with relevant metrics and observations.</p>
+        </div>
+
+        <div class="section">
+            <h2>Added Sites</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Site</th>
+                        <th>ID</th>
+                        <th>Path</th>
+                        <th>Created At</th>
+                        <th>Platform</th>
+                        <th>Server</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for site in addedSite_thismounth %}
+                    <tr>
+                        <td>{{site.host}}</td>
+                        <td>{{site.id}}</td>
+                        <td>{{site.serverPath}}</td>
+                        <td>{{site.createdAt.format('Y-m-d')}}</td>
+                        <td>{{site.plateform}}</td>
+                        <td>{{site.server.host}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Deleted Sites</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Site</th>
+                        <th>ID</th>
+                        <th>Path</th>
+                        <th>Deleted At</th>
+                        <th>Platform</th>
+                        <th>Server</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for site in deletedSite_thismounth %}
+                    <tr>
+                        <td>{{site.host}}</td>
+                        <td>{{site.id}}</td>
+                        <td>{{site.serverPath}}</td>
+                        <td>{{site.deletedAt.format('Y-m-d')}}</td>
+                        <td>{{site.plateform}}</td>
+                        <td>{{site.server.host}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Added Servers</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Server</th>
+                        <th>ID</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for server in addedServer_thismounth %}
+                    <tr>
+                        <td>{{server.host}}</td>
+                        <td>{{server.id}}</td>
+                        <td>{{server.createdAt.format('Y-m-d')}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Deleted Servers</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Server</th>
+                        <th>ID</th>
+                        <th>Deleted At</th>
+                        <th>Related Sites</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for server in deletedServer_thismounth %}
+                    <tr>
+                        <td>{{server.host}}</td>
+                        <td>{{server.id}}</td>
+                        <td>{{server.deletedAt.format('Y-m-d')}}</td>
+                        <td>
+                            <ul>
+                                {% for site in server.sites %}
+                                    {% if site.deletedAt and site.deletedAt.format('Y-m-d') == server.deletedAt.format('Y-m-d') %}
+                                        <li>{{site.host}}</li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Added Crontabs</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Server</th>
+                        <th>Site</th>
+                        <th>Command Line</th>
+                        <th>Log Path</th>
+                        <th>Timing</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for crontab in addedCrontab_thismounth %}
+                    <tr>
+                        <td>{{crontab.id}}</td>
+                        <td>{{crontab.server.host}}</td>
+                        <td>{{crontab.site.host}}</td>
+                        <td>{{crontab.cmdLine}}</td>
+                        <td>{{crontab.logPath}}</td>
+                        <td>{{crontab.timing}}</td>
+                        <td>{{crontab.createdAt.format('Y-m-d')}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

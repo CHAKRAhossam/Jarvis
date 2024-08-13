@@ -75,7 +75,7 @@ class CrontabController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-
+            $crontab->setCreatedAt(new \DateTimeImmutable());
             // Ensure defaultUser is set to 'www-Data' if null
             if ($crontab->getDefaultUser() === null) {
                 $crontab->setDefaultUser('www-data');

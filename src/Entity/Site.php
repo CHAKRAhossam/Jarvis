@@ -18,6 +18,9 @@ class Site
     #[ORM\Column(length: 255)]
     private ?string $server_path ;
 
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $createdAt=null;
+
     #[ORM\Column(length: 70)]
     private ?string $host ;
 
@@ -180,6 +183,17 @@ class Site
     public function setImageFilename(?string $imageFilename): self
     {
         $this->imageFilename = $imageFilename;
+
+        return $this;
+    }
+    public function getCreatedAt(): \DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(?\DateTimeInterface $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }

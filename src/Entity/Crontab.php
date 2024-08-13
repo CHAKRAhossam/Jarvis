@@ -17,6 +17,9 @@ class Crontab
     #[ORM\Column(length: 100)]
     private ?string $defaultUser = 'www-data';
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt;
+
     #[ORM\Column(length: 100)]
     private ?string $cmdLine = null;
 
@@ -107,6 +110,18 @@ class Crontab
     public function setSite(?Site $site): static
     {
         $this->site = $site;
+
+        return $this;
+    }
+    
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(?\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }
