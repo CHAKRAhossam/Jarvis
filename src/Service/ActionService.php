@@ -69,9 +69,13 @@ class ActionService
         $this->entityManager->flush();
     }
 
-    public function rejectAction(Action $action): void
+    public function rejectAction(Action $action ,?string $comment ): void
     {
         $action->setStatus("Rejected");
+         $comment = $comment ?? 'No comment'; // Use 'No comment' if $comment is null
+
+        $action->setComment($comment); // Save the comment with the action
+
          // Check if the entity is "Command" same here
          if ($action->getEntity() === 'Command') {
             // Fetch the Command entity by the entity_id

@@ -52,9 +52,21 @@
                                         <form action="{{ path('action_approve', {'id': action.id}) }}" method="post" style="display: inline-block">
                                             <button type="submit" class="btn btn-outline-success m-1">Approve</button>
                                         </form>
-                                        <form action="{{ path('action_reject', {'id': action.id}) }}" method="post" style="display: inline-block">
-                                            <button type="submit" class="btn btn-outline-danger m-1">Reject</button>
-                                        </form>
+
+                                      <button type="button" class="btn btn-outline-danger m-1 " onClick="showPopUp({{ action.id }})" id="reject">Reject</button>
+
+                                    <div class="card comment-card" id="{{'comment_'~ action.id}}" style="width: 18rem; display: none;">
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="commentInput" class="form-label">Comment</label>
+                                            </div>
+                                            <form action="{{ path('action_reject', {'id': action.id}) }}" method="post">
+                                                  <input type="hidden" name="_token" value="{{ csrf_token('reject_action') }}">
+                                                  <textarea name="comment"  class="form-control comment-input" placeholder="No Comment"></textarea>
+                                                <button type="submit" class="btn btn-outline-danger m-1">Confirm Rejection</button>
+                                            </form>
+                                        </div>
+                                    </div>
                                     </td>
                                 </tr>
                             {% endfor %}
@@ -71,4 +83,9 @@
             </div>
         </div>
     </div>
+
+        {% block extra_js %} 
+               <script src="{{asset('js/reject.js')}}"></script>
+
+        {% endblock %}
 {% endblock %}

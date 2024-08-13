@@ -65,12 +65,14 @@ class ActionController extends AbstractController
     }
 
     #[Route('/reject/{id}', name: 'action_reject', methods: ['POST'])]
-    public function reject(int $id, ActionRepository $actionsRepository): Response
+    public function reject(Request $request,int $id, ActionRepository $actionsRepository): Response
     {
         $action = $actionsRepository->find($id);
+        $comment = $request->request->get('comment');
+
 
         if ($action) {
-            $this->actionService->rejectAction($action);
+            $this->actionService->rejectAction($action,$comment);
         }
 
         return $this->redirectToRoute('action_index');
