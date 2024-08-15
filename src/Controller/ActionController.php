@@ -25,18 +25,29 @@ class ActionController extends AbstractController
     #[Route('/notifications', name: 'action_list')]
     public function notify(ActionRepository $actionRepository): Response
     {
-        // Fetch actions using the repository method
-        $actions = $actionRepository->findLatestActions();
+        $user = $this->getUser();
+
+      if ($user && $user->getRoles() === ['ROLE_USER']) {
+        $actions = $actionRepository->findActionsByUser($user->getId());
+      } else {
+        $actions = $actionRepository->findAllActions();
+      }
 
         return $this->render('actions/notification.html.twig', [
             'actions' => $actions,
         ]);
     }
+
     #[Route('/', name: 'action_index')]
     public function index(ActionRepository $actionRepository, PaginatorInterface $paginator, Request $request): Response
     {
-        // Fetch actions using the repository method
+    $user = $this->getUser();
+
+      if ($user && $user->getRoles() === ['ROLE_USER']) {
+        $queryBuilder = $actionRepository->findActionsByUser($user->getId());
+    } else {
         $queryBuilder = $actionRepository->findAllActions();
+    }
     
         // Paginate the results
         $pagination = $paginator->paginate(
