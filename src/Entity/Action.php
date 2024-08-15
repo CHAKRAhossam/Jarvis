@@ -33,6 +33,9 @@ class Action
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private ?string $status = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $comment = null;
+
 
 // Getters and setters
     public function getId(): ?int
@@ -102,6 +105,18 @@ class Action
     public function setStatus(?string $status): self
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    public function getComment(): ?string
+    {
+        return $this->comment;
+    }
+
+    public function setComment(?string $comment): static
+    {
+        $this->comment = $comment;
 
         return $this;
     }

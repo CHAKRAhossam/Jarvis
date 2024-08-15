@@ -28,18 +28,29 @@ class ActionController extends AbstractController
     #[Route('/notifications', name: 'action_list')]
     public function notify(ActionRepository $actionRepository): Response
     {
-        // Fetch actions using the repository method
-        $actions = $actionRepository->findLatestActions();
+        $user = $this->getUser();
+
+      if ($user && $user->getRoles() === ['ROLE_USER']) {
+        $actions = $actionRepository->findActionsByUser($user->getId());
+      } else {
+        $actions = $actionRepository->findAllActions();
+      }
 
         return $this->render('actions/notification.html.twig', [
             'actions' => $actions,
         ]);
     }
+
     #[Route('/', name: 'action_index')]
     public function index(ActionRepository $actionRepository, PaginatorInterface $paginator, Request $request): Response
     {
-        // Fetch actions using the repository method
+    $user = $this->getUser();
+
+      if ($user && $user->getRoles() === ['ROLE_USER']) {
+        $queryBuilder = $actionRepository->findActionsByUser($user->getId());
+    } else {
         $queryBuilder = $actionRepository->findAllActions();
+    }
     
         // Paginate the results
         $pagination = $paginator->paginate(
@@ -70,12 +81,14 @@ class ActionController extends AbstractController
     }
 
     #[Route('/reject/{id}', name: 'action_reject', methods: ['POST'])]
-    public function reject(int $id, ActionRepository $actionsRepository): Response
+    public function reject(Request $request,int $id, ActionRepository $actionsRepository): Response
     {
         $action = $actionsRepository->find($id);
+        $comment = $request->request->get('comment');
+
 
         if ($action) {
-            $this->actionService->rejectAction($action);
+            $this->actionService->rejectAction($action,$comment);
         }
 
         return $this->redirectToRoute('action_index');

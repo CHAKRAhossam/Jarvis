@@ -19,10 +19,17 @@ class ActionRepository extends ServiceEntityRepository
     {
         return $this->findBy([], ['date' => 'DESC']); // Fetch all Action ordered by date descending
     }
-    public function findLatestActions(int $limit = 3): array
+
+    public function findActionsByUser(int $userId)
     {
-        return $this->findBy([], ['date' => 'DESC'], $limit); // Fetch the latest 3 Actions ordered by date descending
+        return $this->createQueryBuilder('a')
+            ->where('a.user = :userId')
+            ->setParameter('userId', $userId)
+            ->orderBy('a.date', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
+
 
 
 }
