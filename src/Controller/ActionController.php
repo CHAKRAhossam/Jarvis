@@ -7,6 +7,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\ActionRepository;
 use App\Service\ActionService;
+use App\Service\CrontabService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -16,10 +17,12 @@ use Symfony\Component\HttpFoundation\Request;
 class ActionController extends AbstractController
 {
     private ActionService $actionService;
+    private CrontabService $crontabService;
 
-    public function __construct(ActionService $actionService)
+    public function __construct(ActionService $actionService ,CrontabService $crontabService)
     {
         $this->actionService = $actionService;
+        $this->crontabService = $crontabService;
     }
 
     #[Route('/notifications', name: 'action_list')]
@@ -59,6 +62,8 @@ class ActionController extends AbstractController
 
         if ($action) {
             $this->actionService->approveAction($action);
+            // $this->crontabService->clearAndRepopulateCronFiles();
+
         }
 
         return $this->redirectToRoute('action_index');

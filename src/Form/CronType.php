@@ -60,26 +60,12 @@ class CronType extends AbstractType
                     ]),
                 ],
             ])    
-            ->add('server', EntityType::class, [
-                'class' => Server::class,
-                'required' => false,
-                'placeholder' => 'Select server',
-                'choice_label' => function (Server $server) {
-                    return $server->getHost();
-                },
-                'label' => 'Server',
-                'constraints' => [
-                    new Assert\NotBlank([
-                        'message' => 'Server field is required.'
-                    ]),
-                ],
-            ])
             ->add('site', EntityType::class, [
                 'class' => Site::class,
                 'required' => false,
                 'placeholder' => 'Select site',
                 'choice_label' => function (Site $site) {
-                    return $site->getHost();
+                    return $site->getHost() . ' (' . $site->getServer()->getHost() . ')';
                 },
                 'label' => 'Site',
                 'constraints' => [
@@ -87,14 +73,15 @@ class CronType extends AbstractType
                         'message' => 'Site field is required.'
                     ]),
                 ],
-            ])
-        ;
+                'disabled' => $options['is_edit'],
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Crontab::class,
+            'is_edit' => false, // Default to false if not specified
         ]);
     }
 }

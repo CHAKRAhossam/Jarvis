@@ -2,7 +2,7 @@
 
 {% block body %}
 <div class="example-wrapper">
-    <h5 class="card-title fw-semibold mb-4">{{ is_edit ? 'Edit Site' : 'Add Site' }}</h5>
+    <h5 class="card-title fw-semibold mb-4">Add Crontab</h5>
     <div class="card">
         <div class="card-body">
             {{ form_start(form) }}
@@ -31,15 +31,6 @@
                 }}) }}
                 <div class="error-message">
                     {{ form_errors(form.cmdLine) }}
-                </div>
-            </div>
-            <div class="mb-3">
-                {{ form_label(form.server, 'Server', {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.server, {'attr': {
-                    'class': form_errors(form.server) ? 'form-select is-invalid' : 'form-select'
-                }}) }}
-                <div class="error-message">
-                    {{ form_errors(form.server) }}
                 </div>
             </div>
             <div class="mb-3">
