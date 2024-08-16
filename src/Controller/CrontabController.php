@@ -112,7 +112,8 @@ class CrontabController extends AbstractController
             $user = $this->getUser();
             $crontab->setOwner($user);
             $crontab->setStatus("inprogress");
-
+            $crontab->setCreatedAt(new \DateTimeImmutable());
+            // Ensure defaultUser is set to 'www-Data' if null
             if ($crontab->getDefaultUser() === null) {
                 $crontab->setDefaultUser('www-data');
             }

@@ -55,11 +55,11 @@ class CommandRepository extends ServiceEntityRepository
         ];
     }
 
-    public function findCommandsByDateRange(\DateTimeInterface $startDate, \DateTimeInterface $endDate): array
+    public function findCommandsByDateRange(\DateTimeInterface $startDate, \DateTimeInterface $endDate,String $attribute): array
     {
         return $this->createQueryBuilder('c')
-            ->select('c.planningDate')
-            ->where('c.planningDate BETWEEN :startDate AND :endDate')
+            ->select('c.'.$attribute)
+            ->where('c.'.$attribute.' BETWEEN :startDate AND :endDate')
             ->setParameter('startDate', $startDate)
             ->setParameter('endDate', $endDate)
             ->getQuery()

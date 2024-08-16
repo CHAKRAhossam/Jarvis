@@ -80,6 +80,7 @@ class SiteController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $site->setCreatedAt(new \DateTimeImmutable());
             /** @var UploadedFile $file */
             $file = $form->get('image')->getData();
             if ($file) {

@@ -91,6 +91,7 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $user->setCreatedAt(new \DateTimeImmutable());
             try {
                 // Set the default password
                 $hashedPassword = $this->passwordHasher->hashPassword($user, 'tomodify');

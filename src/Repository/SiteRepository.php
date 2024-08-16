@@ -92,4 +92,15 @@ class SiteRepository extends ServiceEntityRepository
         return [];
     }
     
+    public function findSitesByDateRange(\DateTimeInterface $startDate, \DateTimeInterface $endDate,String $attribute): array
+    {
+        return $this->createQueryBuilder('s')
+            ->select('s')
+            ->where('s.'.$attribute. ' BETWEEN :startDate AND :endDate')
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getResult();
+    }
+
 }

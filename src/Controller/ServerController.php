@@ -75,6 +75,7 @@ class ServerController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $server->setCreatedAt(new \DateTimeImmutable());
             $entityManager->persist($server);
             $entityManager->flush();
 

@@ -17,6 +17,9 @@ class Crontab
     #[ORM\Column(length: 100)]
     private ?string $defaultUser = 'www-data';
 
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $createdAt=null;
+
     #[ORM\Column(length: 100)]
     private ?string $cmdLine = null;
 
@@ -137,6 +140,18 @@ class Crontab
     public function setOwner(?User $owner): static
     {
         $this->owner = $owner;
+
+        return $this;
+    }
+    
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(?\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }
