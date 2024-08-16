@@ -3,10 +3,10 @@
 namespace App\Entity;
 
 use App\Repository\CrontabRepository;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CrontabRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Crontab
 {
     #[ORM\Id]

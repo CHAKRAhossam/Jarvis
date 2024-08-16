@@ -75,7 +75,7 @@ class CommandController extends AbstractController
              $criteria[] = [
                  'column' => 'user',
                  'condition' => 'is',
-                 'value' => $user->getId(),
+                 'value' => $user,
              ];
              
          }

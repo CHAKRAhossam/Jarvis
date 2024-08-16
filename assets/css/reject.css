@@ -1,0 +1,15 @@
+.comment-card {
+    position: absolute; /* Allows the card to float */
+    z-index: 799; 
+    width: 300px; 
+    left: 50%; 
+    transform: translateX(150%); 
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+    background-color: #fff; 
+    border-radius: 8px; 
+    display: none; 
+   
+}
+.comment-card .card-body {
+    padding: 3px; 
+}

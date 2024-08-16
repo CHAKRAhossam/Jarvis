@@ -1,6 +1,9 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Actions{% endblock %}
+{% block stylesheets %}
+     <link rel="stylesheet" href="{{asset('css/reject.css') }}">
+{% endblock %}
 
 {% block body %}
     <div class="card w-100">
@@ -16,7 +19,11 @@
                                 <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Date</h6></th>
                                 <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Action</h6></th>
                                 <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Status</h6></th>
-                                <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Actions</h6></th>
+                                 {% if is_granted ("ROLE_ADMIN")%}
+                                <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Actions</h6></th>{% endif %}
+                                 {% if is_granted('ROLE_ADMIN') == false %}
+                                 <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Comment</h6></th>{% endif %}
+
                             </tr>
                         </thead>
                         <tbody>
@@ -39,7 +46,7 @@
                                             {% endif %}
                                         </div>
                                     </td>
-
+                                    {% if is_granted ("ROLE_ADMIN")%}
                                     <td class="border-bottom-0">
                                         {% if action.entity == 'Command' %}
                                             <a href="{{ path('command_show', {'id': action.entityId}) }}" class="btn btn-outline-primary m-1">Show</a>
@@ -49,13 +56,37 @@
                                             <span class="btn btn-outline-secondary m-1">No Link Available</span>
                                         {% endif %}
 
+                                        {% if action.status =="Not approved" %}
                                         <form action="{{ path('action_approve', {'id': action.id}) }}" method="post" style="display: inline-block">
                                             <button type="submit" class="btn btn-outline-success m-1">Approve</button>
                                         </form>
-                                        <form action="{{ path('action_reject', {'id': action.id}) }}" method="post" style="display: inline-block">
-                                            <button type="submit" class="btn btn-outline-danger m-1">Reject</button>
-                                        </form>
+
+                                      <button type="button" class="btn btn-outline-danger m-1 " onClick="showPopUp({{ action.id }})" id="reject">Reject</button>
+
+                                    <div class="card comment-card hide" id="{{'comment_'~ action.id}}" style="width: 18rem; display: none;">
+                                        <div class="card-body">
+                                            <div class="card-header ">
+                                               Comment
+                                            </div>
+                                            <form action="{{ path('action_reject', {'id': action.id}) }}" method="post">
+                                                  <input type="hidden" name="_token" value="{{ csrf_token('reject_action') }}">
+                                                  <textarea name="comment"  class="form-control comment-input" placeholder="Enter your comment here"></textarea>
+                                                <button type="submit" class="btn btn-danger m-1">Confirm Rejection</button>
+                                            </form>
+                                        </div>
+                                    </div>
                                     </td>
+                                    {% endif %}
+                                    {% endif %}
+
+                                     {% if is_granted('ROLE_ADMIN') == false %}
+                                            <td class="border-bottom-0">
+                                                <h6 class="fw-normal">
+                                                    {{ action.comment is empty ? 'No comment' : action.comment }}
+                                                </h6>
+                                            </td>
+                                    {% endif %}
+
                                 </tr>
                             {% endfor %}
                         </tbody>
@@ -71,4 +102,9 @@
             </div>
         </div>
     </div>
+
+        {% block extra_js %} 
+               <script src="{{asset('js/reject.js')}}"></script>
+
+        {% endblock %}
 {% endblock %}
