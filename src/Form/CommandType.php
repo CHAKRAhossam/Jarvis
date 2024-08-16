@@ -11,6 +11,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use App\Entity\Site;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 
 
@@ -45,14 +47,13 @@ class CommandType extends AbstractType
                     new NotBlank(['message' => 'Log path field is required.']),
                 ],
             ])
-            ->add('status', TextType::class, [
-                'label' => 'Status',
-                'required' => false,
-                'attr' => ['class' => 'form-control'],
+            ->add('status', HiddenType::class, [
+                'data' => 'inprogress',  // Default value
                 'constraints' => [
                     new NotBlank(['message' => 'Status field is required.']),
                 ],
             ])
+            
             ->add('planningDate', DateTimeType::class, [
                 'widget' => 'single_text',
                 'label' => 'Planning Date',

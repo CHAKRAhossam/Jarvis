@@ -17,8 +17,8 @@ class Crontab
     #[ORM\Column(length: 100)]
     private ?string $defaultUser = 'www-data';
 
-    #[ORM\Column]
-    private ?\DateTimeImmutable $createdAt;
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $createdAt=null;
 
     #[ORM\Column(length: 100)]
     private ?string $cmdLine = null;
@@ -36,6 +36,12 @@ class Crontab
     #[ORM\ManyToOne(inversedBy: 'crontabs')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Site $site = null;
+
+    #[ORM\Column(length: 70)]
+    private ?string $status = null;
+
+    #[ORM\ManyToOne(inversedBy: 'crontabs')]
+    private ?User $owner = null;
 
     public function getId(): ?int
     {
@@ -110,6 +116,30 @@ class Crontab
     public function setSite(?Site $site): static
     {
         $this->site = $site;
+
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): static
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }

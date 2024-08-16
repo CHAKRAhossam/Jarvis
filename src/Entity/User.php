@@ -57,9 +57,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Command::class, mappedBy: 'user')]
     private Collection $commands;
 
+    /**
+     * @var Collection<int, Crontab>
+     */
+    #[ORM\OneToMany(targetEntity: Crontab::class, mappedBy: 'owner')]
+    private Collection $crontabs;
+
     public function __construct()
     {
         $this->commands = new ArrayCollection();
+        $this->crontabs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -231,6 +238,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function hasRole(string $role): bool
     {
         return in_array($role, $this->getRoles());
+    }
+
+    /**
+     * @return Collection<int, Crontab>
+     */
+    public function getCrontabs(): Collection
+    {
+        return $this->crontabs;
+    }
+
+    public function addCrontab(Crontab $crontab): static
+    {
+        if (!$this->crontabs->contains($crontab)) {
+            $this->crontabs->add($crontab);
+            $crontab->setOwner($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCrontab(Crontab $crontab): static
+    {
+        if ($this->crontabs->removeElement($crontab)) {
+            // set the owning side to null (unless already changed)
+            if ($crontab->getOwner() === $this) {
+                $crontab->setOwner(null);
+            }
+        }
+
+        return $this;
     }
     public function getCreatedAt(): ?\DateTimeImmutable
     {

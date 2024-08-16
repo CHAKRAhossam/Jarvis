@@ -89,11 +89,11 @@ class HomeController extends AbstractController
         $lastDayOfLastMonth = $firstDayOfLastMonth->modify('last day of this month');
 
 
-        $addedSite_thismounth= $siteRepository->findSitesByDateRange($firstDayOfMonth, $today,'createdAt');
-        $deletedSite_thismounth=$siteRepository->findSitesByDateRange($firstDayOfMonth, $today,'deleted_at');
-        $addedserver_thismounth=$serverRepository->findServerByDateRange($firstDayOfMonth, $today,'createdAt');
-        $deletedserver_thismounth=$serverRepository->findServerByDateRange($firstDayOfMonth, $today,'deleted_at');
-        $addedCrontab_thismounth=$crontabRepository->findCrontabByDateRange($firstDayOfMonth, $today,'createdAt');
+        $addedSite_thismounth= $siteRepository->findSitesByDateRange($firstDayOfLastMonth, $lastDayOfLastMonth,'createdAt');
+        $deletedSite_thismounth=$siteRepository->findSitesByDateRange($firstDayOfLastMonth, $lastDayOfLastMonth,'deleted_at');
+        $addedserver_thismounth=$serverRepository->findServerByDateRange($firstDayOfLastMonth, $lastDayOfLastMonth,'createdAt');
+        $deletedserver_thismounth=$serverRepository->findServerByDateRange($firstDayOfLastMonth, $lastDayOfLastMonth,'deleted_at');
+        $addedCrontab_thismounth=$crontabRepository->findCrontabByDateRange($firstDayOfLastMonth, $lastDayOfLastMonth,'createdAt');
         $commandeExecuted_thismounth=[];//will be added after PR [clear and regulate cronfiles] merged
             
         //var_dump($addedSite_thismounth);
